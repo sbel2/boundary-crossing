@@ -2,3 +2,8 @@
 __pycache__/
 *.pyc
 .venv/
+.ipynb_checkpoints/
+# large or regenerable (see Ria/README.md)
+artifacts/
+Ria/data/reference.jsonl
+Ria/results/synthetic/
