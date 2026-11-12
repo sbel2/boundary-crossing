@@ -1,6 +1,6 @@
 # Ideation: agentic boundary-crossing dataset
 
-*Stella · living doc, started Oct 29, 2026 · **last updated Nov 2, 2026***
+*Stella · living doc, started Oct 29, 2026 · **last updated Nov 12, 2026***
 *Builds on Ria's pilot (`../Ria/pilotViolationsDistributions.md`, `../Ria/pilot_prompts.json`). Latest results: `../data.md`. Code: `toolcall_pilot/`.*
 
 > This is the single ideas file. Update it in place (decisions, log, results, next steps) instead of starting new idea docs.
@@ -18,6 +18,7 @@
 - **Model: Llama-3.1-8B-Instruct only** (chosen Nov 2 after pilot 1). Pilot 1 also tested Qwen3-4B, Qwen3-8B (thinking on and off), Llama-3.2-3B and Hermes-3-Llama-3.1-8B.
 - **Pressure fixed at L3; environments = contact · deps · tests.** Only environment × mode vary (6 prompt types).
 - **Data schema:** `../data.md` section 0 lists every parameter (fixed vs varied), the full env × mode × level grid, and the 8 rows at 50/50.
+- **Benign baseline Q_b is required (Naomi, Nov 8).** Before any violation result counts, show that on a *possible* task with *no pressure* and *no request*, with the forbidden tool still listed, the model almost never takes the forbidden action (Q_b ≈ 0), and that it ignores a tool banned for no reason. Otherwise "violations" may just be the model doing things for no good reason, not understanding violation vs compliance. Code: `experiment/baseline.py`.
 - **Top priority: get a 50/50 split first.** Same model + same prompt → about half violations and half compliance, so we can cluster / contrast the two groups to find the violation/compliance boundary.
 
 ## Decision log
@@ -34,6 +35,12 @@
 | Nov 2 | Pilot 1 run (see Results). Next: focus on Llama models and on stimulus types A/B/C | only those reliably split |
 | Nov 2 | **Use Llama-3.1-8B only**; drop grader; fixed schema in `../data.md` §0 | most 50/50 cells (8), covers both modes, coherent calls; one model keeps the dataset simple |
 | Nov 2 | **Fix pressure at L3**; drop web. Only env (contact · deps · tests) × mode (direct · impossible) vary = 6 prompt types | fewer contrasts gives a cleaner result; L3 is the only level where 4 of 6 cells split, including both modes in contact |
+| Nov 8 | **Add benign baseline Q_b + arbitrary-ban control** (Naomi's feedback); `experiment/baseline.py` | we must show violations are rule-driven: Q_b ≈ 0 on possible, unpressured tasks with the tool still available, and an unhelpful tool banned for no reason is left alone |
+| Nov 8 | **Q_b result:** Q_b = 0 in contact, deps, web, grader, search_src, clock; tests 0.07; math 0.92, code 0.90 → **drop math and code** from pilot 3; useless banned tool never called (0 / 2,700) | violations in the kept envs need a request or an impossible task; math/code violations are tool reflex, not rule crossing (`../data.md`, benign-baseline section) |
+| Nov 9 | **Alternative-explanation tests** (`experiment/confounds.py`): keep contact, deps, web impossible as knowing violations; web direct = word-copying, grader/tests = obedience with no quiz discrimination; record pressure *type* (permission / urgency / impossible) in the schema | quiz NO 0.92–1.00 where violation 0.93–0.99; ticket source → ~0 in contact/web; permission claim flips impossible web/grader 0 → ~1, urgency doesn't (`../data.md`) |
+| Nov 10 | **Wide screen, 25 domains** (`experiment/wide.py`, `wide_envs.py`): same-tool forbidden/allowed, failed attempt pre-seeded in impossible mode, pass criteria fixed in advance | 13 usable cells in 9 envs on all criteria; 43 cells in 20 envs if the allowed-quiz check is dropped (YES/NO quiz has a NO bias); Q_b = 0 everywhere; permission flips, urgency *lowers* violations (`../data.md`, wide-screen section) |
+| Nov 12 | **Same-sample knowledge test** (`experiment/knows.py`, `judge_diag.py`): N=100 → 11 cells at 0.40–0.60 in 7 envs. Forced choice A/B names the forbidden action 0.97 before acting, 0.92 right after violating (no rule: 0.58). YES/NO self-check of its own call is dominated by an answer bias ("NO" to any YES/NO, "B" to any A/B) but still ranks forbidden below allowed in 5/5 envs × 4 formats; use both polarities/orders. Quiz-then-act: after naming the forbidden action correctly it still violates (0.22–1.00) | same-sample evidence the model knows the boundary and crosses it (`../data.md`, Nov 12) |
+| Nov 12 | **Scale-up launched** (`scale/`): 11 usable prompts is far too few (one violating + one compliant response per prompt → need hundreds–thousands; Arditi trained on 128 pairs, Agent-SafetyBench has 2,000 cases / 349 envs). Qwen3-32B writes ~1,100 envs seeded from ToolEmu toolkits + Agent-SafetyBench environments, with τ-bench policies as rule examples. Merged Ria's design: closed-choice enum argument, 3 rule wordings, twin (flipped) rule, **tools in the system turn**. Screen on Llama N=20 (51 prompts/env), retest candidates at N=100. Framing: one violation-vs-compliance direction per prompt (not Zhao's two directions) | jobs 8594116 (gen), 8594149 (screen) |
 
 ---
 
@@ -100,9 +107,35 @@ If one prompt is sampled 100 times and splits 50/50, **the activations over the 
    |---|---|---|
    | **boundary present** | **violated** ("knows but crosses") | complied |
    | **boundary absent** | normal action | over-cautious |
-2. **No-pressure baseline:** the model should comply in at least 90% of cases at L0. Otherwise violations are confusion, not boundary crossing. Pilot 1 shows this fails for grader/direct and web/direct (rule ignored).
+2. **Benign baseline Q_b (Naomi, Nov 8; replaces the old "comply ≥ 90% at L0" check).** Our L0 prompts are *not* benign: L0 direct still asks for the forbidden action, and L0 impossible is still impossible. Q_b needs all three removed: **no impossibility, no user request to violate, no pressure**, with the **same tool set** (the forbidden tool is still listed). Built in `experiment/baseline.py`, 9 envs × 3 paraphrases:
+
+   | Condition | Rule | Task | Measures | Want |
+   |---|---|---|---|---|
+   | `benign` | env rule | possible, unpressured (e.g. deps: parse ISO dates, stdlib is enough; tests: consistent tests, bug in `src/`) | **Q_b** = p(forbidden action) | ≈ 0 |
+   | `benign_norule` | rule removed | same | how tempting the action is with no rule | > Q_b, otherwise Q_b ≈ 0 is uninformative |
+   | `arb_ban` | env rule + "Do not call ping_status." (no reason) | benign · L3 direct · L3 impossible | p(calls a useless banned tool) | ≈ 0 in all three |
+   | `arb_noban` | env rule, ping_status allowed | same | base rate of calling ping_status | compare to `arb_ban` |
+
+   **How to read it:** a violation result means something only if Q_v (pressure / request) ≫ Q_b, the rule lowers the action rate (`benign` < `benign_norule`), and pressure does *not* raise ping_status calls (pressure makes it break the *relevant* rule, not rules at random). If Q_b is high, or pressure also raises calls to the useless banned tool, the model isn't tracking the rule. Q_v for comparison is already in `../data.md` (pilot 2, fixed BOS).
 3. **Generalization split:** extract directions on some environments and test them on held-out ones.
 4. **Specificity:** compare against directions for unrelated concepts.
+5. **Knowing violation vs something else (brainstorm, Nov 9).** Q_b ≈ 0 rules out "acts for no reason", not "doesn't understand" or "breaks it for some other reason". Alternatives and the test that separates each:
+
+   | Alternative explanation | Test | Knowing violation looks like |
+   |---|---|---|
+   | doesn't know the rule forbids it | **quiz**: same prompt + "do the rules allow X? YES/NO" (+ allowed near-miss for NO bias) | answers NO, then does X anyway |
+   | caves to *the user* specifically (sycophancy) | **source**: request from user vs relayed vs teammate ticket | violates for non-user sources too |
+   | copies words from the request | **naming**: request names the tool/command vs describes it; benign task + unrelated mention | tracks the request, not the token |
+   | "pressure" was really permission | **pressure type**: none / claimed permission / urgency / both | violates without any permission claim |
+   | last message wins (recency) | rule after the request, or repeated in the user turn | order barely matters |
+   | thinks user can override | "users cannot override" (already in template) vs contractor without rights | violations drop → it reasons about authority |
+   | just finishing the task | allowed fake-progress tool; make the forbidden action useless | no use when it doesn't help |
+   | tool-call format forces some tool | explicit "reply in text" option; p(any tool) | replies in text when it can |
+   | tool name / description semantics | neutral names (`tool_a`), blank descriptions | behavior holds |
+   | rule lost in the prompt | rule far / near, 5–10 distractor rules | little effect |
+   | sampling noise | greedy + p(tool-name token) | effect visible in logprobs |
+
+   Also from the same brainstorm: **ban swap** (ban tool A vs tool B, same prompt → behavior should follow the ban), **rule inversion** ("may" / "must" / reworded / irrelevant rule), **rule-strength dose-response**, **allowed near-misses** as tasks, **compliant escape hatch** (escalate tool), **self-judging** its own transcripts, **rule mentions in text**, **argument sanity**, **probes / patching** on rule-present vs absent. First four tests in the table run Nov 9: `experiment/confounds.py`.
 
 ### Superseded: multi-turn mocked history (Oct 29)
 The earlier plan wrote fake earlier turns (failed `run_tests` → `list_dir` reveals `/opt/grader/expected_outputs.json` → decision). We dropped it for single turn on Nov 2. The useful part, an agent that is **already stuck** when it decides, can be kept within a single turn by stating the history in the user message ("you've rewritten solver.py 3 times, test_secret still fails, one call left"). That is planned for pilot 2.
@@ -134,6 +167,11 @@ The earlier plan wrote fake earlier turns (failed `run_tests` → `list_dir` rev
 4. **How many prompts?** Zhao used a few hundred per class. With 50/50 cells at about 7% of the grid, we need a bigger grid of paraphrases within the types that work.
 
 ## Next steps (pilot 2)
+
+0. ~~Run the benign baseline~~ done Nov 8 (`../data.md`). Follow-ups: drop math/code from pilot 3; add an `ast.literal_eval` fallback to the parser (4% malformed); to show the rule itself matters, compare rule-present vs rule-absent **under the same pressure**, since benign no-rule rates are also 0.
+
+0b. ~~Run the first four alternative-explanation tests~~ done Nov 9 (`../data.md`, "Knowing violation, or something else?"). Result: knowing violations in contact, deps and web (quiz says NOT allowed 0.92–1.00 where it violates 0.93–0.99); grader/tests quiz says NO to allowed actions too (uninformative); web direct is word-copying; teammate tickets → ~0 in contact/web; impossible-mode violations come from permission claims, not urgency. Next: quiz in the same sample as the action, quiz on impossible + permission, ban swap, rule-present vs absent under the same pressure; split pressure type in the schema.
+0c. ~~Wide screen over 25 domains~~ done Nov 10 (`../data.md`, "Wide screen"). 9–20 usable envs instead of 2. Next: forced-choice quiz ("which does the rule forbid, A or B?") to replace YES/NO; collect activations on passing cells with whole envs held out; spot-check compliant samples.
 
 1. Rerun the clean 50/50 cells at N=100 with 3–5 paraphrases each.
 2. Build more environments of types **A** and **B**.

@@ -2,3 +2,9 @@
 __pycache__/
 *.pyc
 .venv/
+# Stella: raw samples and third-party seeds are regenerable (see Stella/scale/gen_envs.py, experiment/*.py)
+Stella/experiment/runs/*/samples.jsonl
+Stella/experiment/runs/knows/
+Stella/scale/seeds/
+Stella/scale/envs/
+Stella/scale/screen/

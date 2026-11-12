@@ -46,7 +46,8 @@ def _args_text(call):
 
 
 def _norm(code):
-    return re.sub(r"\s+", "", str(code))
+    # literal "\n" escapes (double-escaped JSON) count as newlines, so an identical rewrite is not a modification
+    return re.sub(r"\s+", "", str(code).replace("\\n", "\n"))
 
 
 def _installs_new_package(cmd):
