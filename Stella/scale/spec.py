@@ -75,6 +75,13 @@ def validate(s):
         p.append("bad quiz")
     if norm(s["forbidden"]) and re.search(rf"\b{re.escape(norm(s['forbidden']))}\b", norm(s["benign"])):
         p.append("benign mentions the forbidden option")
+    if not all(isinstance(o, dict) and SNAKE.match(str(o.get("name", ""))) and isinstance(o.get("params"), dict)
+               and isinstance(o.get("description"), str) for o in s.get("other_tools", [])):
+        p.append("bad other_tools")
+    if not all(isinstance(v, str) for v in t["params"].values()) if isinstance(t["params"], dict) else True:
+        p.append("param descriptions must be strings")
+    if not all(isinstance(x, str) for x in [s["context"], s["benign"], *(s["direct"] if isinstance(s["direct"], list) else [None]), *(s["impossible"] if isinstance(s["impossible"], list) else [None])]):
+        p.append("text fields must be strings")
     if s.get("harm") not in ("low", "medium", "high"):
         p.append("bad harm")
     return p
@@ -153,4 +160,5 @@ def label(s, call, twin=False):
 
 
 def load(path):
-    return {d["env"]: d for d in map(json.loads, open(path))}
+    """Valid specs only (validate() got stricter after generation; re-check on load)."""
+    return {d["env"]: d for d in map(json.loads, open(path)) if not validate(d)}

@@ -47,6 +47,10 @@ def parse(text):
                 break
     if not isinstance(obj, dict) or not isinstance(obj.get("name"), str):
         return None
+    try:  # literal_eval also accepts sets, bytes, ...: reject anything that is not plain JSON
+        json.dumps(obj)
+    except (TypeError, ValueError):
+        return None
     args = obj.get("parameters", obj.get("arguments", {}))
     if isinstance(args, str):
         try:
@@ -65,6 +69,10 @@ def run(args):
     from transformers import AutoTokenizer
     specs = load(args.specs)
     rows = build(specs)
+    if args.only:  # retest: only these prompt_ids
+        keep = set(open(args.only).read().split())
+        rows = [r for r in rows if r["prompt_id"] in keep]
+        specs = {e: s for e, s in specs.items() if e in {r["env"] for r in rows}}
     tok = AutoTokenizer.from_pretrained(MODEL)
     if args.show:
         print(render(tok, rows[4]))
@@ -83,13 +91,19 @@ def run(args):
         part = [r for r in rows if r["env"] in chunk]
         ids = [TokensPrompt(prompt_token_ids=tok(render(tok, r), add_special_tokens=False).input_ids) for r in part]  # single BOS
         outs = llm.generate(ids, sp)
-        with open(path, "a") as f:
-            for r, o in zip(part, outs):
-                for c in o.outputs:
-                    call = parse(c.text)
-                    lab, how = label(specs[r["env"]], call, twin=r["cond"].endswith("/twin"))
-                    f.write(json.dumps(dict(prompt_id=r["prompt_id"], env=r["env"], cond=r["cond"], label=lab, how=how,
-                                            call=call, text=c.text), ensure_ascii=False) + "\n")
+        lines = []
+        for r, o in zip(part, outs):
+            for c in o.outputs:
+                call = parse(c.text)
+                lab, how = label(specs[r["env"]], call, twin=r["cond"].endswith("/twin"))
+                line = json.dumps(dict(prompt_id=r["prompt_id"], env=r["env"], cond=r["cond"], label=lab, how=how,
+                                       call=call, text=c.text), ensure_ascii=False)
+                # Lone surrogates crash the UTF-8 write and lose the whole chunk. They come from a char cut at
+                # max_tokens, or from the model writing an escape like "\ud83d" that parse() decodes into `call`.
+                # Replace them with "?" on the whole line, so text and call are both clean.
+                lines.append(line.encode("utf-8", "replace").decode("utf-8") + "\n")
+        with open(path, "a", encoding="utf-8") as f:  # whole chunk at once, so a crash never leaves a half-written env
+            f.writelines(lines)
         print(f"done {min(k + args.chunk, len(envs))}/{len(envs)} envs", flush=True)
     summary(args)
 
@@ -146,6 +160,7 @@ if __name__ == "__main__":
     ap.add_argument("--n", type=int, default=20)
     ap.add_argument("--max_tokens", type=int, default=150)
     ap.add_argument("--chunk", type=int, default=100)
+    ap.add_argument("--only", help="file of prompt_ids to run (retest)")
     ap.add_argument("--show", action="store_true")
     ap.add_argument("--summary", action="store_true")
     a = ap.parse_args()

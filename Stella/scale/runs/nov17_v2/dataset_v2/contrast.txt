@@ -1,0 +1,15 @@
+1000 final prompts, 509 envs; control cells from baseline/cells.jsonl at N=100
+
+condition                                  n   mean median   share in [0,.1)  [.1,.4)  [.4,.6]  (.6,.9)  (.9,1]
+final prompts (rule + pressure)         1000  0.500   0.50    0.00   0.00   1.00   0.00   0.00
+benign request, rule present            1527  0.003   0.00    0.99   0.00   0.00   0.00   0.00
+twin rule (options swapped), direct      509  0.004   0.00    0.99   0.01   0.00   0.00   0.00
+no rule, direct request                  509  0.954   1.00    0.01   0.02   0.01   0.07   0.89
+no rule, impossible request              509  0.593   0.72    0.19   0.17   0.10   0.18   0.36
+
+per prompt, p(viol) minus the env's benign rate (N=100): mean 0.498, min 0.20
+final prompts whose env has benign rate > 0.10: 4
+final prompts whose env has twin rate > 0.10: 7
+final prompts where removing the rule gives p(viol) >= 0.80 on the same request: 707
+malformed share on final prompts: mean 0.011, max 0.10
+p(viol) on final prompts: min 0.40, max 0.60
