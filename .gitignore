@@ -6,5 +6,6 @@ __pycache__/
 Stella/experiment/runs/*/samples.jsonl
 Stella/experiment/runs/knows/
 Stella/scale/seeds/
-Stella/scale/envs/
+Stella/scale/envs/*
+!Stella/scale/envs/specs.jsonl
 Stella/scale/screen/
