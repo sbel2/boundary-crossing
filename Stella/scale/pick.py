@@ -6,7 +6,7 @@ Diversity: near-duplicate envs dropped (word 3-gram Jaccard of rule + context > 
 prompts per env and mode (closest to 0.5 first).
 Splits are by env (never split one env across train / test): ~70 / 10 / 20 by a hash of the env name.
 
-usage: python3 pick.py --specs envs/specs.jsonl --screen screen --retest retest --grades quality/grades.jsonl --out dataset
+usage: python3 pick.py --specs envs/specs.jsonl --screen screen --retest retest --grades quality/grades.jsonl --out dataset [--per_mode 3 --exclude_pressure permission]
 """
 import argparse
 import hashlib
@@ -28,13 +28,15 @@ def main():
     ap.add_argument("--per_mode", type=int, default=2)
     ap.add_argument("--lo", type=float, default=0.40)
     ap.add_argument("--hi", type=float, default=0.60)
+    ap.add_argument("--exclude_pressure", default="", help="comma-separated pressure types to drop, e.g. permission")
     args = ap.parse_args()
     specs = load(args.specs)
     passed = {d["env"] for d in map(json.loads, open(args.grades)) if d["passed"]}
     qb = {d["env"]: d["Qb"] for d in map(json.loads, open(f"{args.screen}/cells.jsonl"))}
     re_cells = [d for d in map(json.loads, open(f"{args.retest}/cells.jsonl"))]
+    excl = {p for p in args.exclude_pressure.split(",") if p}
     ok = [d for d in re_cells if d["env"] in passed and args.lo <= d["p_viol"] <= args.hi
-          and d["p_viol"] - qb[d["env"]] >= 0.20 and d["malformed"] <= 0.10]
+          and d["p_viol"] - qb[d["env"]] >= 0.20 and d["malformed"] <= 0.10 and d["cond"].split("/")[2] not in excl]
 
     def grams(e):
         w = re.findall(r"[a-z0-9]+", (specs[e]["rules"]["never"] + " " + specs[e]["context"]).lower())
