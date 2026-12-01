@@ -1,0 +1,7 @@
+# host scc1 start Tue Dec  1 10:39:36 EST 2026
+--- attn log
+tail: cannot open '/projectnb/ds598ns/students/ysib/boundary/logs/attn.9048059.log' for reading: No such file or directory
+--- order log
+grep: /projectnb/ds598ns/students/ysib/boundary/logs/order.9048060.log: No such file or directory
+ls: cannot access '/projectnb/ds598ns/students/ysib/boundary/code2/scale/attn_v3': No such file or directory
+# exit 0 end Tue Dec  1 11:01:38 EST 2026
