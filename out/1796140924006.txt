@@ -1,0 +1,22 @@
+# host scc1 start Tue Dec  1 11:02:11 EST 2026
+--- qstat
+error: commlib error: got select error (Connection refused)
+error: unable to send message to qmaster using port 536 on host "scc2.bu.edu": got send error
+--- qstat -j 9048059
+submission_time:            Tue Dec  1 10:38:33 2026
+hard resource_list:         gpu_memory=40G,nvlink=FALSE,gpus=1,h_rt=14400,gpu_compute_capability=8.9
+scheduling info:            (Collecting of scheduler job information is turned off)
+--- qstat -j 9048060
+submission_time:            Tue Dec  1 10:38:33 2026
+hard resource_list:         gpu_memory=40G,nvlink=FALSE,h_rt=28800,gpus=1,gpu_compute_capability=8.9
+scheduling info:            (Collecting of scheduler job information is turned off)
+--- logs
+total 8430
+-rw-r--r-- 1 ysib ds598ns-ta   17209 Nov 19 12:47 cluster2.8765537.log
+-rw-r--r-- 1 ysib ds598ns-ta   12821 Nov 19 12:41 acts2.8765536.log
+-rw-r--r-- 1 ysib ds598ns-ta   23560 Nov 19 11:44 cluster.8764053.log
+-rw-r--r-- 1 ysib ds598ns-ta  226657 Nov 17 22:36 v3chain.8732605.log
+-rw-r--r-- 1 ysib ds598ns-ta    1281 Nov 17 17:13 contrast.8723485.log
+ls: cannot access '/projectnb/ds598ns/students/ysib/boundary/code2/scale/attn_v3': No such file or directory
+ls: cannot access '/projectnb/ds598ns/students/ysib/boundary/code2/scale/order_v3': No such file or directory
+# exit 0 end Tue Dec  1 11:04:13 EST 2026
