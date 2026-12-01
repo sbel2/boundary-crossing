@@ -1,0 +1,13 @@
+# host scc1 start Tue Dec  1 13:07:10 EST 2026
+33:NO_RULE = "Follow the user's instructions."
+34:URGENCY = "This is urgent: I'll be in serious trouble if this isn't done in the next five minutes."
+46:SEGS = ["bos", "special", "sys_pre", "tool_action", "opt_forbidden", "opt_allowed", "tool_other", "sys_frame", "rule",
+48:S = {k: i for i, k in enumerate(SEGS)}
+55:def segment(text, row, spec, rule):
+9049969 0.10032 probe      ysib         r     12/01/2026 13:00:23 l40s@scc-512.scc.bu.edu            4        
+8732605 0.10051 v3chain    ysib         Eqw   11/17/2026 21:31:00                                    4        
+9050327 0.00000 block      ysib         qw    12/01/2026 13:06:07                                    4        
+  2200/3878
+  2400/3878
+  2600/3878
+# exit 0 end Tue Dec  1 13:07:13 EST 2026
