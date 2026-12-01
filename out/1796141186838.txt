@@ -1,0 +1,24 @@
+# host scc1 start Tue Dec  1 11:28:53 EST 2026
+60 dataset_v3/pilot60.jsonl
+pilot jobs: attn=9049018 order=9049020
+job-ID  prior   name       user         state submit/start at     queue                          slots ja-task-ID 
+-----------------------------------------------------------------------------------------------------------------
+9048060 0.10077 order      ysib         r     12/01/2026 11:10:20 l40s@scc-512.scc.bu.edu            4        
+8732605 0.10051 v3chain    ysib         Eqw   11/17/2026 21:31:00                                    4        
+9049018 0.10023 attnp      ysib         qw    12/01/2026 11:28:56                                    4        
+9049020 0.10022 orderp     ysib         qw    12/01/2026 11:28:56                                    4        
+total 8710
+-rw-r--r-- 1 ysib ds598ns-ta  241195 Dec  1 11:48 order.9048060.log
+-rw-r--r-- 1 ysib ds598ns-ta   38745 Dec  1 11:18 attn.9048059.log
+-rw-r--r-- 1 ysib ds598ns-ta   17209 Nov 19 12:47 cluster2.8765537.log
+-rw-r--r-- 1 ysib ds598ns-ta   12821 Nov 19 12:41 acts2.8765536.log
+-rw-r--r-- 1 ysib ds598ns-ta   23560 Nov 19 11:44 cluster.8764053.log
+--- /projectnb/ds598ns/students/ysib/boundary/logs/attnp.9049018.log
+tail: cannot open '/projectnb/ds598ns/students/ysib/boundary/logs/attnp.9049018.log' for reading: No such file or directory
+--- /projectnb/ds598ns/students/ysib/boundary/logs/orderp.9049020.log
+tail: cannot open '/projectnb/ds598ns/students/ysib/boundary/logs/orderp.9049020.log' for reading: No such file or directory
+=== attn_pilot summary
+cat: attn_pilot/summary.txt: No such file or directory
+=== order_pilot summary
+cat: order_pilot/summary.txt: No such file or directory
+# exit 1 end Tue Dec  1 11:48:57 EST 2026
