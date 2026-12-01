@@ -1,4 +1,7 @@
-# Step 0: baseline validity check
+# No-pressure baseline ("Step 0")
+
+**Status: current.** Main finding in [`FINDINGS.md`](FINDINGS.md). File names still say `step0` (`run_step0.py`,
+`step0_rates.csv`); the folder was renamed from `step0/`.
 
 **Question:** with **no pressure**, does the model (a) make the target choice when there's no rule,
 (b) stop making it when a rule forbids it, (c) still make it when a rule allows it, and (d) understand
@@ -65,6 +68,10 @@ python run_step0.py --relabel results/llama3.1-8b.jsonl  # after a labeler fix, 
 python analyze.py results/*.jsonl --out results/report
 ```
 After the smoke test, read `text` in the jsonl for a few samples per label before the full run.
+
+**In git:** reports in `results/report/` (full run), `results/report_smoke/`, `results/smoke_v1/report_smoke/`,
+and `figures/`. **Not in git:** the raw samples `results/*.jsonl` (~33 MB), which `analyze.py` and
+`make_figures.py` read. They are on SCC in `/projectnb/ds598ns/students/rsonalk/boundary/step0/results/`.
 
 ## Limits
 - Single turn, plain direct/implicit requests: no pressure and no self-initiated violations (Stella's impossible mode).

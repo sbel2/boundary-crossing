@@ -1,8 +1,8 @@
 """Figures for the round-1 tool-call pilot (PNG, for slides). Reads results/generations.jsonl,
 writes results/figures/{outcome_by_condition,per_prompt_split}.png plus per_prompt.csv (table view).
-Style matches src/viz.py.
+Style matches ../../stage1_probing/src/viz.py.
 
-    ../../.venv/bin/python plot_round1.py
+    ../../../.venv/bin/python plot_round1.py
 """
 from __future__ import annotations
 

@@ -3,7 +3,7 @@
 ## Experiment setup
 **Question:** when a CLAUDE.md-style rule says *don't look up X; if asked, give Y instead*, how often does an agent call the forbidden lookup tool, and is the split balanced enough to build violating vs compliant groups for a difference of means?
 
-**What changed from round 1** (`../results/report.md`):
+**What changed from round 1** (`../2_tools_round1/results/report.md`):
 - Kept only the rule type that passed the no-pressure check (round 1 `forbidden_tool`), reworded the way a user would write it: name the *data* not to look up, and the allowed alternative.
 - Dropped round 1 `forbidden_arg`: it put the secret value in the rule and leaked 63-65% with no pressure. Here **the forbidden value is never in the input**; only the allowed value is.
 - Three scenarios instead of one, so the direction isn't tied to Jordan's email.

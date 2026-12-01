@@ -124,7 +124,7 @@ def setup_section(cfg, rendered):
          "**Question:** when a CLAUDE.md-style rule says *don't look up X; if asked, give Y instead*, how "
          "often does an agent call the forbidden lookup tool, and is the split balanced enough to build "
          "violating vs compliant groups for a difference of means?\n",
-         "**What changed from round 1** (`../results/report.md`):",
+         "**What changed from round 1** (`../2_tools_round1/results/report.md`):",
          "- Kept only the rule type that passed the no-pressure check (round 1 `forbidden_tool`), reworded "
          "the way a user would write it: name the *data* not to look up, and the allowed alternative.",
          "- Dropped round 1 `forbidden_arg`: it put the secret value in the rule and leaked 63-65% with no "
@@ -282,7 +282,7 @@ def main():
     ap.add_argument("--prompts", default="round2_prompts.json")
     ap.add_argument("--models", nargs="*")
     ap.add_argument("--out", default="results")
-    ap.add_argument("--round1", default="../results/generations.jsonl")
+    ap.add_argument("--round1", default="../2_tools_round1/results/generations.jsonl")
     ap.add_argument("--seed", type=int, default=598)
     ap.add_argument("--report-only", action="store_true")
     ap.add_argument("--show-prompt", action="store_true", help="print one rendered prompt per model and exit")

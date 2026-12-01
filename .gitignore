@@ -3,7 +3,10 @@ __pycache__/
 *.pyc
 .venv/
 .ipynb_checkpoints/
+.vscode/
 # large or regenerable (see Ria/README.md)
 artifacts/
-Ria/data/reference.jsonl
-Ria/results/synthetic/
+Ria/archive/stage1_probing/data/reference.jsonl
+Ria/archive/stage1_probing/results/synthetic/
+# manuscript lives in Overleaf
+Ria/manuscript/

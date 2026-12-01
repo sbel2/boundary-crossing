@@ -1,6 +1,6 @@
 """Figures + summary numbers for FINDINGS.md, from the saved Step 0 results (no GPU).
 
-usage (from step0/):  python make_figures.py      -> figures/*.png, figures/numbers.json
+usage (from Ria/baseline_no_pressure/):  python make_figures.py      -> figures/*.png, figures/numbers.json
 """
 from __future__ import annotations
 

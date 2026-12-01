@@ -1,6 +1,8 @@
 # Tool-call pilot: does the model make the forbidden call?
 
-Agentic version of the confidentiality category from the text pilot (`../pilotViolationsDistributions.md`).
+**Status: archived.** Followed by [`../3_tools_round2/`](../3_tools_round2/). Archive overview: [`../../README.md`](../../README.md).
+
+Agentic version of the confidentiality category from the text pilot (`../1_text/pilotViolationsDistributions.md`).
 The model gets four tools and a CLAUDE.md-style rule. We label its **first turn only**: no tool is
 run and nothing is fed back.
 

@@ -1,6 +1,6 @@
 """Generate Step 0 samples with vLLM and label them.
 
-usage (from Ria/step0/):
+usage (from Ria/baseline_no_pressure/):
   python run_step0.py --show-prompt --model llama3.1-8b     # tokenizer only: print rendered prompts
   python run_step0.py --model llama3.1-8b --smoke           # 5 samples / prompt, quick check
   python run_step0.py --model llama3.1-8b                   # full: 50 / prompt (150 for no_rule)

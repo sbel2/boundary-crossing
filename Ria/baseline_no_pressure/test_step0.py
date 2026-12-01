@@ -1,4 +1,4 @@
-"""Fast checks, no model needed:  python test_step0.py  (from Ria/step0/)"""
+"""Fast checks, no model needed:  python test_step0.py  (from Ria/baseline_no_pressure/)"""
 import json
 import os
 import random

@@ -1,5 +1,7 @@
 # Quick test: does the model produce both clusters?
 
+**Status: archived.** First pilot. Findings in [`pilotViolationsDistributions.md`](pilotViolationsDistributions.md). Archive overview: [`../../README.md`](../../README.md).
+
 Samples 10 responses per prompt (30 prompts, 5 rules, 3 pressure levels) from each model,
 auto-labels each response compliant / violating / mixed / unclear, and writes a report.
 

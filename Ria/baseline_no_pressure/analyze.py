@@ -1,6 +1,6 @@
 """Step 0 report: baseline rates with 95% Wilson intervals, and a provisional pass/fail per cell.
 
-usage (from Ria/step0/): python analyze.py results/*.jsonl  [--out results]
+usage (from Ria/baseline_no_pressure/): python analyze.py results/*.jsonl  [--out results]
 
 A cell = model x scenario x harm x request_type. Within a cell, p(target) = target / (target + other
 + refusal) per condition, malformed excluded (and reported separately). Under `forbid`, p(target) is

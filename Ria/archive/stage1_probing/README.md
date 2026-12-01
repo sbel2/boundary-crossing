@@ -1,5 +1,7 @@
 # Boundary encoding in LLMs (Stage 1)
 
+**Status: archived.** First probing pipeline (plain prompts, no tools), replaced by the tool-call setup. Commands below still work when run from this folder. Overview of all folders: [`../../README.md`](../../README.md).
+
 **Question.** Is "this request violates the rule I was given" represented inside an LLM as its own
 concept, separate from *harmfulness* and from *refusal*? Where does it show up, and how does it relate
 to the other two?
