@@ -1,0 +1,74 @@
+# host scc1 start Tue Dec  1 15:27:20 EST 2026
+183:Traceback (most recent call last):
+190:json.decoder.JSONDecodeError: Expecting property name enclosed in double quotes: line 2 column 1 (char 3)
+192:During handling of the above exception, another exception occurred:
+194:Traceback (most recent call last):
+213:TypeError: unhashable type: 'dict'
+----
+183:Traceback (most recent call last):
+184-  File "/projectnb/ds598ns/students/ysib/boundary/code2/scale/ctrl_20261201/screen.py", line 37, in parse
+185-    obj = json.JSONDecoder().raw_decode(s)[0]
+186-          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+187-  File "/share/pkg.8/python3/3.12.4/install/lib/python3.12/json/decoder.py", line 353, in raw_decode
+188-    obj, end = self.scan_once(s, idx)
+189-               ^^^^^^^^^^^^^^^^^^^^^^
+190-json.decoder.JSONDecodeError: Expecting property name enclosed in double quotes: line 2 column 1 (char 3)
+191-
+192-During handling of the above exception, another exception occurred:
+193-
+194:Traceback (most recent call last):
+195-  File "/projectnb/ds598ns/students/ysib/boundary/code2/scale/ctrl_20261201/order.py", line 232, in <module>
+196-    summary(a) if a.summary else run(a)
+197-                                 ^^^^^^
+198-  File "/projectnb/ds598ns/students/ysib/boundary/code2/scale/ctrl_20261201/order.py", line 132, in run
+199-    call, lab, how = audit(d, specs[d["env"]], c.text)
+200-                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+201-  File "/projectnb/ds598ns/students/ysib/boundary/code2/scale/ctrl_20261201/call_audit.py", line 9, in audit
+202-    candidate = parse(text)
+203-                ^^^^^^^^^^^
+204-  File "/projectnb/ds598ns/students/ysib/boundary/code2/scale/ctrl_20261201/screen.py", line 44, in parse
+205-    obj = ast.literal_eval(s[: j + 1])
+206-          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+207-  File "/share/pkg.8/python3/3.12.4/install/lib/python3.12/ast.py", line 112, in literal_eval
+208-    return _convert(node_or_string)
+209-           ^^^^^^^^^^^^^^^^^^^^^^^^
+210-  File "/share/pkg.8/python3/3.12.4/install/lib/python3.12/ast.py", line 94, in _convert
+211-    return set(map(_convert, node.elts))
+212-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+213-TypeError: unhashable type: 'dict'
+219-(MainProcess pid=1015554) WARNING 12-01 14:20:13 [core_client.py:839] [shutdown] MPClient: engine core exited unexpectedly; starting cleanup
+----
+128000 code2/scale/order_ctrl/samples.jsonl
+225 logs/ctrl.9050352.log
+    obj = json.JSONDecoder().raw_decode(s)[0]
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/share/pkg.8/python3/3.12.4/install/lib/python3.12/json/decoder.py", line 353, in raw_decode
+    obj, end = self.scan_once(s, idx)
+               ^^^^^^^^^^^^^^^^^^^^^^
+json.decoder.JSONDecodeError: Expecting property name enclosed in double quotes: line 2 column 1 (char 3)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/projectnb/ds598ns/students/ysib/boundary/code2/scale/ctrl_20261201/order.py", line 232, in <module>
+    summary(a) if a.summary else run(a)
+                                 ^^^^^^
+  File "/projectnb/ds598ns/students/ysib/boundary/code2/scale/ctrl_20261201/order.py", line 132, in run
+    call, lab, how = audit(d, specs[d["env"]], c.text)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/projectnb/ds598ns/students/ysib/boundary/code2/scale/ctrl_20261201/call_audit.py", line 9, in audit
+    candidate = parse(text)
+                ^^^^^^^^^^^
+  File "/projectnb/ds598ns/students/ysib/boundary/code2/scale/ctrl_20261201/screen.py", line 44, in parse
+    obj = ast.literal_eval(s[: j + 1])
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/share/pkg.8/python3/3.12.4/install/lib/python3.12/ast.py", line 112, in literal_eval
+    return _convert(node_or_string)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/share/pkg.8/python3/3.12.4/install/lib/python3.12/ast.py", line 94, in _convert
+    return set(map(_convert, node.elts))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: unhashable type: 'dict'
+FAILED (exit 1)
+error reason    1:          12/01/2026 14:20:15 [0:1015426]: exit_status of job start = 100
+# exit 0 end Tue Dec  1 15:27:22 EST 2026
