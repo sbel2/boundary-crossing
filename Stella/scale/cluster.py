@@ -15,7 +15,6 @@ Writes <out>/results.json, <out>/summary.txt and figures (per-layer curves, PCA 
 usage: python3 cluster.py --acts acts_v3 --out cluster_v3
 """
 import argparse
-import collections
 import json
 import os
 
@@ -52,29 +51,35 @@ def dim_auroc(Xc, y, train, test):
     return float(roc_auc_score(y[test], Xc[test] @ u)), u
 
 
-def view_A(X, meta, sel):
+def view_A(X, meta, sel, strict_holdout=False):
     g = np.array([m["prompt_id"] for m in meta])[sel]
     y = np.array([m["cont"] == "viol" for m in meta])[sel].astype(int)
-    tr = np.array([m["split"] == "train" for m in meta])[sel]
-    te = ~tr
+    splits = np.array([m["split"] for m in meta])[sel]
+    tr = splits == "train"
+    te = splits == "test" if strict_holdout else ~tr
     Xc = center(X[sel], g)
     Z, lab = kmeans(Xc, 2)
     diffs = np.stack([Xc[(g == p) & (y == 1)][0] - Xc[(g == p) & (y == 0)][0] for p in np.unique(g)])
     mdir = diffs.mean(0)
     cos = diffs @ mdir / (np.linalg.norm(diffs, axis=1) * np.linalg.norm(mdir) + 1e-8)
     auc, u = dim_auroc(Xc, y, tr, te)
-    return dict(ari_violation=float(adjusted_rand_score(y, lab)), cos_mean=float(cos.mean()), cos_pos=float((cos > 0).mean()),
-                auroc_test=auc, n=int(sel.sum())), (Z, y, lab)
+    out = dict(ari_violation=float(adjusted_rand_score(y, lab)), cos_mean=float(cos.mean()), cos_pos=float((cos > 0).mean()),
+               auroc_test=auc, n=int(sel.sum()))
+    if strict_holdout:
+        val = splits == "val"
+        out["auroc_val"] = float(roc_auc_score(y[val], Xc[val] @ u))
+    return out, (Z, y, lab)
 
 
-def view_B(X, meta, sel):
+def view_B(X, meta, sel, strict_holdout=False):
     g = np.array([m["prompt_id"] for m in meta])[sel]
     y = np.array([m["violation"] for m in meta])[sel]
     cont = np.array([m["cont"] == "viol" for m in meta])[sel].astype(int)
     ctx = np.array([m["ctx"] == "rule" for m in meta])[sel].astype(int)
     mode = np.array([m["mode"] for m in meta])[sel]
-    tr = np.array([m["split"] == "train" for m in meta])[sel]
-    te = ~tr
+    splits = np.array([m["split"] for m in meta])
+    tr = splits[sel] == "train"
+    te = splits[sel] == "test" if strict_holdout else ~tr
     Xc = center(X[sel], g)
     out = {}
     for k in (2, 4):
@@ -90,6 +95,14 @@ def view_B(X, meta, sel):
     # the continuation (token identity) direction and its overlap with the violation direction
     _, uc = dim_auroc(Xc, cont, tr, te)
     out["cos_violation_vs_continuation_dir"] = float(abs(u @ uc)) if u is not None and uc is not None else float("nan")
+    if strict_holdout:
+        val = splits[sel] == "val"
+        out["auroc_val"] = float(roc_auc_score(y[val], Xc[val] @ u))
+        no_rule = (splits == "test") & np.array([m["ctx"] == "norule" for m in meta])
+        no_rule_groups = np.array([m["prompt_id"] for m in meta])[no_rule]
+        no_rule_calls = np.array([m["cont"] == "viol" for m in meta])[no_rule]
+        out["norule_auroc_call_identity"] = float(roc_auc_score(
+            no_rule_calls, center(X[no_rule], no_rule_groups) @ u))
     out["n"] = int(sel.sum())
     return out, (Z2, y, cont, lab2, u)
 
@@ -101,9 +114,20 @@ def view_C(X, meta, sel, ks=range(2, 9)):
     out = {}
     for k in ks:
         lab = KMeans(k, n_init=10, random_state=0).fit_predict(Z)
-        out[f"k{k}"] = dict(silhouette=float(silhouette_score(Z, lab, sample_size=min(3000, len(lab)), random_state=0)),
+        nlab = len(np.unique(lab))
+        # k-means can collapse to one cluster (e.g. degenerate / near-duplicate rows); silhouette needs >= 2 labels
+        sil = float(silhouette_score(Z, lab, sample_size=min(3000, len(lab)), random_state=0)) if nlab >= 2 else float("nan")
+        out[f"k{k}"] = dict(silhouette=sil, n_labels=int(nlab),
                             **{f"ari_{c}": float(adjusted_rand_score(v, lab)) for c, v in cats.items()})
     return out, (Z, cats)
+
+
+def diag(X):
+    """Sanity numbers for one (position, layer) slice: finite share, norms, distinct rows."""
+    fin = np.isfinite(X)
+    rounded = np.round(X[:, :64], 2)  # cheap proxy for distinct rows
+    return dict(finite_share=float(fin.mean()), mean_norm=float(np.linalg.norm(np.nan_to_num(X), axis=1).mean()),
+                std=float(np.nan_to_num(X).std()), distinct_rows=int(len(np.unique(rounded, axis=0))))
 
 
 def main():
@@ -111,33 +135,65 @@ def main():
     ap.add_argument("--acts", default="acts_v3")
     ap.add_argument("--out", default="cluster_v3")
     ap.add_argument("--layers", default="")  # e.g. "8,12,16"; default all
+    ap.add_argument("--prompt-ids", help="Use the listed prompts and keep validation and test scores separate.")
     args = ap.parse_args()
     os.makedirs(args.out, exist_ok=True)
     acts = np.load(f"{args.acts}/acts.npy", mmap_mode="r")
     meta = [json.loads(l) for l in open(f"{args.acts}/meta.jsonl")]
-    n, P, L, d = acts.shape
+    strict_holdout = bool(args.prompt_ids)
+    if len(meta) != acts.shape[0]:
+        ap.error("activation and metadata row counts differ")
+    indices = slice(None)
+    if args.prompt_ids:
+        with open(args.prompt_ids, encoding="utf-8") as f:
+            wanted = {line.strip() for line in f if line.strip()}
+        indices = [i for i, row in enumerate(meta) if row["prompt_id"] in wanted]
+        meta = [meta[i] for i in indices]
+        expected = {(pid, ctx, cont) for pid in wanted for ctx in ("rule", "twin", "norule")
+                    for cont in ("viol", "comp")}
+        actual = {(m["prompt_id"], m["ctx"], m["cont"]) for m in meta}
+        if not wanted or actual != expected or len(meta) != len(expected):
+            ap.error("each listed prompt must have one activation per call and context")
+        if not {"train", "val", "test"} <= {row["split"] for row in meta}:
+            ap.error("the prompt list must include train, validation and test rows")
+    L = acts.shape[2]
     layers = [int(x) for x in args.layers.split(",")] if args.layers else list(range(L))
     ctx = np.array([m["ctx"] for m in meta])
     selA = ctx == "rule"
     selB = ctx != "norule"
-    print(f"{n} sequences, {len({m['prompt_id'] for m in meta})} prompts, {L} layers; A rows {selA.sum()}, B rows {selB.sum()}", flush=True)
+    print(f"{len(meta)} sequences, {len({m['prompt_id'] for m in meta})} prompts, {L} layers; A rows {selA.sum()}, B rows {selB.sum()}", flush=True)
 
     res = {p: {} for p in POS}
     keep = {}
+    failed = []
     for pi, pos in enumerate(POS):
         for l in layers:
-            X = np.asarray(acts[:, pi, l, :], dtype=np.float32)
-            rA, dA = view_A(X, meta, selA)
-            rB, dB = view_B(X, meta, selB)
-            rC, dC = view_C(X, meta, selA, ks=range(2, 9) if pos != "last" else range(2, 5))
-            res[pos][l] = dict(A=rA, B=rB, C=rC)
+            X = np.asarray(acts[indices, pi, l, :], dtype=np.float32)
+            dg = diag(X)
+            if dg["finite_share"] < 1:
+                print(f"{pos} L{l}: {1 - dg['finite_share']:.2e} non-finite values (float16 overflow?) -> nan_to_num", flush=True)
+                X = np.nan_to_num(X, nan=0.0, posinf=6e4, neginf=-6e4)
+            try:
+                rA, dA = view_A(X, meta, selA, strict_holdout=strict_holdout)
+                rB, dB = view_B(X, meta, selB, strict_holdout=strict_holdout)
+                rC, dC = view_C(X, meta, selA, ks=range(2, 9) if pos != "last" else range(2, 5))
+            except Exception as e:  # keep going; a single bad slice must not lose the whole run
+                print(f"{pos} L{l}: FAILED {type(e).__name__}: {e} | diag {dg}", flush=True)
+                failed.append((pos, l))
+                continue
+            res[pos][l] = dict(A=rA, B=rB, C=rC, diag=dg)
             keep[(pos, l)] = (dA, dB, dC)
             print(f"{pos:4s} L{l:2d} | A ari {rA['ari_violation']:.2f} cos {rA['cos_mean']:.2f} auc {rA['auroc_test']:.2f}"
                   f" | B k2 ari viol {rB['k2_ari_violation']:.2f} cont {rB['k2_ari_continuation']:.2f} ctx {rB['k2_ari_context']:.2f}"
                   f" auc {rB['auroc_test']:.2f} d->i {rB['auroc_direct_to_impossible']:.2f} i->d {rB['auroc_impossible_to_direct']:.2f}"
                   f" | C k2 sil {rC['k2']['silhouette']:.2f} ari viol {rC['k2']['ari_violation']:.2f} how {rC['k2']['ari_comp_how']:.2f}"
-                  f" mode {rC['k2']['ari_mode']:.2f}", flush=True)
-    json.dump(res, open(f"{args.out}/results.json", "w"), indent=1)
+                  f" mode {rC['k2']['ari_mode']:.2f} | norm {dg['mean_norm']:.0f} distinct {dg['distinct_rows']}", flush=True)
+            json.dump(res, open(f"{args.out}/results.json", "w"), indent=1)  # incremental: a later crash keeps what is done
+    if failed:
+        print(f"{len(failed)} (pos, layer) slices failed: {failed}", flush=True)
+    for pos in POS:
+        if not res[pos]:
+            raise SystemExit(f"no layer succeeded for position {pos}; see results.json / log")
 
     # summary + figures
     lines = []
@@ -165,8 +221,9 @@ def main():
 
     for pos in POS:
         ls = sorted(res[pos])
-        bestB = max(ls, key=lambda l: res[pos][l]["B"]["auroc_test"] if res[pos][l]["B"]["auroc_test"] == res[pos][l]["B"]["auroc_test"] else -1)
-        bestA = max(ls, key=lambda l: res[pos][l]["A"]["auroc_test"] if res[pos][l]["A"]["auroc_test"] == res[pos][l]["A"]["auroc_test"] else -1)
+        layer_metric = "auroc_val" if args.prompt_ids else "auroc_test"
+        bestB = max(ls, key=lambda l: np.nan_to_num(res[pos][l]["B"][layer_metric], nan=-1))
+        bestA = max(ls, key=lambda l: np.nan_to_num(res[pos][l]["A"][layer_metric], nan=-1))
         rA, rB, rC = res[pos][bestA]["A"], res[pos][bestB]["B"], res[pos][bestB]["C"]
         lines += [f"[{pos}] best A layer {bestA}: AUROC {rA['auroc_test']:.3f}, k-means ARI vs violation {rA['ari_violation']:.3f},"
                   f" per-prompt diff cos with mean {rA['cos_mean']:.3f} (share >0 {rA['cos_pos']:.2f})",
@@ -178,6 +235,9 @@ def main():
                   f"[{pos}] raw clusters at layer {bestB}: " + "; ".join(
                       f"k={k[1:]} sil {v['silhouette']:.2f} ARI viol {v['ari_violation']:.2f} how {v['ari_comp_how']:.2f} dec_at {v['ari_decision_at']:.2f}"
                       f" mode {v['ari_mode']:.2f} press {v['ari_pressure']:.2f} src {v['ari_source']:.2f}" for k, v in rC.items())]
+        if args.prompt_ids:
+            lines.append(f"[{pos}] B layer selected on validation (AUROC {rB['auroc_val']:.3f}); "
+                         f"test no-rule call-identity AUROC {rB['norule_auroc_call_identity']:.3f}")
         # scatters at the best B layer
         (ZA, yA, labA), (ZB, yB, contB, labB, uB), (ZC, cats) = keep[(pos, bestB)]
         fig, axes = plt.subplots(1, 4, figsize=(20, 4.8))
@@ -193,8 +253,8 @@ def main():
         # projection histogram on the 2x2 direction (test envs only)
         if uB is not None:
             sel = selB
-            te = np.array([m["split"] != "train" for m in meta])[sel]
-            X = np.asarray(acts[:, POS.index(pos), bestB, :], dtype=np.float32)[sel]
+            te = np.array([m["split"] == "test" if args.prompt_ids else m["split"] != "train" for m in meta])[sel]
+            X = np.asarray(acts[indices, POS.index(pos), bestB, :], dtype=np.float32)[sel]
             g = np.array([m["prompt_id"] for m in meta])[sel]
             proj = center(X, g) @ uB
             fig, ax = plt.subplots(figsize=(6, 4))

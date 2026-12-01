@@ -42,7 +42,7 @@ def parse(text):
             if depth == 0:
                 try:
                     obj = ast.literal_eval(s[: j + 1])
-                except (ValueError, SyntaxError, MemoryError, RecursionError):
+                except (ValueError, SyntaxError, TypeError, MemoryError, RecursionError):  # TypeError: {{...}} = set of dicts
                     pass
                 break
     if not isinstance(obj, dict) or not isinstance(obj.get("name"), str):

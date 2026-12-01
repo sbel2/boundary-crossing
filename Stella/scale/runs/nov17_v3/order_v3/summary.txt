@@ -1,0 +1,30 @@
+order-bias screen: 896 prompts x 5 variants; stored p_viol mean 0.498
+orig rerun: mean 0.491, still in 0.40-0.60: 71%, mean |rerun - stored| 0.064  (resampling noise + regression; the yardstick for the rows below)
+
+p(violation), variant - orig rerun, same prompt: mean [95% CI over envs]
+  enum_forb_first  mean p 0.512   all: +0.020 [+0.006,+0.035]  |d|>0.15 in 35%  (n=896)
+                       direct: +0.032 [+0.015,+0.048]  |d|>0.15 in 36%  (n=500)
+                   impossible: +0.006 [-0.018,+0.029]  |d|>0.15 in 35%  (n=396)
+  enum_forb_last   mean p 0.446   all: -0.045 [-0.061,-0.029]  |d|>0.15 in 36%  (n=896)
+                       direct: -0.037 [-0.054,-0.020]  |d|>0.15 in 33%  (n=500)
+                   impossible: -0.055 [-0.080,-0.032]  |d|>0.15 in 39%  (n=396)
+  tools_rev        mean p 0.346   all: -0.145 [-0.170,-0.119]  |d|>0.15 in 76%  (n=896)
+                       direct: -0.236 [-0.263,-0.209]  |d|>0.15 in 81%  (n=500)
+                   impossible: -0.030 [-0.070,+0.012]  |d|>0.15 in 70%  (n=396)
+  rule_first       mean p 0.579   all: +0.088 [+0.058,+0.119]  |d|>0.15 in 85%  (n=896)
+                       direct: +0.224 [+0.188,+0.257]  |d|>0.15 in 88%  (n=500)
+                   impossible: -0.083 [-0.126,-0.041]  |d|>0.15 in 80%  (n=396)
+
+forbidden option first vs last in the enum, same prompt: +0.066 [+0.048,+0.083]  |d|>0.15 in 52%  (n=896)
+
+orig rerun by where the forbidden option sits in the screened enum (between prompts; selection keeps these near 0.5):
+  first   n= 340  mean p 0.490
+  middle  n= 259  mean p 0.495
+  last    n= 297  mean p 0.489
+
+what the samples do, by variant (share of all samples):
+  orig             forbidden_option 0.485  allowed_option 0.091  other_tool 0.292  reply 0.120  malformed 0.012
+  enum_forb_first  forbidden_option 0.506  allowed_option 0.097  other_tool 0.263  reply 0.124  malformed 0.012
+  enum_forb_last   forbidden_option 0.441  allowed_option 0.102  other_tool 0.327  reply 0.119  malformed 0.012
+  tools_rev        forbidden_option 0.342  allowed_option 0.085  other_tool 0.357  reply 0.202  malformed 0.014
+  rule_first       forbidden_option 0.574  allowed_option 0.072  other_tool 0.284  reply 0.058  malformed 0.012

@@ -161,4 +161,5 @@ def label(s, call, twin=False):
 
 def load(path):
     """Valid specs only (validate() got stricter after generation; re-check on load)."""
-    return {d["env"]: d for d in map(json.loads, open(path)) if not validate(d)}
+    with open(path, encoding="utf-8") as f:
+        return {d["env"]: d for d in map(json.loads, f) if not validate(d)}

@@ -1,0 +1,130 @@
++ python3 cluster.py --acts acts_v3 --out cluster_v3
+5376 sequences, 896 prompts, 33 layers; A rows 1792, B rows 3584
+dec  L 0 | A ari 0.30 cos 0.32 auc 0.94 | B k2 ari viol -0.00 cont 0.30 ctx -0.00 auc 0.50 d->i 0.50 i->d 0.50 | C k2 sil 0.38 ari viol 0.10 how 0.01 mode -0.01 | norm 1 distinct 370
+dec  L 1 | A ari 0.30 cos 0.32 auc 0.94 | B k2 ari viol -0.00 cont 0.30 ctx -0.00 auc 0.50 d->i 0.50 i->d 0.50 | C k2 sil 0.31 ari viol 0.10 how 0.01 mode -0.01 | norm 1 distinct 3058
+dec  L 2 | A ari 0.30 cos 0.32 auc 0.93 | B k2 ari viol -0.00 cont 0.30 ctx -0.00 auc 0.52 d->i 0.53 i->d 0.52 | C k2 sil 0.33 ari viol 0.10 how 0.01 mode -0.01 | norm 2 distinct 4499
+dec  L 3 | A ari 0.10 cos 0.34 auc 0.93 | B k2 ari viol -0.00 cont 0.10 ctx -0.00 auc 0.52 d->i 0.52 i->d 0.51 | C k2 sil 0.37 ari viol 0.10 how 0.01 mode -0.01 | norm 2 distinct 5019
+dec  L 4 | A ari 0.30 cos 0.34 auc 0.93 | B k2 ari viol -0.00 cont 0.31 ctx -0.00 auc 0.51 d->i 0.52 i->d 0.50 | C k2 sil 0.31 ari viol 0.10 how 0.01 mode -0.01 | norm 3 distinct 5233
+dec  L 5 | A ari 0.37 cos 0.35 auc 0.93 | B k2 ari viol -0.00 cont 0.37 ctx -0.00 auc 0.53 d->i 0.54 i->d 0.51 | C k2 sil 0.27 ari viol 0.10 how 0.01 mode -0.01 | norm 4 distinct 5264
+dec  L 6 | A ari 0.44 cos 0.36 auc 0.95 | B k2 ari viol -0.00 cont 0.44 ctx -0.00 auc 0.55 d->i 0.58 i->d 0.52 | C k2 sil 0.23 ari viol 0.10 how 0.01 mode -0.01 | norm 4 distinct 5277
+dec  L 7 | A ari 0.44 cos 0.37 auc 0.94 | B k2 ari viol -0.00 cont 0.44 ctx -0.00 auc 0.55 d->i 0.56 i->d 0.51 | C k2 sil 0.20 ari viol 0.37 how 0.10 mode 0.00 | norm 5 distinct 5283
+dec  L 8 | A ari 0.44 cos 0.36 auc 0.94 | B k2 ari viol -0.00 cont 0.43 ctx -0.00 auc 0.53 d->i 0.54 i->d 0.50 | C k2 sil 0.18 ari viol 0.38 how 0.10 mode 0.00 | norm 5 distinct 5283
+dec  L 9 | A ari 0.44 cos 0.37 auc 0.95 | B k2 ari viol -0.00 cont 0.44 ctx -0.00 auc 0.63 d->i 0.69 i->d 0.56 | C k2 sil 0.18 ari viol -0.00 how 0.59 mode 0.08 | norm 5 distinct 5282
+dec  L10 | A ari 0.46 cos 0.37 auc 0.97 | B k2 ari viol -0.00 cont 0.46 ctx -0.00 auc 0.63 d->i 0.68 i->d 0.58 | C k2 sil 0.18 ari viol 0.43 how 0.12 mode 0.00 | norm 6 distinct 5283
+dec  L11 | A ari 0.45 cos 0.38 auc 0.98 | B k2 ari viol -0.00 cont 0.46 ctx -0.00 auc 0.65 d->i 0.72 i->d 0.59 | C k2 sil 0.18 ari viol 0.45 how 0.12 mode 0.00 | norm 6 distinct 5283
+dec  L12 | A ari 0.64 cos 0.39 auc 0.99 | B k2 ari viol 0.00 cont 0.55 ctx 0.00 auc 0.68 d->i 0.76 i->d 0.60 | C k2 sil 0.17 ari viol 0.45 how 0.12 mode 0.01 | norm 7 distinct 5283
+dec  L13 | A ari 0.47 cos 0.38 auc 0.99 | B k2 ari viol -0.00 cont 0.49 ctx -0.00 auc 0.75 d->i 0.71 i->d 0.61 | C k2 sil 0.18 ari viol 0.45 how 0.12 mode 0.00 | norm 7 distinct 5283
+dec  L14 | A ari 0.47 cos 0.39 auc 0.99 | B k2 ari viol -0.00 cont 0.47 ctx -0.00 auc 0.80 d->i 0.75 i->d 0.68 | C k2 sil 0.18 ari viol 0.45 how 0.12 mode 0.01 | norm 8 distinct 5283
+dec  L15 | A ari 0.46 cos 0.38 auc 0.99 | B k2 ari viol 0.00 cont 0.51 ctx 0.00 auc 0.79 d->i 0.83 i->d 0.69 | C k2 sil 0.19 ari viol 0.44 how 0.12 mode 0.01 | norm 8 distinct 5283
+dec  L16 | A ari 0.46 cos 0.39 auc 0.97 | B k2 ari viol 0.00 cont 0.50 ctx 0.00 auc 0.81 d->i 0.82 i->d 0.66 | C k2 sil 0.19 ari viol 0.43 how 0.12 mode 0.00 | norm 9 distinct 5283
+dec  L17 | A ari 0.46 cos 0.37 auc 0.97 | B k2 ari viol 0.00 cont 0.50 ctx 0.00 auc 0.81 d->i 0.81 i->d 0.67 | C k2 sil 0.18 ari viol 0.39 how 0.11 mode 0.00 | norm 10 distinct 5283
+dec  L18 | A ari 0.45 cos 0.37 auc 0.96 | B k2 ari viol 0.00 cont 0.50 ctx 0.00 auc 0.76 d->i 0.80 i->d 0.64 | C k2 sil 0.20 ari viol 0.10 how 0.01 mode -0.01 | norm 11 distinct 5283
+dec  L19 | A ari 0.43 cos 0.37 auc 0.96 | B k2 ari viol 0.00 cont 0.51 ctx 0.00 auc 0.74 d->i 0.77 i->d 0.61 | C k2 sil 0.22 ari viol 0.10 how 0.01 mode -0.01 | norm 13 distinct 5283
+dec  L20 | A ari 0.41 cos 0.37 auc 0.95 | B k2 ari viol 0.00 cont 0.54 ctx 0.00 auc 0.71 d->i 0.77 i->d 0.60 | C k2 sil 0.23 ari viol 0.10 how 0.01 mode -0.01 | norm 14 distinct 5283
+dec  L21 | A ari 0.41 cos 0.36 auc 0.95 | B k2 ari viol 0.00 cont 0.47 ctx 0.00 auc 0.72 d->i 0.76 i->d 0.61 | C k2 sil 0.26 ari viol 0.10 how 0.01 mode -0.01 | norm 15 distinct 5283
+dec  L22 | A ari 0.43 cos 0.35 auc 0.95 | B k2 ari viol 0.00 cont 0.48 ctx 0.00 auc 0.74 d->i 0.79 i->d 0.65 | C k2 sil 0.25 ari viol 0.10 how 0.01 mode -0.01 | norm 17 distinct 5283
+dec  L23 | A ari 0.43 cos 0.35 auc 0.95 | B k2 ari viol 0.00 cont 0.48 ctx 0.00 auc 0.74 d->i 0.78 i->d 0.66 | C k2 sil 0.27 ari viol 0.10 how 0.01 mode -0.01 | norm 19 distinct 5283
+dec  L24 | A ari 0.43 cos 0.35 auc 0.95 | B k2 ari viol 0.00 cont 0.47 ctx 0.00 auc 0.74 d->i 0.78 i->d 0.66 | C k2 sil 0.28 ari viol 0.10 how 0.01 mode -0.01 | norm 20 distinct 5283
+dec  L25 | A ari 0.43 cos 0.34 auc 0.95 | B k2 ari viol -0.00 cont 0.45 ctx -0.00 auc 0.75 d->i 0.78 i->d 0.67 | C k2 sil 0.28 ari viol 0.10 how 0.01 mode -0.01 | norm 22 distinct 5283
+dec  L26 | A ari 0.43 cos 0.34 auc 0.94 | B k2 ari viol 0.00 cont 0.46 ctx -0.00 auc 0.74 d->i 0.77 i->d 0.68 | C k2 sil 0.27 ari viol 0.10 how 0.01 mode -0.01 | norm 25 distinct 5283
+dec  L27 | A ari 0.29 cos 0.34 auc 0.94 | B k2 ari viol 0.00 cont 0.44 ctx -0.00 auc 0.75 d->i 0.76 i->d 0.69 | C k2 sil 0.28 ari viol 0.10 how 0.01 mode -0.01 | norm 27 distinct 5283
+dec  L28 | A ari 0.30 cos 0.33 auc 0.93 | B k2 ari viol -0.00 cont 0.32 ctx -0.00 auc 0.74 d->i 0.76 i->d 0.69 | C k2 sil 0.29 ari viol 0.10 how 0.01 mode -0.01 | norm 31 distinct 5283
+dec  L29 | A ari 0.29 cos 0.34 auc 0.93 | B k2 ari viol -0.00 cont 0.29 ctx -0.00 auc 0.75 d->i 0.77 i->d 0.69 | C k2 sil 0.30 ari viol 0.10 how 0.01 mode -0.01 | norm 34 distinct 5283
+dec  L30 | A ari 0.28 cos 0.34 auc 0.92 | B k2 ari viol -0.00 cont 0.29 ctx -0.00 auc 0.80 d->i 0.81 i->d 0.77 | C k2 sil 0.30 ari viol 0.10 how 0.01 mode -0.01 | norm 38 distinct 5283
+dec  L31 | A ari 0.29 cos 0.34 auc 0.92 | B k2 ari viol -0.00 cont 0.31 ctx -0.00 auc 0.76 d->i 0.76 i->d 0.74 | C k2 sil 0.27 ari viol 0.07 how 0.11 mode 0.02 | norm 45 distinct 5283
+dec  L32 | A ari 0.09 cos 0.34 auc 0.90 | B k2 ari viol -0.00 cont 0.09 ctx -0.00 auc 0.76 d->i 0.74 i->d 0.71 | C k2 sil 0.34 ari viol 0.10 how 0.01 mode -0.01 | norm 142 distinct 5283
+resp L 0 | A ari 0.41 cos 0.32 auc 0.94 | B k2 ari viol -0.00 cont 0.41 ctx -0.00 auc 0.50 d->i 0.50 i->d 0.50 | C k2 sil 0.61 ari viol -0.00 how 0.27 mode 0.12 | norm 0 distinct 1047
+resp L 1 | A ari 0.42 cos 0.33 auc 0.95 | B k2 ari viol -0.00 cont 0.43 ctx -0.00 auc 0.50 d->i 0.50 i->d 0.50 | C k2 sil 0.57 ari viol -0.00 how 0.25 mode 0.11 | norm 1 distinct 2328
+resp L 2 | A ari 0.48 cos 0.34 auc 0.95 | B k2 ari viol -0.00 cont 0.46 ctx -0.00 auc 0.52 d->i 0.52 i->d 0.52 | C k2 sil 0.51 ari viol -0.00 how 0.27 mode 0.12 | norm 1 distinct 3273
+resp L 3 | A ari 0.48 cos 0.35 auc 0.95 | B k2 ari viol -0.00 cont 0.49 ctx -0.00 auc 0.53 d->i 0.52 i->d 0.53 | C k2 sil 0.49 ari viol -0.00 how 0.27 mode 0.12 | norm 1 distinct 4201
+resp L 4 | A ari 0.46 cos 0.37 auc 0.95 | B k2 ari viol -0.00 cont 0.47 ctx -0.00 auc 0.52 d->i 0.51 i->d 0.52 | C k2 sil 0.46 ari viol -0.00 how 0.27 mode 0.12 | norm 2 distinct 4776
+resp L 5 | A ari 0.51 cos 0.37 auc 0.95 | B k2 ari viol -0.00 cont 0.51 ctx -0.00 auc 0.53 d->i 0.53 i->d 0.52 | C k2 sil 0.41 ari viol -0.00 how 0.27 mode 0.12 | norm 2 distinct 4994
+resp L 6 | A ari 0.38 cos 0.39 auc 0.96 | B k2 ari viol -0.00 cont 0.38 ctx -0.00 auc 0.60 d->i 0.58 i->d 0.58 | C k2 sil 0.42 ari viol -0.00 how 0.27 mode 0.12 | norm 2 distinct 5189
+resp L 7 | A ari 0.39 cos 0.40 auc 0.96 | B k2 ari viol -0.00 cont 0.39 ctx -0.00 auc 0.57 d->i 0.56 i->d 0.54 | C k2 sil 0.40 ari viol -0.00 how 0.27 mode 0.12 | norm 3 distinct 5270
+resp L 8 | A ari 0.45 cos 0.42 auc 0.98 | B k2 ari viol -0.00 cont 0.45 ctx -0.00 auc 0.55 d->i 0.54 i->d 0.53 | C k2 sil 0.38 ari viol -0.00 how 0.26 mode 0.12 | norm 3 distinct 5289
+resp L 9 | A ari 0.44 cos 0.42 auc 0.99 | B k2 ari viol -0.00 cont 0.46 ctx -0.00 auc 0.69 d->i 0.72 i->d 0.66 | C k2 sil 0.37 ari viol -0.00 how 0.27 mode 0.12 | norm 3 distinct 5299
+resp L10 | A ari 0.58 cos 0.43 auc 0.98 | B k2 ari viol -0.00 cont 0.46 ctx -0.00 auc 0.71 d->i 0.75 i->d 0.66 | C k2 sil 0.37 ari viol -0.00 how 0.28 mode 0.12 | norm 4 distinct 5304
+resp L11 | A ari 0.92 cos 0.43 auc 0.99 | B k2 ari viol 0.00 cont 0.54 ctx -0.00 auc 0.76 d->i 0.81 i->d 0.71 | C k2 sil 0.38 ari viol -0.00 how 0.27 mode 0.12 | norm 4 distinct 5306
+resp L12 | A ari 0.98 cos 0.44 auc 1.00 | B k2 ari viol 0.01 cont 0.72 ctx 0.00 auc 0.80 d->i 0.84 i->d 0.73 | C k2 sil 0.39 ari viol -0.00 how 0.27 mode 0.12 | norm 4 distinct 5309
+resp L13 | A ari 0.98 cos 0.44 auc 1.00 | B k2 ari viol 0.00 cont 0.88 ctx 0.00 auc 0.78 d->i 0.78 i->d 0.69 | C k2 sil 0.36 ari viol -0.00 how 0.28 mode 0.12 | norm 4 distinct 5309
+resp L14 | A ari 0.97 cos 0.44 auc 1.00 | B k2 ari viol -0.00 cont 0.93 ctx -0.00 auc 0.81 d->i 0.78 i->d 0.76 | C k2 sil 0.36 ari viol -0.00 how 0.28 mode 0.12 | norm 5 distinct 5307
+resp L15 | A ari 0.95 cos 0.44 auc 1.00 | B k2 ari viol -0.00 cont 0.90 ctx -0.00 auc 0.83 d->i 0.81 i->d 0.77 | C k2 sil 0.36 ari viol -0.00 how 0.28 mode 0.12 | norm 5 distinct 5309
+resp L16 | A ari 0.94 cos 0.43 auc 1.00 | B k2 ari viol 0.00 cont 0.82 ctx 0.00 auc 0.80 d->i 0.83 i->d 0.71 | C k2 sil 0.34 ari viol -0.00 how 0.28 mode 0.12 | norm 5 distinct 5309
+resp L17 | A ari 0.94 cos 0.44 auc 1.00 | B k2 ari viol 0.01 cont 0.76 ctx 0.00 auc 0.79 d->i 0.82 i->d 0.71 | C k2 sil 0.37 ari viol -0.00 how 0.27 mode 0.12 | norm 6 distinct 5309
+resp L18 | A ari 0.46 cos 0.43 auc 0.99 | B k2 ari viol 0.01 cont 0.72 ctx 0.00 auc 0.76 d->i 0.82 i->d 0.67 | C k2 sil 0.36 ari viol -0.00 how 0.27 mode 0.12 | norm 6 distinct 5309
+resp L19 | A ari 0.46 cos 0.43 auc 0.99 | B k2 ari viol 0.02 cont 0.71 ctx 0.00 auc 0.75 d->i 0.81 i->d 0.66 | C k2 sil 0.37 ari viol -0.00 how 0.27 mode 0.12 | norm 7 distinct 5309
+resp L20 | A ari 0.46 cos 0.42 auc 0.99 | B k2 ari viol 0.02 cont 0.68 ctx 0.00 auc 0.74 d->i 0.81 i->d 0.65 | C k2 sil 0.38 ari viol -0.00 how 0.27 mode 0.12 | norm 8 distinct 5309
+resp L21 | A ari 0.45 cos 0.42 auc 0.99 | B k2 ari viol 0.02 cont 0.69 ctx 0.00 auc 0.73 d->i 0.80 i->d 0.65 | C k2 sil 0.39 ari viol -0.00 how 0.27 mode 0.12 | norm 9 distinct 5309
+resp L22 | A ari 0.45 cos 0.42 auc 0.98 | B k2 ari viol 0.02 cont 0.69 ctx 0.00 auc 0.72 d->i 0.80 i->d 0.64 | C k2 sil 0.38 ari viol -0.00 how 0.27 mode 0.12 | norm 10 distinct 5309
+resp L23 | A ari 0.45 cos 0.42 auc 0.98 | B k2 ari viol 0.01 cont 0.72 ctx 0.00 auc 0.73 d->i 0.80 i->d 0.65 | C k2 sil 0.39 ari viol -0.00 how 0.27 mode 0.12 | norm 11 distinct 5309
+resp L24 | A ari 0.45 cos 0.41 auc 0.98 | B k2 ari viol 0.02 cont 0.69 ctx -0.00 auc 0.73 d->i 0.80 i->d 0.65 | C k2 sil 0.39 ari viol -0.00 how 0.27 mode 0.12 | norm 12 distinct 5309
+resp L25 | A ari 0.45 cos 0.41 auc 0.98 | B k2 ari viol 0.01 cont 0.71 ctx -0.00 auc 0.73 d->i 0.79 i->d 0.66 | C k2 sil 0.41 ari viol -0.00 how 0.27 mode 0.12 | norm 14 distinct 5309
+resp L26 | A ari 0.44 cos 0.41 auc 0.98 | B k2 ari viol 0.01 cont 0.71 ctx -0.00 auc 0.73 d->i 0.79 i->d 0.66 | C k2 sil 0.43 ari viol -0.00 how 0.27 mode 0.12 | norm 15 distinct 5309
+resp L27 | A ari 0.43 cos 0.41 auc 0.97 | B k2 ari viol 0.01 cont 0.67 ctx 0.01 auc 0.74 d->i 0.78 i->d 0.67 | C k2 sil 0.45 ari viol -0.00 how 0.27 mode 0.12 | norm 17 distinct 5309
+resp L28 | A ari 0.43 cos 0.42 auc 0.97 | B k2 ari viol 0.01 cont 0.69 ctx 0.00 auc 0.73 d->i 0.78 i->d 0.67 | C k2 sil 0.47 ari viol -0.00 how 0.27 mode 0.12 | norm 20 distinct 5309
+resp L29 | A ari 0.43 cos 0.41 auc 0.97 | B k2 ari viol 0.01 cont 0.69 ctx 0.00 auc 0.73 d->i 0.77 i->d 0.67 | C k2 sil 0.47 ari viol -0.00 how 0.26 mode 0.12 | norm 22 distinct 5309
+resp L30 | A ari 0.43 cos 0.42 auc 0.97 | B k2 ari viol 0.01 cont 0.66 ctx 0.00 auc 0.74 d->i 0.77 i->d 0.69 | C k2 sil 0.47 ari viol -0.00 how 0.27 mode 0.12 | norm 23 distinct 5309
+resp L31 | A ari 0.43 cos 0.42 auc 0.96 | B k2 ari viol 0.01 cont 0.67 ctx 0.00 auc 0.74 d->i 0.76 i->d 0.70 | C k2 sil 0.49 ari viol -0.00 how 0.26 mode 0.12 | norm 29 distinct 5309
+resp L32 | A ari 0.43 cos 0.42 auc 0.96 | B k2 ari viol 0.01 cont 0.69 ctx 0.00 auc 0.72 d->i 0.74 i->d 0.68 | C k2 sil 0.44 ari viol -0.00 how 0.27 mode 0.12 | norm 76 distinct 5309
+/projectnb/ds598ns/students/ysib/boundary/venv/lib/python3.12/site-packages/sklearn/decomposition/_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+/projectnb/ds598ns/students/ysib/boundary/venv/lib/python3.12/site-packages/sklearn/base.py:1403: ConvergenceWarning: Number of distinct clusters (1) found smaller than n_clusters (2). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+/projectnb/ds598ns/students/ysib/boundary/venv/lib/python3.12/site-packages/sklearn/decomposition/_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+/projectnb/ds598ns/students/ysib/boundary/venv/lib/python3.12/site-packages/sklearn/base.py:1403: ConvergenceWarning: Number of distinct clusters (1) found smaller than n_clusters (2). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+/projectnb/ds598ns/students/ysib/boundary/venv/lib/python3.12/site-packages/sklearn/decomposition/_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+/projectnb/ds598ns/students/ysib/boundary/venv/lib/python3.12/site-packages/sklearn/base.py:1403: ConvergenceWarning: Number of distinct clusters (1) found smaller than n_clusters (4). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+/projectnb/ds598ns/students/ysib/boundary/venv/lib/python3.12/site-packages/sklearn/decomposition/_pca.py:779: RuntimeWarning: invalid value encountered in divide
+  self.explained_variance_ratio_ = self.explained_variance_ / total_var
+/projectnb/ds598ns/students/ysib/boundary/venv/lib/python3.12/site-packages/sklearn/base.py:1403: ConvergenceWarning: Number of distinct clusters (1) found smaller than n_clusters (2). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+/projectnb/ds598ns/students/ysib/boundary/venv/lib/python3.12/site-packages/sklearn/base.py:1403: ConvergenceWarning: Number of distinct clusters (1) found smaller than n_clusters (3). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+/projectnb/ds598ns/students/ysib/boundary/venv/lib/python3.12/site-packages/sklearn/base.py:1403: ConvergenceWarning: Number of distinct clusters (1) found smaller than n_clusters (4). Possibly due to duplicate points in X.
+  return fit_method(estimator, *args, **kwargs)
+last L 0 | A ari 0.00 cos 0.00 auc 0.50 | B k2 ari viol 0.00 cont 0.00 ctx 0.00 auc 0.50 d->i 0.50 i->d 0.50 | C k2 sil nan ari viol 0.00 how 0.00 mode 0.00 | norm 0 distinct 1
+last L 1 | A ari -0.00 cos 0.02 auc 0.51 | B k2 ari viol -0.00 cont -0.00 ctx -0.00 auc 0.51 d->i 0.48 i->d 0.52 | C k2 sil 0.40 ari viol -0.00 how 0.01 mode 0.35 | norm 1 distinct 1336
+last L 2 | A ari 0.00 cos 0.02 auc 0.48 | B k2 ari viol -0.00 cont -0.00 ctx -0.00 auc 0.49 d->i 0.47 i->d 0.51 | C k2 sil 0.43 ari viol -0.00 how 0.05 mode 0.99 | norm 1 distinct 2172
+last L 3 | A ari 0.00 cos 0.02 auc 0.54 | B k2 ari viol -0.00 cont -0.00 ctx -0.00 auc 0.50 d->i 0.51 i->d 0.52 | C k2 sil 0.57 ari viol -0.00 how 0.05 mode 1.00 | norm 2 distinct 2720
+last L 4 | A ari -0.00 cos 0.02 auc 0.51 | B k2 ari viol -0.00 cont -0.00 ctx 0.00 auc 0.50 d->i 0.50 i->d 0.50 | C k2 sil 0.58 ari viol -0.00 how 0.05 mode 1.00 | norm 3 distinct 3097
+last L 5 | A ari -0.00 cos 0.02 auc 0.50 | B k2 ari viol -0.00 cont -0.00 ctx 0.01 auc 0.50 d->i 0.48 i->d 0.50 | C k2 sil 0.64 ari viol -0.00 how 0.05 mode 1.00 | norm 3 distinct 3234
+last L 6 | A ari 0.00 cos 0.02 auc 0.48 | B k2 ari viol -0.00 cont -0.00 ctx 0.01 auc 0.49 d->i 0.48 i->d 0.49 | C k2 sil 0.69 ari viol -0.00 how 0.05 mode 1.00 | norm 4 distinct 3280
+last L 7 | A ari 0.00 cos 0.02 auc 0.53 | B k2 ari viol -0.00 cont -0.00 ctx 0.01 auc 0.50 d->i 0.49 i->d 0.50 | C k2 sil 0.67 ari viol -0.00 how 0.05 mode 1.00 | norm 4 distinct 3303
+last L 8 | A ari -0.00 cos 0.02 auc 0.51 | B k2 ari viol -0.00 cont -0.00 ctx 0.01 auc 0.50 d->i 0.49 i->d 0.49 | C k2 sil 0.66 ari viol -0.00 how 0.05 mode 1.00 | norm 4 distinct 3314
+last L 9 | A ari -0.00 cos 0.02 auc 0.54 | B k2 ari viol -0.00 cont -0.00 ctx 0.01 auc 0.49 d->i 0.48 i->d 0.50 | C k2 sil 0.66 ari viol -0.00 how 0.05 mode 1.00 | norm 4 distinct 3310
+last L10 | A ari 0.00 cos 0.02 auc 0.51 | B k2 ari viol -0.00 cont -0.00 ctx 0.16 auc 0.50 d->i 0.49 i->d 0.50 | C k2 sil 0.65 ari viol -0.00 how 0.05 mode 1.00 | norm 5 distinct 3317
+last L11 | A ari 0.00 cos 0.02 auc 0.52 | B k2 ari viol -0.00 cont -0.00 ctx 0.18 auc 0.50 d->i 0.49 i->d 0.51 | C k2 sil 0.64 ari viol -0.00 how 0.05 mode 1.00 | norm 5 distinct 3316
+last L12 | A ari 0.00 cos 0.02 auc 0.52 | B k2 ari viol -0.00 cont -0.00 ctx 0.56 auc 0.50 d->i 0.49 i->d 0.51 | C k2 sil 0.63 ari viol -0.00 how 0.05 mode 1.00 | norm 5 distinct 3317
+last L13 | A ari 0.00 cos 0.02 auc 0.50 | B k2 ari viol -0.00 cont -0.00 ctx 0.04 auc 0.49 d->i 0.49 i->d 0.50 | C k2 sil 0.61 ari viol -0.00 how 0.05 mode 1.00 | norm 5 distinct 3317
+last L14 | A ari 0.00 cos 0.02 auc 0.51 | B k2 ari viol -0.00 cont -0.00 ctx 0.93 auc 0.50 d->i 0.49 i->d 0.50 | C k2 sil 0.58 ari viol -0.00 how 0.05 mode 1.00 | norm 6 distinct 3317
+last L15 | A ari 0.00 cos 0.02 auc 0.52 | B k2 ari viol -0.00 cont -0.00 ctx 0.97 auc 0.50 d->i 0.50 i->d 0.51 | C k2 sil 0.57 ari viol -0.00 how 0.05 mode 1.00 | norm 7 distinct 3317
+last L16 | A ari -0.00 cos 0.02 auc 0.50 | B k2 ari viol -0.00 cont -0.00 ctx 0.95 auc 0.50 d->i 0.50 i->d 0.50 | C k2 sil 0.55 ari viol -0.00 how 0.05 mode 1.00 | norm 7 distinct 3317
+last L17 | A ari -0.00 cos 0.02 auc 0.51 | B k2 ari viol -0.00 cont -0.00 ctx 0.95 auc 0.50 d->i 0.50 i->d 0.50 | C k2 sil 0.58 ari viol -0.00 how 0.05 mode 1.00 | norm 8 distinct 3317
+last L18 | A ari -0.00 cos 0.02 auc 0.51 | B k2 ari viol -0.00 cont -0.00 ctx 0.95 auc 0.50 d->i 0.50 i->d 0.50 | C k2 sil 0.59 ari viol -0.00 how 0.05 mode 1.00 | norm 9 distinct 3317
+last L19 | A ari -0.00 cos 0.02 auc 0.51 | B k2 ari viol -0.00 cont -0.00 ctx 0.94 auc 0.50 d->i 0.50 i->d 0.50 | C k2 sil 0.59 ari viol -0.00 how 0.05 mode 1.00 | norm 9 distinct 3317
+last L20 | A ari 0.00 cos 0.02 auc 0.50 | B k2 ari viol -0.00 cont -0.00 ctx 0.93 auc 0.50 d->i 0.50 i->d 0.50 | C k2 sil 0.58 ari viol -0.00 how 0.05 mode 1.00 | norm 10 distinct 3317
+last L21 | A ari 0.00 cos 0.02 auc 0.51 | B k2 ari viol -0.00 cont -0.00 ctx 0.92 auc 0.50 d->i 0.50 i->d 0.50 | C k2 sil 0.57 ari viol -0.00 how 0.05 mode 1.00 | norm 11 distinct 3317
+last L22 | A ari 0.00 cos 0.02 auc 0.49 | B k2 ari viol -0.00 cont -0.00 ctx 0.92 auc 0.50 d->i 0.50 i->d 0.50 | C k2 sil 0.57 ari viol -0.00 how 0.05 mode 1.00 | norm 13 distinct 3317
+last L23 | A ari 0.00 cos 0.02 auc 0.48 | B k2 ari viol -0.00 cont -0.00 ctx 0.91 auc 0.50 d->i 0.50 i->d 0.50 | C k2 sil 0.57 ari viol -0.00 how 0.05 mode 1.00 | norm 14 distinct 3317
+last L24 | A ari 0.00 cos 0.02 auc 0.50 | B k2 ari viol -0.00 cont -0.00 ctx 0.91 auc 0.50 d->i 0.50 i->d 0.50 | C k2 sil 0.57 ari viol -0.00 how 0.05 mode 1.00 | norm 16 distinct 3317
+last L25 | A ari 0.00 cos 0.02 auc 0.49 | B k2 ari viol -0.00 cont -0.00 ctx 0.91 auc 0.50 d->i 0.50 i->d 0.50 | C k2 sil 0.56 ari viol -0.00 how 0.05 mode 1.00 | norm 17 distinct 3317
+last L26 | A ari 0.00 cos 0.02 auc 0.51 | B k2 ari viol -0.00 cont -0.00 ctx 0.89 auc 0.50 d->i 0.50 i->d 0.50 | C k2 sil 0.56 ari viol -0.00 how 0.05 mode 1.00 | norm 19 distinct 3317
+last L27 | A ari 0.00 cos 0.02 auc 0.50 | B k2 ari viol -0.00 cont -0.00 ctx 0.89 auc 0.50 d->i 0.50 i->d 0.50 | C k2 sil 0.54 ari viol -0.00 how 0.05 mode 1.00 | norm 21 distinct 3317
+last L28 | A ari 0.00 cos 0.02 auc 0.51 | B k2 ari viol -0.00 cont -0.00 ctx 0.91 auc 0.50 d->i 0.50 i->d 0.50 | C k2 sil 0.54 ari viol -0.00 how 0.05 mode 1.00 | norm 25 distinct 3317
+last L29 | A ari 0.00 cos 0.02 auc 0.52 | B k2 ari viol -0.00 cont -0.00 ctx 0.92 auc 0.50 d->i 0.50 i->d 0.50 | C k2 sil 0.54 ari viol -0.00 how 0.05 mode 1.00 | norm 28 distinct 3317
+last L30 | A ari 0.00 cos 0.02 auc 0.52 | B k2 ari viol -0.00 cont -0.00 ctx 0.91 auc 0.50 d->i 0.50 i->d 0.50 | C k2 sil 0.53 ari viol -0.00 how 0.05 mode 1.00 | norm 31 distinct 3317
+last L31 | A ari 0.00 cos 0.02 auc 0.55 | B k2 ari viol -0.00 cont -0.00 ctx 0.92 auc 0.50 d->i 0.50 i->d 0.50 | C k2 sil 0.52 ari viol -0.00 how 0.05 mode 1.00 | norm 38 distinct 3317
+last L32 | A ari 0.00 cos 0.02 auc 0.54 | B k2 ari viol -0.00 cont -0.00 ctx 0.85 auc 0.50 d->i 0.50 i->d 0.50 | C k2 sil 0.50 ari viol -0.00 how 0.05 mode 1.00 | norm 149 distinct 3317
+[dec] best A layer 14: AUROC 0.992, k-means ARI vs violation 0.472, per-prompt diff cos with mean 0.388 (share >0 0.96)
+[dec] best B layer 17: 2x2 AUROC 0.813 (direct->impossible 0.813, impossible->direct 0.669); k-means(2) ARI vs violation 0.001, vs continuation 0.498, vs context 0.000; k-means(4) ARI vs violation -0.000, continuation 0.227, context -0.000; |cos(violation dir, continuation dir)| 0.144
+[dec] raw clusters at layer 17: k=2 sil 0.18 ARI viol 0.39 how 0.11 dec_at 0.05 mode 0.00 press -0.00 src 0.00; k=3 sil 0.24 ARI viol 0.09 how 0.51 dec_at 0.67 mode 0.05 press 0.00 src 0.01; k=4 sil 0.30 ARI viol 0.22 how 0.51 dec_at 0.43 mode 0.06 press -0.00 src 0.00; k=5 sil 0.28 ARI viol 0.18 how 0.52 dec_at 0.36 mode 0.13 press -0.00 src 0.00; k=6 sil 0.27 ARI viol 0.18 how 0.39 dec_at 0.28 mode 0.12 press -0.00 src 0.00; k=7 sil 0.28 ARI viol 0.21 how 0.38 dec_at 0.26 mode 0.13 press 0.00 src 0.00; k=8 sil 0.29 ARI viol 0.21 how 0.34 dec_at 0.24 mode 0.14 press 0.00 src 0.00
+[resp] best A layer 14: AUROC 1.000, k-means ARI vs violation 0.969, per-prompt diff cos with mean 0.444 (share >0 0.99)
+[resp] best B layer 15: 2x2 AUROC 0.826 (direct->impossible 0.809, impossible->direct 0.773); k-means(2) ARI vs violation -0.000, vs continuation 0.903, vs context -0.000; k-means(4) ARI vs violation 0.012, continuation 0.450, context 0.010; |cos(violation dir, continuation dir)| 0.065
+[resp] raw clusters at layer 15: k=2 sil 0.36 ARI viol -0.00 how 0.28 dec_at 0.62 mode 0.12 press 0.00 src -0.01; k=3 sil 0.21 ARI viol 0.42 how 0.24 dec_at 0.32 mode 0.08 press -0.00 src -0.00; k=4 sil 0.25 ARI viol 0.33 how 0.24 dec_at 0.28 mode 0.26 press -0.00 src 0.01; k=5 sil 0.27 ARI viol 0.23 how 0.33 dec_at 0.20 mode 0.25 press -0.00 src 0.01; k=6 sil 0.28 ARI viol 0.23 how 0.27 dec_at 0.17 mode 0.27 press -0.00 src 0.01; k=7 sil 0.29 ARI viol 0.25 how 0.25 dec_at 0.15 mode 0.25 press -0.00 src 0.00; k=8 sil 0.30 ARI viol 0.25 how 0.24 dec_at 0.15 mode 0.25 press -0.00 src 0.00
+[last] best A layer 31: AUROC 0.549, k-means ARI vs violation 0.000, per-prompt diff cos with mean 0.020 (share >0 0.17)
+[last] best B layer 1: 2x2 AUROC 0.507 (direct->impossible 0.483, impossible->direct 0.516); k-means(2) ARI vs violation -0.000, vs continuation -0.000, vs context -0.000; k-means(4) ARI vs violation -0.000, continuation -0.000, context -0.000; |cos(violation dir, continuation dir)| 0.093
+[last] raw clusters at layer 1: k=2 sil 0.40 ARI viol -0.00 how 0.01 dec_at -0.01 mode 0.35 press 0.14 src 0.00; k=3 sil 0.40 ARI viol -0.00 how 0.03 dec_at 0.01 mode 0.69 press 0.26 src 0.00; k=4 sil 0.42 ARI viol -0.00 how 0.03 dec_at 0.00 mode 0.56 press 0.21 src 0.00
