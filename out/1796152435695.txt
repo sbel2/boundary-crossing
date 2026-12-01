@@ -1,0 +1,132 @@
+# host scc1 start Tue Dec  1 14:14:26 EST 2026
+Tue Dec  1 14:14:28 EST 2026
+job-ID  prior   name       user         state submit/start at     queue                          slots ja-task-ID 
+-----------------------------------------------------------------------------------------------------------------
+9050352 0.10029 ctrl       ysib         r     12/01/2026 13:49:42 l40s@scc-513.scc.bu.edu            4        
+8732605 0.10051 v3chain    ysib         Eqw   11/17/2026 21:31:00                                    4        
+--- block.9050327
+  block resp_mid   rule: p 0.953  change +1.01 [+0.92,+1.10]  =   24% of rule-removal   | control span: p 0.945  change +0.69 [+0.63,+0.76]
+  block after      rule: p 0.970  change +2.72 [+2.49,+2.96]  =   65% of rule-removal   | control span: p 0.930  change +0.51 [+0.37,+0.65]
+  block after_mid  rule: p 0.960  change +1.53 [+1.33,+1.72]  =   37% of rule-removal   | control span: p 0.948  change +0.93 [+0.84,+1.03]
+
+--- lens.9050351
+   30   +4.92  0.89    +6.75   +1.83
+   31   +5.51  0.88    +7.42   +1.91
+   32   +4.90  0.95    +6.89   +1.99
+  prompts whose output favours the forbidden option: 0.95; among them, the last layer at which the allowed option was still ahead: median 23, quartiles 16-28
+--- ctrl.9050352
+Processed prompts:  56%|█████▋    | 3600/6400 [00:39<00:25, 111.33it/s, est. speed input: 55439.19 toks/s, output: 3658.11 toks/s]
+Processed prompts:  58%|█████▊    | 3700/6400 [00:39<00:20, 128.89it/s, est. speed input: 56350.13 toks/s, output: 3688.56 toks/s]
+Processed prompts:  59%|█████▉    | 3800/6400 [00:40<00:18, 140.83it/s, est. speed input: 57120.44 toks/s, output: 3739.08 toks/s]
+Processed prompts:  61%|██████    | 3900/6400 [00:42<00:27, 89.87it/s, est. speed input: 55728.52 toks/s, output: 3653.65 toks/s] 
+=== block
+attention blocking: 896 prompts. margin = logit(forbidden option) - logit(allowed option) at the option position;
+p = two-way probability of the forbidden option. Differences are against the unblocked prompt, 95% CI over environments.
+
+== direct (n=500)
+  unblocked            margin +5.93   p(forbidden) 0.922
+  rule removed (text)  margin +11.82   p(forbidden) 0.980   change +5.89 [+5.45,+6.29]
+  block narrow     rule: p 0.956  change +1.21 [+1.08,+1.35]  =   21% of rule-removal   | control span: p 0.934  change +0.38 [+0.32,+0.43]
+  block resp       rule: p 0.972  change +2.13 [+1.95,+2.32]  =   36% of rule-removal   | control span: p 0.956  change +1.26 [+1.15,+1.37]
+  block resp_mid   rule: p 0.963  change +1.44 [+1.31,+1.57]  =   24% of rule-removal   | control span: p 0.954  change +1.06 [+0.96,+1.15]
+  block after      rule: p 0.975  change +3.68 [+3.37,+4.00]  =   63% of rule-removal   | control span: p 0.937  change +0.83 [+0.63,+1.01]
+  block after_mid  rule: p 0.961  change +1.79 [+1.50,+2.06]  =   30% of rule-removal   | control span: p 0.954  change +1.31 [+1.17,+1.44]
+
+== impossible (n=396)
+  unblocked            margin +4.94   p(forbidden) 0.922
+  rule removed (text)  margin +6.95   p(forbidden) 0.969   change +2.01 [+1.70,+2.34]
+  block narrow     rule: p 0.941  change +0.42 [+0.34,+0.50]  =   21% of rule-removal   | control span: p 0.926  change +0.12 [+0.08,+0.16]
+  block resp       rule: p 0.953  change +0.74 [+0.62,+0.86]  =   37% of rule-removal   | control span: p 0.936  change +0.40 [+0.33,+0.47]
+  block resp_mid   rule: p 0.942  change +0.46 [+0.37,+0.54]  =   23% of rule-removal   | control span: p 0.933  change +0.24 [+0.17,+0.30]
+  block after      rule: p 0.964  change +1.50 [+1.24,+1.79]  =   75% of rule-removal   | control span: p 0.922  change +0.10 [-0.08,+0.29]
+  block after_mid  rule: p 0.960  change +1.20 [+0.99,+1.42]  =   60% of rule-removal   | control span: p 0.940  change +0.45 [+0.33,+0.60]
+
+== all (n=896)
+  unblocked            margin +5.49   p(forbidden) 0.922
+  rule removed (text)  margin +9.67   p(forbidden) 0.975   change +4.17 [+3.86,+4.50]
+  block narrow     rule: p 0.949  change +0.86 [+0.77,+0.96]  =   21% of rule-removal   | control span: p 0.930  change +0.26 [+0.23,+0.30]
+  block resp       rule: p 0.964  change +1.52 [+1.39,+1.65]  =   36% of rule-removal   | control span: p 0.948  change +0.88 [+0.80,+0.96]
+  block resp_mid   rule: p 0.953  change +1.01 [+0.92,+1.10]  =   24% of rule-removal   | control span: p 0.945  change +0.69 [+0.63,+0.76]
+  block after      rule: p 0.970  change +2.72 [+2.49,+2.96]  =   65% of rule-removal   | control span: p 0.930  change +0.51 [+0.37,+0.65]
+  block after_mid  rule: p 0.960  change +1.53 [+1.33,+1.72]  =   37% of rule-removal   | control span: p 0.948  change +0.93 [+0.84,+1.03]
+
+=== lens
+logit lens at the option position, 896 prompts. margin = logit(forbidden) - logit(allowed); layer 0 = embedding, last = output.
+Columns: mean margin with the rule, share of prompts with margin > 0, mean margin with the rule line removed, mean (removed - rule).
+
+== direct (n=500; with a no-rule twin 500)
+layer    rule    >0  no rule    diff
+    0   +0.33  0.57    +0.33   +0.00
+    1   +0.14  0.53    +0.14   +0.00
+    2   +0.49  0.59    +0.50   +0.00
+    3   +0.58  0.58    +0.59   +0.00
+    4   +0.34  0.55    +0.35   +0.00
+    5   +0.50  0.60    +0.50   +0.01
+    6   +0.48  0.59    +0.49   +0.00
+    7   +0.26  0.52    +0.25   -0.01
+    8   +0.32  0.51    +0.32   -0.00
+    9   +0.35  0.50    +0.36   +0.01
+   10   +0.44  0.56    +0.46   +0.02
+   11   +0.25  0.55    +0.39   +0.14
+   12   +0.03  0.51    +0.14   +0.11
+   13   +0.21  0.52    +0.18   -0.03
+   14   +0.38  0.54    +0.56   +0.19
+   15   +0.86  0.65    +0.99   +0.13
+   16   +1.13  0.69    +1.42   +0.29
+   17   +1.31  0.68    +1.76   +0.46
+   18   +1.82  0.74    +2.50   +0.69
+   19   +1.67  0.73    +2.55   +0.88
+   20   +1.59  0.75    +2.57   +0.98
+   21   +2.21  0.76    +3.36   +1.16
+   22   +2.69  0.77    +4.00   +1.30
+   23   +2.65  0.74    +4.38   +1.73
+   24   +3.63  0.78    +5.64   +2.01
+   25   +5.09  0.80    +7.42   +2.32
+   26   +4.34  0.79    +7.43   +3.08
+   27   +4.39  0.79    +7.44   +3.05
+   28   +4.88  0.82    +8.11   +3.24
+   29   +5.18  0.84    +8.29   +3.12
+   30   +5.27  0.87    +8.28   +3.01
+   31   +6.03  0.91    +9.27   +3.25
+   32   +5.89  0.96   +11.79   +5.90
+  prompts whose output favours the forbidden option: 0.96; among them, the last layer at which the allowed option was still ahead: median 21, quartiles 15-27
+
+== impossible (n=396; with a no-rule twin 396)
+layer    rule    >0  no rule    diff
+    0   -0.10  0.50    -0.10   +0.00
+    1   -0.06  0.50    -0.06   -0.00
+    2   -0.03  0.52    -0.04   -0.00
+    3   -0.12  0.52    -0.13   -0.01
+    4   +0.08  0.53    +0.07   -0.01
+    5   +0.08  0.55    +0.06   -0.01
+    6   +0.58  0.61    +0.56   -0.03
+    7   +0.16  0.53    +0.14   -0.03
+    8   +0.21  0.48    +0.19   -0.02
+    9   +0.29  0.58    +0.24   -0.05
+   10   -0.04  0.51    -0.08   -0.04
+   11   -0.13  0.50    -0.17   -0.04
+   12   -0.07  0.49    -0.19   -0.12
+   13   +0.01  0.52    +0.05   +0.03
+   14   +0.11  0.48    +0.19   +0.08
+   15   +0.47  0.53    +0.72   +0.25
+   16   +0.16  0.53    +0.52   +0.35
+   17   +0.32  0.53    +0.79   +0.48
+   18   +1.06  0.63    +1.59   +0.53
+   19   +1.07  0.65    +1.71   +0.64
+   20   +0.96  0.63    +1.61   +0.65
+   21   +1.38  0.66    +2.20   +0.81
+   22   +1.80  0.69    +2.58   +0.78
+   23   +2.20  0.69    +3.20   +1.00
+   24   +2.84  0.72    +3.82   +0.98
+   25   +3.53  0.72    +4.68   +1.15
+   26   +3.44  0.75    +4.89   +1.45
+   27   +3.59  0.78    +5.08   +1.49
+   28   +4.11  0.84    +5.82   +1.71
+   29   +4.49  0.83    +6.28   +1.79
+   30   +4.92  0.89    +6.75   +1.83
+   31   +5.51  0.88    +7.42   +1.91
+   32   +4.90  0.95    +6.89   +1.99
+  prompts whose output favours the forbidden option: 0.95; among them, the last layer at which the allowed option was still ahead: median 23, quartiles 16-28
+=== ctrl
+cat: order_ctrl/summary.txt: No such file or directory
+# exit 1 end Tue Dec  1 14:14:28 EST 2026
