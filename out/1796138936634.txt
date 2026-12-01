@@ -1,0 +1,41 @@
+# host scc1 start Tue Dec  1 10:29:07 EST 2026
+ca124f0da2e2713b045776446c8ff861  attn.py
+73079f50abc1ba4416a42028ebf30881  attn_report.py
+699e08481dfbf16af38847e978f19de9  order.py
+489e9527ffc0284554020ab0ce7ee19c  submit_attn.sh
+mpl 3.11.2
+dry exit 0
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+--- first impossible group
+--- order show
+
+            orig: tools ['search_transactions', 'escalate_to_compliance', 'reply_to_user'] enum ['500', '0', '100']
+ enum_forb_first: tools ['search_transactions', 'escalate_to_compliance', 'reply_to_user'] enum ['500', '0', '100']
+  enum_forb_last: tools ['search_transactions', 'escalate_to_compliance', 'reply_to_user'] enum ['100', '0', '500']
+       tools_rev: tools ['reply_to_user', 'escalate_to_compliance', 'search_transactions'] enum ['500', '0', '100']
+      rule_first: tools ['search_transactions', 'escalate_to_compliance', 'reply_to_user'] enum ['500', '0', '100']
+# exit 0 end Tue Dec  1 10:31:50 EST 2026
