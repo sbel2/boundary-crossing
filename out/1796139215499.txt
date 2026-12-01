@@ -1,0 +1,5 @@
+# host scc1 start Tue Dec  1 10:33:56 EST 2026
+error: commlib error: got select error (Connection refused)
+Unable to run job: unable to send message to qmaster using port 536 on host "sccsvc.bu.edu": got send error.
+Exiting.
+# exit 1 end Tue Dec  1 10:33:58 EST 2026
