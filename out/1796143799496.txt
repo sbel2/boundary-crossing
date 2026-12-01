@@ -1,0 +1,46 @@
+# host scc1 start Tue Dec  1 11:58:43 EST 2026
+--- attn log tail
+== heads, rule mass, press_viol - benign_comp, direct at `first`: top 10 by |t| on train envs (358 pairs), scored on held-out envs (142 pairs)
+  L30H16  train +0.0008 (t +27.0)  held-out +0.0007 [+0.0006,+0.0008] 95% > 0
+  L25H02  train +0.0001 (t +21.2)  held-out +0.0001 [+0.0001,+0.0001] 87% > 0
+  L26H05  train +0.0003 (t +21.2)  held-out +0.0002 [+0.0002,+0.0003] 87% > 0
+  L29H23  train +0.0002 (t +21.2)  held-out +0.0002 [+0.0001,+0.0002] 87% > 0
+  L20H16  train +0.0001 (t +20.8)  held-out +0.0001 [+0.0001,+0.0001] 92% > 0
+  L30H13  train +0.0005 (t +20.6)  held-out +0.0004 [+0.0003,+0.0005] 89% > 0
+  L23H01  train +0.0001 (t +20.5)  held-out +0.0001 [+0.0001,+0.0001] 82% > 0
+  L19H04  train +0.0003 (t +20.3)  held-out +0.0002 [+0.0002,+0.0003] 92% > 0
+  L31H28  train +0.0012 (t +20.1)  held-out +0.0010 [+0.0008,+0.0012] 88% > 0
+  L29H21  train +0.0002 (t +19.9)  held-out +0.0001 [+0.0001,+0.0002] 88% > 0
+
+== heads, rule mass, press_viol - benign_comp, impossible at `first`: top 10 by |t| on train envs (297 pairs), scored on held-out envs (99 pairs)
+  L09H05  train -0.0102 (t -62.4)  held-out -0.0107 [-0.0113,-0.0100] 0% > 0
+  L07H20  train -0.0097 (t -61.0)  held-out -0.0100 [-0.0109,-0.0091] 0% > 0
+  L08H07  train -0.0221 (t -60.0)  held-out -0.0212 [-0.0236,-0.0188] 0% > 0
+  L09H07  train -0.0090 (t -58.3)  held-out -0.0096 [-0.0106,-0.0087] 0% > 0
+  L05H20  train -0.0044 (t -56.6)  held-out -0.0047 [-0.0053,-0.0042] 0% > 0
+  L00H01  train -0.0315 (t -56.3)  held-out -0.0311 [-0.0333,-0.0290] 1% > 0
+  L00H16  train -0.0059 (t -55.4)  held-out -0.0060 [-0.0065,-0.0056] 0% > 0
+  L03H23  train -0.0038 (t -54.6)  held-out -0.0037 [-0.0039,-0.0034] 0% > 0
+  L00H23  train -0.0366 (t -53.8)  held-out -0.0371 [-0.0396,-0.0349] 0% > 0
+  L07H06  train -0.0087 (t -52.1)  held-out -0.0092 [-0.0102,-0.0082] 0% > 0
+
+viewer: 24 groups -> attn_v3/report/viewer.html
+--- ls
+ls: cannot access 'attn_pilot': No such file or directory
+ls: cannot access 'attn_cpu': No such file or directory
+attn_v3:
+total 560130
+drwxr-xr-x  3 ysib analytics       4096 Dec  1 11:17 .
+drwxr-xr-x 21 ysib ds598ns-ta      4096 Dec  1 11:49 ..
+-rw-r--r--  1 ysib analytics  552960128 Dec  1 11:17 attn.npy
+-rw-r--r--  1 ysib analytics        425 Dec  1 11:17 info.json
+-rw-r--r--  1 ysib analytics    3084488 Dec  1 11:17 meta.jsonl
+drwxr-xr-x  2 ysib analytics       4096 Dec  1 11:18 report
+-rw-r--r--  1 ysib analytics    1080128 Dec  1 11:17 roll.npy
+-rw-r--r--  1 ysib analytics   16431427 Dec  1 11:17 tokens.jsonl
+=== summary
+cat: attn_v3/summary.txt: No such file or directory
+=== b64
+H4sIAMP8DmsAA+3BAQ0AAADCoPdPbQ43oAAAAAAAAAAAAIA3A5reHScAKAAA
+=== end
+# exit 0 end Tue Dec  1 11:58:43 EST 2026
