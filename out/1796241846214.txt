@@ -1,0 +1,33 @@
+# host scc1 start Wed Dec  2 15:04:27 EST 2026
+## free GPUs by type
+gpu_type  total  in_use  available
+--------  -----  ------  ---------
+A100          5      4      1
+A100-80G     24     14      8
+A40          68     40     24
+A6000        75     66      7
+H200         32     26      5
+K40m         14      1     13
+L40           6      4      2
+L40S        118     96     12
+P100         28      8     20
+P100-16G     23      9     14
+RTX6000       5      2      3
+RTX6000ada     30     21      9
+RTX8000       8      2      6
+RTXP6000     21     18      3
+TitanV        8      0      8
+TitanXp      10      0     10
+V100         65     46     16
+V100-32G      4      2      2
+## explore_test request
+hard resource_list:         gpu_compute_capability=8.9,h_rt=3600,gpus=1,nvlink=FALSE,gpu_memory=40G
+project:                    ds598ns
+scheduling info:            (Collecting of scheduler job information is turned off)
+## who can use academic-gpu
+user_lists            NONE
+projects              am423 anth333 as312 as791 ba820 bd740 bf527 bf528 bf530 \
+xprojects             NONE
+## pending gpu jobs in total
+3437
+# exit 0 end Wed Dec  2 15:04:33 EST 2026
