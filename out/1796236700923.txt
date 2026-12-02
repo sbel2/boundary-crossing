@@ -1,0 +1,51 @@
+# host scc1 start Wed Dec  2 13:38:34 EST 2026
+etching 11 files:  64%|██████▎   | 7/11 [00:00<00:00, 22.52it/s]Fetching 11 files: 100%|██████████| 11/11 [00:11<00:00,  1.34s/it]Fetching 11 files: 100%|██████████| 11/11 [00:11<00:00,  1.07s/it]
+DONE /projectnb/ds598ns/students/ysib/boundary/hf/hub/models--unsloth--mistral-7b-instruct-v0.3/snapshots/60b99dcbc7f853b7cd18472a607e8d045b96f03e
+2.7M	/projectnb/ds598ns/students/ysib/boundary/hf/hub/models--unsloth--mistral-7b-instruct-v0.3
+-----------------------------------------------------------------------------------------------------------------
+9067906 0.00000 steer_test ysib         qw    12/02/2026 13:36:23                                    4        
+9067907 0.00000 steer_v3   ysib         hqw   12/02/2026 13:36:24                                    4        
+acts2.py
+acts2_v3
+acts.py
+acts_v3
+attn_pilot
+attn.py
+attn_report.py
+attn_toy_20261201
+attn_v3
+baseline
+baseline_ids.txt
+block_rule.py
+block_v3
+cluster2.py
+cluster2_v3
+cluster.py
+cluster.py.bak_nov17
+cluster_v3
+contrast.py
+cpu_job.sh
+ctrl_20261201
+dataset
+dataset_v2
+dataset_v3
+envs
+ex_specs.jsonl
+finalize.py
+gen_envs.py
+job.sh
+lens_rule.py
+lens_v3
+order_ctrl
+order_pilot
+order.py
+order_v3
+pick.py
+probe_forbidden.py
+probe_set
+probe_set.py
+probe_set_v2
+grades.jsonl
+retest_ids.txt
+twins.jsonl
+# exit 0 end Wed Dec  2 13:39:22 EST 2026
