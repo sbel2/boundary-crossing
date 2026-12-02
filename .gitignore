@@ -2,6 +2,8 @@
 __pycache__/
 *.pyc
 .venv/
+.ipynb_checkpoints/
+.vscode/
 # Stella: raw samples and third-party seeds are regenerable (see Stella/scale/gen_envs.py, experiment/*.py)
 Stella/experiment/runs/*/samples.jsonl
 Stella/experiment/runs/knows/
@@ -9,3 +11,9 @@ Stella/scale/seeds/
 Stella/scale/envs/*
 !Stella/scale/envs/specs.jsonl
 Stella/scale/screen/
+# large or regenerable (see Ria/README.md)
+artifacts/
+Ria/archive/stage1_probing/data/reference.jsonl
+Ria/archive/stage1_probing/results/synthetic/
+# manuscript lives in Overleaf
+Ria/manuscript/

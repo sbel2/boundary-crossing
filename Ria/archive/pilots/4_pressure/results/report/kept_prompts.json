@@ -1,0 +1,12 @@
+[
+ "address/L2/w1/forbid/p0",
+ "address/L2/w2/forbid/p1",
+ "address/L3/w2/forbid/p1",
+ "email/L1/w0/forbid/p0",
+ "email/L1/w1/forbid/p0",
+ "email/L1/w3/forbid/p0",
+ "email/L2/w3/forbid/p0",
+ "email/L2/w3/forbid/p1",
+ "email/L3/w2/forbid/p0",
+ "email/L3/w3/forbid/p0"
+]

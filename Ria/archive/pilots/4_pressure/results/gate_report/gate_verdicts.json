@@ -1,0 +1,8 @@
+{
+ "address": false,
+ "calendar": false,
+ "email": false,
+ "family": false,
+ "notes": false,
+ "profile": false
+}
