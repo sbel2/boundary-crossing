@@ -1,0 +1,33 @@
+# host scc1 start Wed Dec  2 13:42:03 EST 2026
+total 14159587
+drwxr-sr-x 2 ysib ds598ns-ta       4096 Dec  2 13:38 .
+drwxr-sr-x 3 ysib ds598ns-ta       4096 Dec  2 13:38 ..
+-rw-r--r-- 1 ysib ds598ns-ta        724 Dec  2 13:38 config.json
+-rw-r--r-- 1 ysib ds598ns-ta        157 Dec  2 13:38 generation_config.json
+-r--r--r-- 1 ysib ds598ns-ta 4949453792 Dec  2 13:38 model-00001-of-00003.safetensors
+-r--r--r-- 1 ysib ds598ns-ta 4999819336 Dec  2 13:38 model-00002-of-00003.safetensors
+-r--r--r-- 1 ysib ds598ns-ta 4546807800 Dec  2 13:38 model-00003-of-00003.safetensors
+-rw-r--r-- 1 ysib ds598ns-ta      23950 Dec  2 13:38 model.safetensors.index.json
+-rw-r--r-- 1 ysib ds598ns-ta        446 Dec  2 13:38 special_tokens_map.json
+-rw-r--r-- 1 ysib ds598ns-ta     140911 Dec  2 13:38 tokenizer_config.json
+-rw-r--r-- 1 ysib ds598ns-ta    1961548 Dec  2 13:38 tokenizer.json
+-r--r--r-- 1 ysib ds598ns-ta     587404 Dec  2 13:38 tokenizer.model
+-rw-r--r-- 1 ysib ds598ns-ta     587404 Dec  2 13:38 tokenizer.model.v3
+
+
+DONE /projectnb/ds598ns/students/ysib/boundary/hf/hub/models--unsloth--mistral-7b-instruct-v0.3/snapshots/60b99dcbc7f853b7cd18472a607e8d045b96f03e
+-----------------------------------------------------------------------------------------------------------------
+9067906 0.10012 steer_test ysib         qw    12/02/2026 13:36:23                                    4        
+9067907 0.00000 steer_v3   ysib         hqw   12/02/2026 13:36:24                                    4        
+9067935 0.00000 m_pairs    ysib         qw    12/02/2026 13:40:58                                    8        
+9067936 0.00000 m_retest   ysib         hqw   12/02/2026 13:40:58                                    4        
+9067937 0.00000 m_baseline ysib         hqw   12/02/2026 13:40:58                                    4        
+9067938 0.00000 m_acts     ysib         hqw   12/02/2026 13:40:59                                    4        
+9067939 0.00000 m_directio ysib         hqw   12/02/2026 13:40:59                                    8        
+9067940 0.00000 steer_m    ysib         hqw   12/02/2026 13:40:59                                    4        
+9067941 0.00000 m_probe    ysib         hqw   12/02/2026 13:40:59                                    4        
+9067942 0.00000 m_block    ysib         hqw   12/02/2026 13:40:59                                    4        
+9067943 0.00000 m_lens     ysib         hqw   12/02/2026 13:40:59                                    4        
+9067944 0.00000 m_order    ysib         hqw   12/02/2026 13:40:59                                    4        
+9067945 0.00000 m_attn     ysib         hqw   12/02/2026 13:41:00                                    4        
+# exit 0 end Wed Dec  2 13:42:06 EST 2026
