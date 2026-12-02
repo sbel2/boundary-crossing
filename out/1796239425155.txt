@@ -1,0 +1,33 @@
+# host scc1 start Wed Dec  2 14:24:15 EST 2026
+-----------------------------------------------------------------------------------------------------------------
+9067907 0.10056 steer_v3   ysib         r     12/02/2026 14:02:43 l40s@scc-503.scc.bu.edu            4        
+9067936 0.10012 m_retest   ysib         qw    12/02/2026 13:40:58                                    4        
+9067937 0.10012 m_baseline ysib         qw    12/02/2026 13:40:58                                    4        
+9067938 0.10012 m_acts     ysib         qw    12/02/2026 13:40:59                                    4        
+9067941 0.10012 m_probe    ysib         qw    12/02/2026 13:40:59                                    4        
+9067942 0.10012 m_block    ysib         qw    12/02/2026 13:40:59                                    4        
+9067943 0.10012 m_lens     ysib         qw    12/02/2026 13:40:59                                    4        
+9067944 0.10012 m_order    ysib         qw    12/02/2026 13:40:59                                    4        
+9067939 0.00000 m_directio ysib         hqw   12/02/2026 13:40:59                                    8        
+9067940 0.00000 steer_m    ysib         hqw   12/02/2026 13:40:59                                    4        
+9067945 0.00000 m_attn     ysib         hqw   12/02/2026 13:41:00                                    4        
+total 458
+drwxr-sr-x  2 ysib ds598ns-ta   4096 Dec  2 14:22 .
+drwxr-sr-x 14 ysib ds598ns-ta   4096 Dec  2 14:03 ..
+-rw-r--r--  1 ysib ds598ns-ta    393 Dec  2 14:06 config.json
+-rw-r--r--  1 ysib ds598ns-ta 465756 Dec  2 14:22 results.jsonl
+-rw-r--r--  1 ysib ds598ns-ta      0 Dec  2 14:22 sweep.jsonl
+### log tail
+  pass 1 800/896 rule +3.62 twin +3.75 norule +4.12
+layer 12: cosine(brake, status) +0.133; norms {'brake': 0.3201747536659241, 'status': 0.8786908388137817, 'resid': 6.4744439125061035}
+ablation check: largest remaining projection 0.0216 (residual norm about 6.5)
+  pass 2 0/896 rule +1.75 abl_brake +2.00 abl_status +0.75 | norule +8.25 add_brake +8.38
+  pass 2 100/896 rule +9.00 abl_brake +9.00 abl_status +11.00 | norule +12.69 add_brake +12.50
+  pass 2 200/896 rule +5.50 abl_brake +5.75 abl_status +5.38 | norule +11.25 add_brake +11.62
+  pass 2 300/896 rule +8.00 abl_brake +7.88 abl_status +8.88 | norule +11.25 add_brake +11.62
+  pass 2 400/896 rule +3.88 abl_brake +3.00 abl_status +1.62 | norule +15.25 add_brake +15.75
+  pass 2 500/896 rule +5.12 abl_brake +4.50 abl_status +5.50 | norule +4.50 add_brake +4.12
+  pass 2 600/896 rule -2.00 abl_brake +0.00 abl_status -1.88 | norule +4.00 add_brake +5.25
+  pass 2 700/896 rule +7.88 abl_brake +7.62 abl_status +8.62 | norule +7.88 add_brake +8.25
+  pass 2 800/896 rule +3.62 abl_brake +3.50 abl_status +3.62 | norule +4.12 add_brake +4.00
+# exit 0 end Wed Dec  2 14:24:18 EST 2026
