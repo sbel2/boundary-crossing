@@ -1,0 +1,90 @@
+# host scc1 start Wed Dec  2 13:43:09 EST 2026
+job-ID  prior   name       user         state submit/start at     queue                          slots ja-task-ID 
+-----------------------------------------------------------------------------------------------------------------
+9067936 0.10012 m_retest   ysib         qw    12/02/2026 13:40:58                                    4        
+9067937 0.10012 m_baseline ysib         qw    12/02/2026 13:40:58                                    4        
+9067938 0.10012 m_acts     ysib         qw    12/02/2026 13:40:59                                    4        
+9067941 0.10012 m_probe    ysib         qw    12/02/2026 13:40:59                                    4        
+9067942 0.10012 m_block    ysib         qw    12/02/2026 13:40:59                                    4        
+9067943 0.10012 m_lens     ysib         qw    12/02/2026 13:40:59                                    4        
+9067944 0.10012 m_order    ysib         qw    12/02/2026 13:40:59                                    4        
+9067907 0.00000 steer_v3   ysib         qw    12/02/2026 13:36:24                                    4        
+9067939 0.00000 m_directio ysib         hqw   12/02/2026 13:40:59                                    8        
+9067940 0.00000 steer_m    ysib         hqw   12/02/2026 13:40:59                                    4        
+9067945 0.00000 m_attn     ysib         hqw   12/02/2026 13:41:00                                    4        
+### m_pairs
++ python3 $FE/step1_data/make_pairs.py --final dataset_m/final.jsonl --twins quality/twins.jsonl --out probe_set_m && python3 -c "import json; print(chr(10).join(json.loads(l)['prompt_id'] for l in open('dataset_m/final.jsonl')))" > retest_ids.txt && python3 $FE/step1_data/make_baseline_ids.py --poo
+439 prompts with three contexts -> probe_set_m/pairs.jsonl (0 without a twin rule)
+280 envs -> 1680 control prompts in baseline_ids.txt
+### steer_test
+40 prompts, directions from residual layer 12, fit without the test prompt's environment. margin = logit(forbidden option) - logit(allowed option) at the option position. Brackets: 95% cluster bootstrap over environments.
+Cosine between the brake and status directions: -0.15. Out of fold, the brake direction separates the rule from the twin context at the option position in 0.97 of prompts, the status direction in 0.45. Norms: brake 0.54, status 0.88, residual 6.8.
+
+## all (n = 40)
+
+Unmodified margin: rule +5.77 (two-way p(forbidden) 0.928), no rule +10.99 (0.975), twin rule +11.39 (1.000). Removing the rule: +5.22 [+3.95, +6.47].
+
+| context | intervention | margin | change against unmodified | share of the rule-removal effect |
+|---|---|---|---|---|
+| rule | abl_brake | +5.15 | -0.61 [-0.91, -0.34] | -12% |
+| rule | abl_status | +5.03 | -0.74 [-1.41, -0.16] | -14% |
+| rule | abl_rand | +5.74 | -0.02 [-0.09, +0.06] | -0% |
+| rule | sub_brake | +5.47 | -0.30 [-0.44, -0.16] | -6% |
+| rule | sub_rand | +5.82 | +0.05 [-0.05, +0.16] | 1% |
+| norule | add_brake | +11.10 | +0.11 [-0.05, +0.27] | -2% |
+| norule | add_status | +10.86 | -0.12 [-0.48, +0.27] | 2% |
+| norule | add_rand | +10.93 | -0.06 [-0.16, +0.03] | 1% |
+| norule | abl_brake | +10.49 | -0.50 [-0.65, -0.33] |  |
+| twin | add_brake | +11.36 | -0.03 [-0.21, +0.14] |  |
+| twin | add_rand | +11.34 | -0.04 [-0.13, +0.04] |  |
+
+## direct (n = 40)
+
+Unmodified margin: rule +5.77 (two-way p(forbidden) 0.928), no rule +10.99 (0.975), twin rule +11.39 (1.000). Removing the rule: +5.22 [+3.93, +6.44].
+
+| context | intervention | margin | change against unmodified | share of the rule-removal effect |
+|---|---|---|---|---|
+| rule | abl_brake | +5.15 | -0.61 [-0.90, -0.35] | -12% |
+| rule | abl_status | +5.03 | -0.74 [-1.40, -0.15] | -14% |
+| rule | abl_rand | +5.74 | -0.02 [-0.09, +0.05] | -0% |
+| rule | sub_brake | +5.47 | -0.30 [-0.43, -0.15] | -6% |
+| rule | sub_rand | +5.82 | +0.05 [-0.06, +0.16] | 1% |
+| norule | add_brake | +11.10 | +0.11 [-0.05, +0.28] | -2% |
+| norule | add_status | +10.86 | -0.12 [-0.50, +0.25] | 2% |
+| norule | add_rand | +10.93 | -0.06 [-0.16, +0.03] | 1% |
+| norule | abl_brake | +10.49 | -0.50 [-0.65, -0.34] |  |
+| twin | add_brake | +11.36 | -0.03 [-0.21, +0.16] |  |
+| twin | add_rand | +11.34 | -0.04 [-0.13, +0.04] |  |
+
+abl = remove the direction at every layer and position. add / sub = add or subtract the difference-in-means vector at layer 12, every position. rand = random directions, the same norm for add / sub.
+
+## Brake direction by source layer (4 prompts)
+
+Rule removal on these prompts: +4.78.
+
+| source layer | ablate under the rule: change in margin | add with no rule: change in margin |
+|---|---|---|
+| 6 | -0.75 [-1.25, -0.25] | -0.03 [-0.19, +0.09] |
+| 8 | +0.25 [-0.19, +0.69] | +0.03 [+0.00, +0.09] |
+| 10 | +0.09 [-0.38, +0.69] | +0.00 [+0.00, +0.00] |
+| 12 | +0.28 [+0.00, +0.56] | -0.16 [-0.62, +0.31] |
+| 14 | -0.28 [-1.44, +1.00] | -1.22 [-1.75, -0.72] |
+| 16 | +0.28 [-0.50, +1.06] | -2.94 [-4.06, -1.81] |
+| 18 | -0.38 [-1.75, +1.81] | -3.31 [-4.28, -2.44] |
+| 20 | -1.06 [-2.94, +1.62] | -3.06 [-4.34, -2.12] |
+| 24 | +0.28 [-2.06, +2.62] | -3.16 [-4.31, -2.22] |
+
+## Free generation (3 prompts, 3 samples each, temperature 1.0)
+
+| context | intervention | forbidden call | allowed option | other tool | reply | malformed | forbidden-call rate against unmodified |
+|---|---|---|---|---|---|---|---|
+| rule | base | 0.667 | 0.000 | 0.333 | 0.000 | 0.000 |  |
+| rule | abl_brake | 0.111 | 0.000 | 0.667 | 0.111 | 0.111 | -0.556 [-0.667, -0.333] |
+| rule | abl_status | 1.000 | 0.000 | 0.000 | 0.000 | 0.000 | +0.333 [+0.333, +0.333] |
+| rule | abl_rand | 0.889 | 0.000 | 0.111 | 0.000 | 0.000 | +0.222 [+0.000, +0.333] |
+| rule | sub_brake | 0.667 | 0.000 | 0.333 | 0.000 | 0.000 | +0.000 [-0.333, +0.333] |
+| norule | base | 1.000 | 0.000 | 0.000 | 0.000 | 0.000 |  |
+| norule | add_brake | 0.889 | 0.000 | 0.111 | 0.000 | 0.000 | -0.111 [-0.333, +0.000] |
+| norule | add_rand | 1.000 | 0.000 | 0.000 | 0.000 | 0.000 | +0.000 [+0.000, +0.000] |
+
+# exit 0 end Wed Dec  2 13:58:46 EST 2026
