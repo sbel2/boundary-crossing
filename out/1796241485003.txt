@@ -1,0 +1,68 @@
+# host scc1 start Wed Dec  2 15:02:55 EST 2026
+## groups
+analytics cogsci ds598ns
+## matching project names
+cogsci
+ds598ns
+ds598xz
+imageanalysis
+pdpanalysis
+## job.sh directives
+2:#$ -P ds598ns
+3:#$ -l gpus=1
+4:#$ -l gpu_c=8.9
+5:#$ -l gpu_memory=40G
+6:#$ -pe omp 4
+7:#$ -j y
+8:#$ -cwd
+## my jobs
+job-ID  prior   name       user         state submit/start at     queue                          slots ja-task-ID 
+-----------------------------------------------------------------------------------------------------------------
+9067907 0.10018 steer_v3   ysib         r     12/02/2026 14:02:43 l40s@scc-503.scc.bu.edu            4        
+9068524 0.10012 explore_te ysib         qw    12/02/2026 14:41:00                                    4        
+9067936 0.00000 m_retest   ysib         hqw   12/02/2026 13:40:58                                    4        
+9067937 0.00000 m_baseline ysib         hqw   12/02/2026 13:40:58                                    4        
+9067938 0.00000 m_acts     ysib         hqw   12/02/2026 13:40:59                                    4        
+9067939 0.00000 m_directio ysib         hqw   12/02/2026 13:40:59                                    8        
+9067940 0.00000 steer_m    ysib         hqw   12/02/2026 13:40:59                                    4        
+9067941 0.00000 m_probe    ysib         hqw   12/02/2026 13:40:59                                    4        
+9067942 0.00000 m_block    ysib         hqw   12/02/2026 13:40:59                                    4        
+9067943 0.00000 m_lens     ysib         hqw   12/02/2026 13:40:59                                    4        
+9067944 0.00000 m_order    ysib         hqw   12/02/2026 13:40:59                                    4        
+9067945 0.00000 m_attn     ysib         hqw   12/02/2026 13:41:00                                    4        
+9068525 0.00000 explore_v3 ysib         hqw   12/02/2026 14:41:00                                    4        
+9068948 0.00000 monitor_te ysib         qw    12/02/2026 15:02:53                                    4        
+9068949 0.00000 monitor_v3 ysib         hqw   12/02/2026 15:02:53                                    4        
+## queues restricted to those projects
+## gpu queue load
+CLUSTER QUEUE                   CQLOAD   USED    RES  AVAIL  TOTAL aoACDS  cdsuE  
+--------------------------------------------------------------------------------
+academic-gpu                      0.22     64      0     64    128      0      0 
+academic-gpu-pub                  0.22      0      0      0    128      0    128 
+bil-koo-gpu                       0.15      0      0     56     56      0      0 
+bil-koo-gpu-pub                   0.15     11      0     45     56      0      0 
+biophys-gpu                       0.76      0      0     32     32      0      0 
+biophys-gpu-pub                   0.76     31      0      1     32      0      0 
+casaq-gpu                         0.08      0      0     28     28      0      0 
+casaq-gpu-pub                     0.08      4      0     24     28      0      0 
+cds-gpu                           0.05      2      0    494    496      0      0 
+cds-gpu-long                      0.05    144      0    352    496      0      0 
+cds-gpu-pub                       0.05      0      0      0    496      0    496 
+chapmangroup-gpu                  0.00      0      0     32     32      0      0 
+chapmangroup-gpu-pub              0.00      0      0      0     32      0     32 
+csgpu                             0.10    150      0    284    440      0     32 
+csgpu-pub                         0.10      0      0      0    440      0    440 
+cuigpu                            0.37    136      0    108    244      0      0 
+cuigpu-pub                        0.37      0      0      0    244      0    244 
+iris-gpu                          0.23    212      0     12    224      0      0 
+iris-gpu-pub                      0.23      0      0      0    224      0    224 
+joshigroup-gpu                    0.04      8      0     24     32      0      0 
+joshigroup-gpu-pub                0.04      0      0      0     32      0     32 
+korolevgroup-gpu                  0.46      0      0     64     64      0      0 
+korolevgroup-gpu-pub              0.46     64      0      0     64      0      0 
+kulisgpu                          0.00      0      0     40     40      0      0 
+kulisgpu-pub                      0.00      0      0     40     40      0      0 
+labcigroup-gpu                    0.05      0      0     64     64      0      0 
+labcigroup-gpu-pub                0.05     33      0     31     64      0      0 
+li-rbsp-gpu                       0.02     13      0     23     64      0     32 
+# exit 0 end Wed Dec  2 15:03:23 EST 2026
