@@ -1,0 +1,18 @@
+# host scc1 start Wed Dec  2 14:40:58 EST 2026
+test=9068524 full=9068525
+2c67b6f5b9ed3972355e09b1123903e9  /projectnb/ds598ns/students/ysib/boundary/final_experiment/step2_direction/explore_steer.py
+-----------------------------------------------------------------------------------------------------------------
+9067907 0.10046 steer_v3   ysib         r     12/02/2026 14:02:43 l40s@scc-503.scc.bu.edu            4        
+9067936 0.10012 m_retest   ysib         qw    12/02/2026 13:40:58                                    4        
+9067937 0.10012 m_baseline ysib         qw    12/02/2026 13:40:58                                    4        
+9067938 0.10012 m_acts     ysib         qw    12/02/2026 13:40:59                                    4        
+9067941 0.10012 m_probe    ysib         qw    12/02/2026 13:40:59                                    4        
+9067942 0.10012 m_block    ysib         qw    12/02/2026 13:40:59                                    4        
+9067943 0.10012 m_lens     ysib         qw    12/02/2026 13:40:59                                    4        
+9067944 0.10012 m_order    ysib         qw    12/02/2026 13:40:59                                    4        
+9067939 0.00000 m_directio ysib         hqw   12/02/2026 13:40:59                                    8        
+9067940 0.00000 steer_m    ysib         hqw   12/02/2026 13:40:59                                    4        
+9067945 0.00000 m_attn     ysib         hqw   12/02/2026 13:41:00                                    4        
+9068524 0.00000 explore_te ysib         qw    12/02/2026 14:41:00                                    4        
+9068525 0.00000 explore_v3 ysib         hqw   12/02/2026 14:41:00                                    4        
+# exit 0 end Wed Dec  2 14:41:00 EST 2026
