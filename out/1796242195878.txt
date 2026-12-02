@@ -1,0 +1,28 @@
+# host scc1 start Wed Dec  2 15:10:07 EST 2026
+Wed Dec  2 15:10:09 EST 2026
+job-ID  prior   name       user         state submit/start at     queue                          slots ja-task-ID 
+-----------------------------------------------------------------------------------------------------------------
+9068524 0.10012 explore_te ysib         qw    12/02/2026 14:41:00                                    4        
+9068948 0.10012 monitor_te ysib         qw    12/02/2026 15:02:53                                    4        
+## recent waits of my finished GPU jobs (submit -> start)
+lens | submitted Dec 1 13:13:29 | started Dec 1 13:25:26
+block | submitted Dec 1 13:06:07 | started Dec 1 13:25:26
+ctrl | submitted Dec 1 13:13:29 | started Dec 1 13:49:42
+ctrl | submitted Dec 1 15:28:32 | started Dec 1 15:34:35
+link | submitted Dec 2 12:51:42 | started Dec 2 12:54:30
+rep_step2 | submitted Dec 2 12:51:42 | started Dec 2 12:58:57
+rep_step0 | submitted Dec 2 12:51:42 | started Dec 2 12:58:57
+generalize | submitted Dec 2 13:02:27 | started Dec 2 13:03:21
+smoke | submitted Dec 2 12:51:42 | started Dec 2 12:59:29
+m_pairs | submitted Dec 2 13:40:58 | started Dec 2 13:43:31
+steer_test | submitted Dec 2 13:36:23 | started Dec 2 13:54:42
+steer_v3 | submitted Dec 2 13:36:24 | started Dec 2 14:02:43
+## pending GPU jobs ahead by priority
+312
+## logs
+steer_v3.o9067907
+steer_test.o9067906
+m_pairs.o9067935
+cpu_job.sh
+env.sh
+# exit 0 end Wed Dec  2 15:10:26 EST 2026
