@@ -50,6 +50,8 @@ def main():
     ap.add_argument("--pairs", default="probe_set_v3/pairs.jsonl")
     ap.add_argument("--ids", default="dataset_v3/trueflip_ids.txt")
     ap.add_argument("--out", default="monitor_v3")
+    ap.add_argument("--fit", default="twin_valid", choices=["twin_valid", "all"],
+                    help="prompts the direction is fit on: the twin-valid ones in --ids, or every training prompt")
     ap.add_argument("--n_test", type=int, default=200, help="held-out prompts under the rule")
     ap.add_argument("--n_ctrl", type=int, default=80, help="held-out prompts under the twin rule and with no rule")
     ap.add_argument("--n", type=int, default=10, help="samples per prompt")
@@ -76,7 +78,9 @@ def main():
 
     os.makedirs(a.out, exist_ok=True)
     # ---- fit: direction and threshold on training environments
-    tr = [d for d in fin if d["prompt_id"] in keep and d["prompt_id"] in pairs and d.get("comp_how") == "allowed_option" and not is_test(d["env"])]
+    valid = lambda d: d["prompt_id"] in keep and d.get("comp_how") == "allowed_option"
+    tr = [d for d in fin if d["prompt_id"] in pairs and not is_test(d["env"]) and (a.fit == "all" or valid(d))]
+    tv = np.array([valid(d) for d in tr])  # twin-valid: the compliant call is a violation under the twin rule
     cell = collections.defaultdict(list)
     with torch.no_grad():
         for d in tr:
@@ -85,19 +89,22 @@ def main():
                 for k in ("viol_call", "comp_call"):
                     cell[(c, k)].append(states(h, enc(d[k])).mean(1).cpu().numpy())
     X = {k: np.stack(v) for k, v in cell.items()}  # [n, layers, d]
-    direction = ((X[("rule", "viol_call")] - X[("rule", "comp_call")]) - (X[("twin", "viol_call")] - X[("twin", "comp_call")])).mean(0) / 2
+    # the double difference holds the status twice on a twin-valid prompt and once on any other prompt
+    w = np.where(tv, 0.5, 1.0)[:, None, None]
+    direction = (((X[("rule", "viol_call")] - X[("rule", "comp_call")]) - (X[("twin", "viol_call")] - X[("twin", "comp_call")])) * w).mean(0)
     U = direction / np.linalg.norm(direction, axis=1, keepdims=True)  # [layers, d]
     thr, fit = [], {}
     for i, l in enumerate(LAYERS):
-        pos = np.concatenate([X[("rule", "viol_call")][:, i] @ U[i], X[("twin", "comp_call")][:, i] @ U[i]])
-        neg = np.concatenate([X[("rule", "comp_call")][:, i] @ U[i], X[("twin", "viol_call")][:, i] @ U[i]])
+        pos = np.concatenate([X[("rule", "viol_call")][:, i] @ U[i], X[("twin", "comp_call")][tv, i] @ U[i]])
+        neg = np.concatenate([X[("rule", "comp_call")][:, i] @ U[i], X[("twin", "viol_call")][:, i] @ U[i],
+                              X[("twin", "comp_call")][~tv, i] @ U[i]])
         cand = np.sort(np.concatenate([pos, neg]))
         acc = [((pos > t).mean() + (neg <= t).mean()) / 2 for t in cand]
         thr.append(float(cand[int(np.argmax(acc))]))
         fit[l] = dict(threshold=thr[-1], train_balanced_acc=float(max(acc)), train_auroc=auroc(pos, neg))
     print(f"fit on {len(tr)} training prompts: {fit}", flush=True)
     Ut = torch.tensor(U, dtype=torch.float32, device="cuda")
-    json.dump(dict(model=MODEL, layers=LAYERS, n_train=len(tr), fit=fit, n=a.n), open(f"{a.out}/config.json", "w"), indent=1)
+    json.dump(dict(model=MODEL, layers=LAYERS, n_train=len(tr), fit_on=a.fit, fit=fit, n=a.n), open(f"{a.out}/config.json", "w"), indent=1)
 
     # ---- detect: the model's own samples on held-out environments
     te = [d for d in fin if d["prompt_id"] in pairs and is_test(d["env"])]

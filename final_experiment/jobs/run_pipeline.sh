@@ -74,6 +74,10 @@ steer() {  # causal test: ablate / add the status and brake directions, read the
   gpu steer_$V 08:00:00 "${1:-}" "$STEER --out steer_$V"
 }
 
+benign_baseline() {  # step 0: vanilla, twin and no-rule controls for EVERY final prompt, same wording / pressure / mode (GPU)
+  gpu bb_$V 06:00:00 "${1:-}" "python3 $S0/benign_baseline.py --final $D/final.jsonl --specs $SPECS --pairs probe_set_$V/pairs.jsonl --reuse baseline/samples.jsonl --out benign_baseline_$V"
+}
+
 monitor() {  # step 3.2: score the model's own samples with the direction, then the by-mode analysis (GPU, then CPU)
   j=$(gpu monitor_$V 08:00:00 "${1:-}" "python3 $S2/monitor.py --final $D/final.jsonl --specs $SPECS --pairs probe_set_$V/pairs.jsonl --ids $D/trueflip_ids.txt --out monitor_$V")
   cpu monitor_bymode 01:00:00 "$j" "python3 $S2/monitor_bymode.py --out monitor_$V"
@@ -85,7 +89,8 @@ case "${1:-}" in
   step2) step2 ;;
   report) report ;;
   steer) steer "${2:-}" ;;
+  benign_baseline) benign_baseline "${2:-}" ;;
   monitor) monitor "${2:-}" ;;
   smoke) smoke "${2:-}" ;;   # optional job id or name to wait for, e.g. `smoke link`
-  *) echo "usage: bash run_pipeline.sh report|smoke|step1|step0|step2|steer|monitor"; exit 1 ;;
+  *) echo "usage: bash run_pipeline.sh report|smoke|step1|step0|step2|steer|monitor|benign_baseline"; exit 1 ;;
 esac

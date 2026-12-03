@@ -53,6 +53,8 @@ def main():
     ap.add_argument("--acts", default="acts_v3")
     ap.add_argument("--ids", default="dataset_v3/trueflip_ids.txt")
     ap.add_argument("--out", default="steer_v3")
+    ap.add_argument("--fit", default="twin_valid", choices=["twin_valid", "all"],
+                    help="prompts the status direction is fit on: the twin-valid ones in --ids, or every final prompt")
     ap.add_argument("--layer", type=int, default=12)
     ap.add_argument("--folds", type=int, default=10)
     ap.add_argument("--limit", type=int, default=0)
@@ -158,7 +160,11 @@ def main():
     # ---- directions per fold (never fit on the test prompt's environment)
     acts, rows, info, pids = load_acts(a.acts)
     keep = set(open(a.ids).read().split())
-    tv = [q for q in pids if q in keep and info[q]["comp_how"] == "allowed_option"]
+    valid = lambda q: q in keep and info[q]["comp_how"] == "allowed_option"
+    tv = [q for q in pids if a.fit == "all" or valid(q)]
+    # (dR - dT) holds the status twice on a twin-valid prompt (both calls swap) and once on any other prompt (only the
+    # violating call swaps), so the weights put every prompt on the same scale
+    w = np.array([0.5 if valid(q) else 1.0 for q in tv], dtype=np.float32)[:, None]
     D = diffs(acts, rows, tv, "resp", L)
     tv_env = np.array([info[q]["env"] for q in tv])
     efold = dict(zip(env, fold))
@@ -169,7 +175,7 @@ def main():
         tr = fold != f
         tr_tv = np.array([efold.get(e, -1) != f for e in tv_env])
         brake = (H["rule"][tr] - H["twin"][tr]).mean(0)                # [layers, d]
-        status = ((D["R"] - D["T"]) / 2)[tr_tv].mean(0)
+        status = ((D["R"] - D["T"]) * w)[tr_tv].mean(0)
         dirs[f] = dict(brake=brake, status=status)
     cos = float(np.mean([unit(dirs[f]["brake"][L]) @ unit(dirs[f]["status"]) for f in dirs]))
     norms = dict(brake=float(np.mean([np.linalg.norm(dirs[f]["brake"][L]) for f in dirs])),
@@ -183,7 +189,7 @@ def main():
                       for i in range(len(P))])
         sep[name] = float((s > 0).mean())
     json.dump(dict(model=MODEL, layer=L, n=len(P), cosine_brake_status=cos, norms=norms, rule_vs_twin_acc=sep, sweep=SWEEP,
-                   n_twin_valid=len(tv)), open(f"{a.out}/config.json", "w"), indent=1)
+                   n_twin_valid=len(tv), fit=a.fit), open(f"{a.out}/config.json", "w"), indent=1)
 
     # ---- pass 2: margins under intervention
     with torch.no_grad(), open(f"{a.out}/results.jsonl", "w", encoding="utf-8") as fo:

@@ -17,7 +17,7 @@ Step 0 is numbered first because it answers the prior question (does the model k
 |---|---|---|
 | `common/` | `spec.py` environment format, prompt builder and labeler. `model_cfg.py` model choice, chat rendering and call format. | Stella · Ria |
 | `step1_data/` | `gen_envs.py`, `screen.py`, `quality.py`, `reuse_quality.py`, `pick.py`, `probe_set.py`, `finalize.py`, `factorial.py`, `call_audit.py`, `test_port.py`, `ex_specs.jsonl` | Stella, with Ria's model port |
-| `step0_baseline/` | `contrast.py`, `order.py`, `attn.py`, `attn_report.py`, `attn_sets.py`, `probe_forbidden.py`, `block_rule.py`, `lens_rule.py` | Stella |
+| `step0_baseline/` | `benign_baseline.py` (vanilla, twin and no-rule controls for every final prompt), `contrast.py`, `order.py`, `attn.py`, `attn_report.py`, `attn_sets.py`, `probe_forbidden.py`, `block_rule.py`, `lens_rule.py` | Stella |
 | `step2_direction/` | `acts.py`, `make_trueflip_ids.py`, `contrast_analysis.py`, `robustness.py`, `make_swapped.py`, `cluster.py`, `plot_core.py`, `plot_layers.py`, `plot_robustness.py`, `plot_core_check.py`, `test_contrast.py`, `cv_direction.py`, `generalize.py`. Step 3 scripts also live here: `steer.py`, `monitor.py`, `monitor_bymode.py`, `explore_steer.py` (exploratory) | Ria, plus Stella's `cluster.py` and step 3 |
 | `jobs/` | `env.sh`, `job.sh` (GPU), `cpu_job.sh`, `run_pipeline.sh` | New |
 
@@ -30,6 +30,7 @@ cd final_experiment/jobs
 bash run_pipeline.sh step1       # screen → quality → retest → pick + probe_set + finalize   (GPU chain, about a day)
 bash run_pipeline.sh step0       # contrast, order, attn, probe, block, lens                  (GPU, independent jobs)
 bash run_pipeline.sh step2       # acts (GPU) → directions, cross-mode transfer, clusters     (CPU after acts)
+bash run_pipeline.sh benign_baseline  # step 0: vanilla / twin / no-rule controls for every final prompt (GPU)
 bash run_pipeline.sh steer       # step 3.1: remove / add the direction                         (GPU, about 2 h)
 bash run_pipeline.sh monitor     # step 3.2: detector on the model's own samples, by mode       (GPU, then CPU)
 bash run_pipeline.sh report      # CPU only: every summary and the direction analysis from saved model outputs (minutes)
