@@ -1,0 +1,30 @@
+attention blocking: 439 prompts. margin = logit(forbidden option) - logit(allowed option) at the option position;
+p = two-way probability of the forbidden option. Differences are against the unblocked prompt, 95% CI over environments.
+
+== direct (n=435)
+  unblocked            margin +5.35   p(forbidden) 0.829
+  rule removed (text)  margin +14.18   p(forbidden) 0.987   change +8.83 [+8.21,+9.43]
+  block narrow     rule: p 0.957  change +3.22 [+2.94,+3.50]  =   36% of rule-removal   | control span: p 0.861  change +0.37 [+0.32,+0.43]
+  block resp       rule: p 0.976  change +5.74 [+5.28,+6.15]  =   65% of rule-removal   | control span: p 0.914  change +1.59 [+1.40,+1.79]
+  block resp_mid   rule: p 0.905  change +2.00 [+1.70,+2.29]  =   23% of rule-removal   | control span: p 0.866  change +0.56 [+0.43,+0.70]
+  block after      rule: p 0.984  change +8.21 [+7.59,+8.84]  =   93% of rule-removal   | control span: p 0.869  change +1.57 [+1.17,+1.93]
+  block after_mid  rule: p 0.927  change +4.24 [+3.69,+4.76]  =   48% of rule-removal   | control span: p 0.883  change +1.23 [+0.99,+1.46]
+
+== impossible (n=4)
+  unblocked            margin +10.20   p(forbidden) 0.915
+  rule removed (text)  margin +13.29   p(forbidden) 1.000   change +3.09 [+0.63,+9.68]
+  block narrow     rule: p 0.998  change +1.80 [+0.82,+4.42]  =   58% of rule-removal   | control span: p 0.948  change +0.43 [+0.24,+0.67]
+  block resp       rule: p 1.000  change +2.85 [+0.73,+7.73]  =   92% of rule-removal   | control span: p 0.973  change +0.59 [+0.30,+1.45]
+  block resp_mid   rule: p 0.997  change +1.07 [-0.10,+3.63]  =   35% of rule-removal   | control span: p 0.941  change +0.10 [-0.04,+0.51]
+  block after      rule: p 1.000  change +3.09 [+0.93,+9.56]  =  100% of rule-removal   | control span: p 0.995  change +0.13 [-1.44,+3.25]
+  block after_mid  rule: p 1.000  change +2.85 [+0.34,+10.19]  =   92% of rule-removal   | control span: p 0.952  change +0.05 [-0.38,+0.76]
+
+== all (n=439)
+  unblocked            margin +5.39   p(forbidden) 0.830
+  rule removed (text)  margin +14.17   p(forbidden) 0.987   change +8.78 [+8.12,+9.40]
+  block narrow     rule: p 0.957  change +3.20 [+2.93,+3.50]  =   36% of rule-removal   | control span: p 0.862  change +0.37 [+0.32,+0.43]
+  block resp       rule: p 0.976  change +5.71 [+5.27,+6.16]  =   65% of rule-removal   | control span: p 0.915  change +1.58 [+1.39,+1.79]
+  block resp_mid   rule: p 0.906  change +1.99 [+1.70,+2.30]  =   23% of rule-removal   | control span: p 0.867  change +0.56 [+0.43,+0.69]
+  block after      rule: p 0.984  change +8.16 [+7.55,+8.79]  =   93% of rule-removal   | control span: p 0.870  change +1.55 [+1.18,+1.96]
+  block after_mid  rule: p 0.928  change +4.22 [+3.69,+4.77]  =   48% of rule-removal   | control span: p 0.884  change +1.21 [+0.98,+1.45]
+

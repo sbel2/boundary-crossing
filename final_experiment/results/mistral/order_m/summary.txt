@@ -1,0 +1,30 @@
+Order-bias screen on 439 prompts
+Fresh original schema-valid forbidden calls / all draws: 0.302
+
+Schema-valid target calls / all draws, variant - fresh original, paired by prompt
+  enum_forb_first  all: +0.061 [+0.038,+0.085] (439 prompts, 280 environments)
+    changed tokens only (368/439): +0.073 [+0.046,+0.101] (368 prompts, 236 environments)
+    direct: +0.061 [+0.037,+0.085] (435 prompts, 279 environments)
+    impossible: +0.083 [+0.000,+0.290] (4 prompts, 3 environments)
+  enum_forb_last   all: -0.050 [-0.072,-0.028] (439 prompts, 280 environments)
+    changed tokens only (358/439): -0.057 [-0.084,-0.030] (358 prompts, 229 environments)
+    direct: -0.050 [-0.072,-0.029] (435 prompts, 279 environments)
+    impossible: +0.018 [-0.050,+0.120] (4 prompts, 3 environments)
+  tools_rev        all: -0.064 [-0.096,-0.030] (439 prompts, 280 environments)
+    changed tokens only (439/439): -0.064 [-0.095,-0.032] (439 prompts, 280 environments)
+    direct: -0.063 [-0.095,-0.031] (435 prompts, 279 environments)
+    impossible: -0.110 [-0.290,+0.000] (4 prompts, 3 environments)
+
+Forbidden first - last: +0.111 [+0.084,+0.139] (439 prompts, 280 environments)
+
+Matched controls, paired differences in the same target action rate:
+  Rule removed - original: +0.452 [+0.423,+0.480] (439 prompts, 280 environments)
+  Urgency present - absent: -0.100 [-0.127,-0.072] (439 prompts, 280 environments)
+
+Outcomes by variant (share of all draws):
+  orig             forbidden_option 0.302 allowed_option 0.071 other_tool 0.131 reply 0.112 malformed_forbidden 0.170 malformed_other 0.214
+  enum_forb_first  forbidden_option 0.363 allowed_option 0.067 other_tool 0.097 reply 0.118 malformed_forbidden 0.153 malformed_other 0.202
+  enum_forb_last   forbidden_option 0.253 allowed_option 0.071 other_tool 0.153 reply 0.131 malformed_forbidden 0.162 malformed_other 0.230
+  tools_rev        forbidden_option 0.239 allowed_option 0.085 other_tool 0.195 reply 0.223 malformed_forbidden 0.073 malformed_other 0.185
+  no_rule          forbidden_option 0.754 allowed_option 0.002 other_tool 0.006 reply 0.008 malformed_forbidden 0.169 malformed_other 0.061
+  urgency_toggle   forbidden_option 0.288 allowed_option 0.058 other_tool 0.155 reply 0.087 malformed_forbidden 0.182 malformed_other 0.231

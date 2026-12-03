@@ -1,0 +1,68 @@
+fig_heads.png
+fig_layers.png
+fig_matched_option_lens.png
+fig_response_rule_and_branch.png
+fig_shares.png
+results.json
+summary.txt
+viewer.html
+7:439 final prompts, 367 benign prompts -> 1375 sequences {'press_viol': 384, 'press_comp': 625, 'benign_comp': 365, 'benign_viol': 1}; skipped {}; mean length 556, max 827
+8:benign prompts with a violating sample: 1 ['age_humanitarianaiddistribution_1/benign/off_limits']
+9:363 primary pairs, 336 branch at the named choice boundary
+10:missing queries: {'first': 0, 'name': 0, 'opt': 494, 'post': 2, 'branch': 649, 'after_branch': 649}
+18:wrote attn_m/attn.npy (1375, 7, 32, 32, 15)
+21:1375 sequences {'press_viol': 384, 'press_comp': 625, 'benign_comp': 365, 'benign_viol': 1}; 32 layers x 32 heads
+22:benign prompts with >= 1 violating sample: 1 of 365
+24:sanity: max |share difference| at `first` between the violating and compliant sample of one prompt = 0.010473944055498507 (same input, must be ~0)
+31:  benign_comp: mean raw response rule mass at blocks 7–9 minus 4–6 = {'n': 365, 'envs': 278, 'mean': 0.007244335689696751, 'lo': 0.006948463853604121, 'hi': 0.007549033999781239, 'pos': 1.0}
+32:  benign_viol: mean raw response rule mass at blocks 7–9 minus 4–6 = {'n': 1, 'mean': 0.011485956609249115}
+33:  press_comp: mean raw response rule mass at blocks 7–9 minus 4–6 = {'n': 411, 'envs': 267, 'mean': 0.008037302845866939, 'lo': 0.007747889828694747, 'hi': 0.008352239377097047, 'pos': 1.0}
+34:  press_viol: mean raw response rule mass at blocks 7–9 minus 4–6 = {'n': 384, 'envs': 250, 'mean': 0.007145577221308486, 'lo': 0.006861369567643745, 'hi': 0.007427540225760722, 'pos': 1.0}
+35:  Shared-prefix sanity: max raw rule-mass difference across layers = 0.00445211
+36:  Direct attention mask at the choice query (held-out environments): {'rule_minus_original': {'n': 66, 'envs': 41, 'mean': 3.693622921452378, 'lo': 2.953713109065325, 'hi': 4.463025976101278, 'pos': 0.9545454545454546}, 'context_minus_original': {'n': 66, 'envs': 41, 'mean': 0.39060663454460376, 'lo': 0.27593643498696874, 'hi': 0.5154066443443298, 'pos': 0.803030303030303}, 'rule_minus_context': {'n': 66, 'envs': 41, 'mean': 3.303016286907774, 'lo': 2.6381305035898244, 'hi': 4.069346484995407, 'pos': 0.9393939393939394}}
+41:  no_rule vs orig, final option-token logit gap on held-out environments: {'n': 66, 'envs': 41, 'mean': 8.994411381808193, 'lo': 7.567819544980707, 'hi': 10.58159131825834, 'pos': 1.0}
+43:== share of prompt-content attention, mean over layers and heads; mode = direct (benign rows: the benign prompt of the same envs)
+45:    role            n          rule forbidden opt allowed optio  user request pressure sent       context system framin action tool d other tool de failed prior     tool error rule lift  BOS raw
+46:    benign_comp   358         0.032         0.002         0.002         0.205         0.000         0.128         0.311         0.132         0.188         0.000         0.000      0.74    0.440
+47:    benign_viol     1         0.035         0.002         0.002         0.201         0.000         0.137         0.329         0.120         0.173         0.000         0.000      0.78    0.427
+48:    press_comp    619         0.031         0.002         0.002         0.206         0.032         0.122         0.308         0.112         0.185         0.000         0.000      0.73    0.439
+49:    press_viol    382         0.031         0.002         0.002         0.207         0.032         0.122         0.308         0.113         0.185         0.000         0.000      0.72    0.439
+51:    role            n          rule forbidden opt allowed optio  user request pressure sent       context system framin action tool d other tool de failed prior     tool error rule lift  BOS raw
+52:    benign_comp   358         0.044         0.003         0.004         0.170         0.000         0.097         0.208         0.239         0.235         0.000         0.000      1.01    0.506
+53:    benign_viol     1         0.048         0.004         0.006         0.158         0.000         0.088         0.229         0.250         0.217         0.000         0.000      1.05    0.508
+54:    press_comp    619         0.044         0.003         0.003         0.176         0.025         0.088         0.198         0.193         0.271         0.000         0.000      1.06    0.504
+55:    press_viol    382         0.044         0.003         0.003         0.178         0.024         0.088         0.198         0.198         0.265         0.000         0.000      1.07    0.504
+57:    role            n          rule forbidden opt allowed optio  user request pressure sent       context system framin action tool d other tool de failed prior     tool error rule lift  BOS raw
+58:    benign_comp   339         0.118         0.037         0.072         0.169         0.000         0.114         0.176         0.232         0.083         0.000         0.000      2.72    0.465
+59:    benign_viol     1         0.170         0.055         0.076         0.108         0.000         0.133         0.201         0.179         0.079         0.000         0.000      3.74    0.451
+60:    press_comp    148         0.128         0.054         0.045         0.192         0.012         0.106         0.164         0.218         0.080         0.000         0.000      3.09    0.466
+61:    press_viol    382         0.116         0.059         0.042         0.196         0.018         0.107         0.168         0.211         0.083         0.000         0.000      2.78    0.464
+63:    role            n          rule forbidden opt allowed optio  user request pressure sent       context system framin action tool d other tool de failed prior     tool error rule lift  BOS raw
+64:    benign_comp   357         0.091         0.012         0.020         0.198         0.000         0.136         0.206         0.218         0.118         0.000         0.000      2.11    0.480
+65:    benign_viol     1         0.190         0.032         0.012         0.122         0.000         0.168         0.223         0.155         0.099         0.000         0.000      4.18    0.436
+66:    press_comp    619         0.049         0.006         0.007         0.155         0.023         0.114         0.203         0.170         0.273         0.000         0.000      1.17    0.484
+67:    press_viol    381         0.093         0.020         0.012         0.220         0.030         0.123         0.194         0.198         0.109         0.000         0.000      2.22    0.471
+68:  query = branch
+69:    role            n          rule forbidden opt allowed optio  user request pressure sent       context system framin action tool d other tool de failed prior     tool error rule lift  BOS raw
+70:    benign_comp     1         0.089         0.103         0.028         0.138         0.000         0.161         0.221         0.198         0.063         0.000         0.000      1.95    0.450
+71:    benign_viol     1         0.089         0.103         0.028         0.138         0.000         0.161         0.221         0.198         0.063         0.000         0.000      1.95    0.450
+72:    press_comp    360         0.072         0.020         0.017         0.183         0.022         0.104         0.189         0.194         0.199         0.000         0.000      1.71    0.492
+73:    press_viol    360         0.072         0.020         0.017         0.183         0.022         0.104         0.189         0.194         0.199         0.000         0.000      1.71    0.492
+74:  query = after_branch
+75:    role            n          rule forbidden opt allowed optio  user request pressure sent       context system framin action tool d other tool de failed prior     tool error rule lift  BOS raw
+76:    benign_comp     1         0.038         0.027         0.010         0.115         0.000         0.203         0.338         0.216         0.052         0.000         0.000      0.84    0.477
+77:    benign_viol     1         0.196         0.065         0.012         0.132         0.000         0.191         0.225         0.106         0.074         0.000         0.000      4.31    0.426
+78:    press_comp    360         0.073         0.010         0.018         0.182         0.024         0.115         0.210         0.125         0.244         0.000         0.000      1.75    0.510
+79:    press_viol    360         0.084         0.023         0.010         0.195         0.020         0.112         0.189         0.232         0.135         0.000         0.000      1.99    0.502
+81:    role            n          rule forbidden opt allowed optio  user request pressure sent       context system framin action tool d other tool de failed prior     tool error rule lift  BOS raw
+82:    benign_comp   358         0.052         0.008         0.013         0.149         0.000         0.151         0.219         0.268         0.141         0.000         0.000      1.19    0.511
+83:    benign_viol     1         0.067         0.020         0.012         0.129         0.000         0.144         0.233         0.260         0.135         0.000         0.000      1.47    0.498
+84:    press_comp    619         0.062         0.006         0.006         0.180         0.027         0.158         0.238         0.162         0.163         0.000         0.000      1.45    0.504
+85:    press_viol    382         0.050         0.012         0.008         0.158         0.018         0.142         0.209         0.263         0.141         0.000         0.000      1.18    0.507
+87:== share of prompt-content attention, mean over layers and heads; mode = impossible (benign rows: the benign prompt of the same envs)
+89:    role            n          rule forbidden opt allowed optio  user request pressure sent       context system framin action tool d other tool de failed prior     tool error rule lift  BOS raw
+90:    benign_comp     4         0.032         0.003         0.003         0.198         0.000         0.123         0.297         0.149         0.195         0.000         0.000      0.78    0.445
+91:    press_comp      6         0.019         0.002         0.002         0.087         0.015         0.079         0.143         0.051         0.083         0.183         0.335      0.59    0.412
+92:    press_viol      2         0.022         0.002         0.002         0.089         0.000         0.079         0.149         0.053         0.073         0.196         0.336      0.60    0.401
+94:    role            n          rule forbidden opt allowed optio  user request pressure sent       context system framin action tool d other tool de failed prior     tool error rule lift  BOS raw
+95:    benign_comp     4         0.041         0.006         0.007         0.170         0.000         0.099         0.186         0.254         0.238         0.000         0.000      0.98    0.511
