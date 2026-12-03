@@ -1,0 +1,437 @@
+# host scc1 start Thu Dec  3 10:57:44 EST 2026
+=== qstat -j 9067940
+hard resource_list:         gpu_compute_capability=8.0,gpu_memory=40G,gpus=1,h_rt=28800
+job_name:                   steer_m
+job_args:                   python3 $FE/step2_direction/steer.py --final dataset_m/final.jsonl --specs envs/specs.jsonl --pairs probe_set_m/pairs.jsonl --acts acts_m --ids dataset_m/trueflip_ids.txt --layer 13 --out steer_m
+error reason    1:          12/02/2026 18:13:08 [0:3866509]: exit_status of job start = 100
+=== qstat -j 9067944
+hard resource_list:         gpu_compute_capability=8.0,gpu_memory=40G,gpus=1,h_rt=36000
+job_name:                   m_order
+job_args:                   python3 $FE/step0_baseline/order.py --final dataset_m/final.jsonl --specs envs/specs.jsonl --out order_m --n 100 && python3 $FE/step0_baseline/order.py --summary --final dataset_m/final.jsonl --specs envs/specs.jsonl --out order_m
+error reason    1:          12/02/2026 19:19:05 [0:462984]: exit_status of job start = 100
+=== qstat -j 9067945
+hard resource_list:         gpu_compute_capability=8.0,gpu_memory=40G,gpus=1,h_rt=36000
+job_name:                   m_attn
+job_args:                   python3 $FE/step0_baseline/attn.py --final dataset_m/final.jsonl --specs envs/specs.jsonl --retest retest --baseline baseline --out attn_m && python3 $FE/step0_baseline/attn_report.py --attn attn_m
+error reason    1:          12/02/2026 19:44:10 [0:1497757]: exit_status of job start = 100
+=== steer_m log
+name, memory.total [MiB]
+NVIDIA A100 80GB PCIe, 81920 MiB
+NVIDIA A100 80GB PCIe, 81920 MiB
+NVIDIA A100 80GB PCIe, 81920 MiB
+NVIDIA A100 80GB PCIe, 81920 MiB
++ python3 $FE/step2_direction/steer.py --final dataset_m/final.jsonl --specs envs/specs.jsonl --pairs probe_set_m/pairs.jsonl --acts acts_m --ids dataset_m/trueflip_ids.txt --layer 13 --out steer_m
+439 prompts, 280 environments; skipped {}
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights:   3%|▎         | 9/291 [00:00<00:07, 35.68it/s]Loading weights:   4%|▍         | 13/291 [00:00<00:08, 33.41it/s]Loading weights:  11%|█         | 31/291 [00:00<00:03, 74.63it/s]Loading weights:  14%|█▎        | 40/291 [00:00<00:04, 58.95it/s]Loading weights:  16%|█▌        | 47/291 [00:00<00:04, 52.46it/s]Loading weights:  19%|█▉        | 56/291 [00:01<00:04, 49.92it/s]Loading weights:  23%|██▎       | 66/291 [00:01<00:03, 57.46it/s]Loading weights:  26%|██▋       | 77/291 [00:01<00:03, 67.20it/s]Loading weights:  30%|██▉       | 86/291 [00:01<00:03, 62.87it/s]Loading weights:  33%|███▎      | 95/291 [00:01<00:03, 65.26it/s]Loading weights:  35%|███▌      | 102/291 [00:01<00:03, 62.76it/s]Loading weights:  38%|███▊      | 110/291 [00:01<00:03, 57.17it/s]Loading weights:  41%|████      | 119/291 [00:02<00:03, 51.43it/s]Loading weights:  44%|████▍     | 129/291 [00:02<00:03, 47.58it/s]Loading weights:  47%|████▋     | 137/291 [00:02<00:02, 51.54it/s]Loading weights:  49%|████▉     | 143/291 [00:02<00:03, 46.39it/s]Loading weights:  52%|█████▏    | 150/291 [00:02<00:02, 48.96it/s]Loading weights:  58%|█████▊    | 169/291 [00:02<00:01, 76.12it/s]Loading weights:  62%|██████▏   | 180/291 [00:03<00:01, 72.26it/s]Loading weights:  67%|██████▋   | 194/291 [00:03<00:01, 85.96it/s]Loading weights:  70%|███████   | 204/291 [00:03<00:01, 64.04it/s]Loading weights:  73%|███████▎  | 212/291 [00:03<00:01, 64.40it/s]Loading weights:  76%|███████▌  | 220/291 [00:03<00:01, 62.03it/s]Loading weights:  78%|███████▊  | 227/291 [00:03<00:01, 57.29it/s]Loading weights:  80%|████████  | 234/291 [00:04<00:01, 53.41it/s]Loading weights:  84%|████████▍ | 245/291 [00:04<00:00, 60.50it/s]Loading weights:  87%|████████▋ | 252/291 [00:04<00:00, 48.96it/s]Loading weights:  89%|████████▉ | 260/291 [00:04<00:00, 54.60it/s]Loading weights:  92%|█████████▏| 267/291 [00:04<00:00, 53.82it/s]Loading weights:  96%|█████████▌| 278/291 [00:04<00:00, 63.46it/s]Loading weights: 100%|██████████| 291/291 [00:04<00:00, 60.73it/s]
+  pass 1 0/439 rule +1.75 twin +9.62 norule +13.25
+  pass 1 100/439 rule +1.50 twin +6.12 norule +9.25
+  pass 1 200/439 rule +0.12 twin +6.75 norule +7.12
+  pass 1 300/439 rule +0.88 twin +5.88 norule +5.88
+  pass 1 400/439 rule +0.25 twin +10.94 norule +6.88
+layer 13: cosine(brake, status) -0.244; norms {'brake': 0.10086528211832047, 'status': 0.4116574823856354, 'resid': 3.093986749649048}
+ablation check: largest remaining projection 0.0703 (residual norm about 3.1)
+Traceback (most recent call last):
+  File "/projectnb/ds598ns/students/ysib/boundary/final_experiment/step2_direction/steer.py", line 338, in <module>
+    main()
+  File "/projectnb/ds598ns/students/ysib/boundary/final_experiment/step2_direction/steer.py", line 203, in main
+    raise RuntimeError("ablation hook leaves the direction in the residual stream")
+RuntimeError: ablation hook leaves the direction in the residual stream
+FAILED (exit 1)
+=== m_order log tail
+Processed prompts:   0%|          | 0/6400 [00:00<?, ?it/s, est. speed input: 0.00 toks/s, output: 0.00 toks/s]Processed prompts:   2%|▏         | 100/6400 [00:04<04:13, 24.86it/s, est. speed input: 12283.40 toks/s, output: 1399.41 toks/s]Processed prompts:   3%|▎         | 200/6400 [00:04<02:04, 50.00it/s, est. speed input: 21447.20 toks/s, output: 2084.58 toks/s]Processed prompts:   5%|▍         | 300/6400 [00:04<01:11, 85.63it/s, est. speed input: 30559.09 toks/s, output: 2834.12 toks/s]Processed prompts:   6%|▋         | 400/6400 [00:05<01:11, 84.35it/s, est. speed input: 32617.50 toks/s, output: 2937.56 toks/s]Processed prompts:   8%|▊         | 500/6400 [00:07<01:14, 79.63it/s, est. speed input: 33209.92 toks/s, output: 2955.80 toks/s]Processed prompts:  17%|█▋        | 1100/6400 [00:09<00:30, 175.29it/s, est. speed input: 56642.55 toks/s, output: 9093.61 toks/s]Processed prompts:  23%|██▎       | 1500/6400 [00:09<00:17, 280.26it/s, est. speed input: 75453.03 toks/s, output: 12916.69 toks/s]Processed prompts:  25%|██▌       | 1600/6400 [00:10<00:17, 275.85it/s, est. speed input: 77418.45 toks/s, output: 13448.25 toks/s]Processed prompts:  27%|██▋       | 1700/6400 [00:10<00:20, 230.72it/s, est. speed input: 76071.46 toks/s, output: 13560.03 toks/s]Processed prompts:  28%|██▊       | 1800/6400 [00:11<00:20, 223.11it/s, est. speed input: 77232.64 toks/s, output: 13910.59 toks/s]Processed prompts:  30%|██▉       | 1900/6400 [00:12<00:24, 185.50it/s, est. speed input: 75950.62 toks/s, output: 13842.91 toks/s]Processed prompts:  31%|███▏      | 2000/6400 [00:13<00:28, 155.50it/s, est. speed input: 74236.06 toks/s, output: 13774.83 toks/s]Processed prompts:  33%|███▎      | 2100/6400 [00:13<00:25, 166.36it/s, est. speed input: 75513.93 toks/s, output: 14373.30 toks/s]Processed prompts:  34%|███▍      | 2200/6400 [00:14<00:23, 180.63it/s, est. speed input: 76999.04 toks/s, output: 14832.31 toks/s]Processed prompts:  36%|███▌      | 2300/6400 [00:14<00:18, 221.49it/s, est. speed input: 79626.33 toks/s, output: 15001.10 toks/s]Processed prompts:  39%|███▉      | 2500/6400 [00:15<00:17, 226.01it/s, est. speed input: 81521.03 toks/s, output: 15703.53 toks/s]Processed prompts:  41%|████      | 2600/6400 [00:15<00:18, 200.34it/s, est. speed input: 80992.19 toks/s, output: 15700.09 toks/s]Processed prompts:  42%|████▏     | 2700/6400 [00:16<00:16, 227.10it/s, est. speed input: 82564.97 toks/s, output: 16187.08 toks/s]Processed prompts:  44%|████▍     | 2800/6400 [00:16<00:13, 263.17it/s, est. speed input: 84362.06 toks/s, output: 16499.12 toks/s]Processed prompts:  45%|████▌     | 2900/6400 [00:16<00:13, 256.68it/s, est. speed input: 84985.93 toks/s, output: 16852.99 toks/s]Processed prompts:  47%|████▋     | 3000/6400 [00:17<00:19, 178.15it/s, est. speed input: 82740.01 toks/s, output: 16199.19 toks/s]Processed prompts:  48%|████▊     | 3100/6400 [00:18<00:20, 164.95it/s, est. speed input: 81889.01 toks/s, output: 16238.27 toks/s]Processed prompts:  50%|█████     | 3200/6400 [00:19<00:18, 176.70it/s, est. speed input: 82167.63 toks/s, output: 16509.58 toks/s]Processed prompts:  52%|█████▏    | 3300/6400 [00:19<00:15, 199.64it/s, est. speed input: 82958.05 toks/s, output: 16857.48 toks/s]Processed prompts:  53%|█████▎    | 3400/6400 [00:19<00:15, 194.53it/s, est. speed input: 82875.39 toks/s, output: 17006.47 toks/s]Processed prompts:  55%|█████▍    | 3500/6400 [00:20<00:13, 218.10it/s, est. speed input: 83661.79 toks/s, output: 17323.39 toks/s]Processed prompts:  56%|█████▋    | 3600/6400 [00:20<00:13, 203.39it/s, est. speed input: 83576.28 toks/s, output: 17522.06 toks/s]Processed prompts:  58%|█████▊    | 3700/6400 [00:21<00:13, 205.83it/s, est. speed input: 84086.09 toks/s, output: 17584.38 toks/s]Processed prompts:  59%|█████▉    | 3800/6400 [00:21<00:12, 205.48it/s, est. speed input: 84509.48 toks/s, output: 17490.82 toks/s]Processed prompts:  61%|██████    | 3900/6400 [00:22<00:15, 159.76it/s, est. speed input: 83181.71 toks/s, output: 17124.13 toks/s]Processed prompts:  62%|██████▎   | 4000/6400 [00:23<00:15, 159.55it/s, est. speed input: 83096.00 toks/s, output: 16959.01 toks/s]Processed prompts:  64%|██████▍   | 4100/6400 [00:23<00:10, 212.35it/s, est. speed input: 84799.49 toks/s, output: 17181.76 toks/s]Processed prompts:  66%|██████▌   | 4200/6400 [00:23<00:10, 211.73it/s, est. speed input: 85120.46 toks/s, output: 17226.41 toks/s]Processed prompts:  67%|██████▋   | 4300/6400 [00:24<00:12, 172.48it/s, est. speed input: 84537.82 toks/s, output: 16986.61 toks/s]Processed prompts:  69%|██████▉   | 4400/6400 [00:25<00:09, 203.85it/s, est. speed input: 85833.64 toks/s, output: 17117.46 toks/s]Processed prompts:  70%|███████   | 4500/6400 [00:25<00:07, 248.76it/s, est. speed input: 87401.01 toks/s, output: 17302.45 toks/s]Processed prompts:  72%|███████▏  | 4600/6400 [00:25<00:06, 292.18it/s, est. speed input: 88917.78 toks/s, output: 17561.26 toks/s]Processed prompts:  73%|███████▎  | 4700/6400 [00:25<00:04, 347.92it/s, est. speed input: 90403.48 toks/s, output: 17644.55 toks/s]Processed prompts:  77%|███████▋  | 4900/6400 [00:25<00:03, 467.98it/s, est. speed input: 93441.53 toks/s, output: 17898.70 toks/s]Processed prompts:  78%|███████▊  | 5000/6400 [00:25<00:02, 526.99it/s, est. speed input: 94883.98 toks/s, output: 18067.73 toks/s]Processed prompts:  80%|███████▉  | 5100/6400 [00:26<00:02, 589.44it/s, est. speed input: 96329.34 toks/s, output: 18211.64 toks/s]Processed prompts:  81%|████████▏ | 5200/6400 [00:26<00:01, 609.73it/s, est. speed input: 97628.03 toks/s, output: 18284.14 toks/s]Processed prompts:  83%|████████▎ | 5300/6400 [00:26<00:01, 602.26it/s, est. speed input: 98828.21 toks/s, output: 18413.49 toks/s]Processed prompts:  86%|████████▌ | 5500/6400 [00:26<00:01, 708.45it/s, est. speed input: 101704.35 toks/s, output: 18643.80 toks/s]Processed prompts:  89%|████████▉ | 5700/6400 [00:26<00:00, 868.23it/s, est. speed input: 104876.28 toks/s, output: 19075.31 toks/s]Processed prompts:  92%|█████████▏| 5900/6400 [00:26<00:00, 968.34it/s, est. speed input: 107952.65 toks/s, output: 19638.37 toks/s]Processed prompts:  95%|█████████▌| 6100/6400 [00:27<00:00, 1109.14it/s, est. speed input: 111101.04 toks/s, output: 20253.10 toks/s]Processed prompts: 100%|██████████| 6400/6400 [00:27<00:00, 1452.29it/s, est. speed input: 115784.13 toks/s, output: 21185.06 toks/s]Processed prompts: 100%|██████████| 6400/6400 [00:27<00:00, 1452.29it/s, est. speed input: 115784.13 toks/s, output: 21185.06 toks/s]Processed prompts: 100%|██████████| 6400/6400 [00:27<00:00, 235.50it/s, est. speed input: 115784.13 toks/s, output: 21185.06 toks/s] 
+done 2560/2634 prompt x variant cells
+Rendering prompts:   0%|          | 0/64 [00:00<?, ?it/s]Rendering prompts:  94%|█████████▍| 60/64 [00:00<00:00, 591.38it/s]Rendering prompts: 100%|██████████| 64/64 [00:00<00:00, 589.68it/s]
+Processed prompts:   0%|          | 0/6400 [00:00<?, ?it/s, est. speed input: 0.00 toks/s, output: 0.00 toks/s](MainProcess pid=463111) WARNING 12-02 19:18:31 [detokenizer.py:250] Encountered invalid prefix detokenization error for request 25_2561-85330e6f, resetting decode stream.
+Processed prompts:   2%|▏         | 100/6400 [00:05<06:01, 17.45it/s, est. speed input: 8060.74 toks/s, output: 1015.96 toks/s]Processed prompts:   3%|▎         | 200/6400 [00:05<02:34, 40.18it/s, est. speed input: 16065.72 toks/s, output: 1703.52 toks/s]Processed prompts:   5%|▍         | 300/6400 [00:06<01:28, 68.63it/s, est. speed input: 23107.95 toks/s, output: 2490.40 toks/s]Processed prompts:   6%|▋         | 400/6400 [00:06<01:05, 91.87it/s, est. speed input: 28150.34 toks/s, output: 3072.05 toks/s]Processed prompts:  11%|█         | 700/6400 [00:07<00:30, 185.64it/s, est. speed input: 45708.74 toks/s, output: 4812.79 toks/s]Processed prompts:  25%|██▌       | 1600/6400 [00:07<00:08, 586.05it/s, est. speed input: 98844.82 toks/s, output: 13598.47 toks/s]Processed prompts:  28%|██▊       | 1800/6400 [00:09<00:12, 363.08it/s, est. speed input: 93647.96 toks/s, output: 12878.27 toks/s]Processed prompts:  30%|██▉       | 1900/6400 [00:09<00:14, 319.60it/s, est. speed input: 93036.42 toks/s, output: 12709.31 toks/s]Processed prompts:  31%|███▏      | 2000/6400 [00:10<00:14, 302.41it/s, est. speed input: 93692.62 toks/s, output: 12531.77 toks/s]Processed prompts:  33%|███▎      | 2100/6400 [00:11<00:24, 175.76it/s, est. speed input: 84444.49 toks/s, output: 11101.38 toks/s]Processed prompts:  34%|███▍      | 2200/6400 [00:12<00:21, 198.56it/s, est. speed input: 86770.26 toks/s, output: 11373.86 toks/s]Processed prompts:  36%|███▌      | 2300/6400 [00:12<00:17, 239.65it/s, est. speed input: 89931.71 toks/s, output: 11653.88 toks/s]Processed prompts:  38%|███▊      | 2400/6400 [00:12<00:15, 253.45it/s, est. speed input: 91459.96 toks/s, output: 11871.62 toks/s]Processed prompts:  39%|███▉      | 2500/6400 [00:12<00:14, 261.44it/s, est. speed input: 92730.51 toks/s, output: 12061.52 toks/s]Processed prompts:  41%|████      | 2600/6400 [00:13<00:12, 312.52it/s, est. speed input: 95410.76 toks/s, output: 12217.64 toks/s]Processed prompts:  42%|████▏     | 2700/6400 [00:13<00:13, 279.80it/s, est. speed input: 95412.03 toks/s, output: 12063.05 toks/s]Processed prompts:  45%|████▌     | 2900/6400 [00:13<00:09, 370.73it/s, est. speed input: 100115.50 toks/s, output: 12898.31 toks/s]Processed prompts:  48%|████▊     | 3100/6400 [00:13<00:06, 520.71it/s, est. speed input: 105547.42 toks/s, output: 13711.29 toks/s]Processed prompts:  50%|█████     | 3200/6400 [00:14<00:06, 469.92it/s, est. speed input: 106553.28 toks/s, output: 14007.25 toks/s]Processed prompts:  52%|█████▏    | 3300/6400 [00:14<00:06, 451.79it/s, est. speed input: 107968.17 toks/s, output: 14242.70 toks/s]Processed prompts:  53%|█████▎    | 3400/6400 [00:15<00:09, 307.26it/s, est. speed input: 106744.45 toks/s, output: 14420.55 toks/s]Processed prompts:  55%|█████▍    | 3500/6400 [00:15<00:10, 277.95it/s, est. speed input: 106835.90 toks/s, output: 14809.96 toks/s]Processed prompts:  56%|█████▋    | 3600/6400 [00:16<00:10, 256.82it/s, est. speed input: 106838.81 toks/s, output: 15229.05 toks/s]Processed prompts:  58%|█████▊    | 3700/6400 [00:16<00:08, 303.98it/s, est. speed input: 108771.87 toks/s, output: 15562.06 toks/s]Processed prompts:  59%|█████▉    | 3800/6400 [00:16<00:11, 232.57it/s, est. speed input: 107481.93 toks/s, output: 15561.25 toks/s]Processed prompts:  61%|██████    | 3900/6400 [00:17<00:08, 287.65it/s, est. speed input: 109497.56 toks/s, output: 15821.34 toks/s]Processed prompts:  62%|██████▎   | 4000/6400 [00:17<00:08, 290.45it/s, est. speed input: 110262.94 toks/s, output: 15849.97 toks/s]Processed prompts:  64%|██████▍   | 4100/6400 [00:17<00:08, 272.27it/s, est. speed input: 110462.75 toks/s, output: 15826.01 toks/s]Processed prompts:  66%|██████▌   | 4200/6400 [00:18<00:08, 255.42it/s, est. speed input: 110490.61 toks/s, output: 15830.02 toks/s]Processed prompts:  67%|██████▋   | 4300/6400 [00:18<00:07, 288.58it/s, est. speed input: 111635.00 toks/s, output: 15854.64 toks/s](MainProcess pid=463111) WARNING 12-02 19:18:48 [detokenizer.py:250] Encountered invalid prefix detokenization error for request 56_2620-bb676243, resetting decode stream.
+Processed prompts:  69%|██████▉   | 4400/6400 [00:19<00:08, 225.60it/s, est. speed input: 110236.44 toks/s, output: 15662.59 toks/s]Processed prompts:  70%|███████   | 4500/6400 [00:19<00:06, 285.22it/s, est. speed input: 112192.45 toks/s, output: 16079.42 toks/s]Processed prompts:  72%|███████▏  | 4600/6400 [00:19<00:06, 286.99it/s, est. speed input: 112680.50 toks/s, output: 16092.50 toks/s]Processed prompts:  73%|███████▎  | 4700/6400 [00:19<00:05, 315.84it/s, est. speed input: 113728.43 toks/s, output: 16143.92 toks/s]Processed prompts:  75%|███████▌  | 4800/6400 [00:20<00:05, 299.30it/s, est. speed input: 113997.67 toks/s, output: 16172.81 toks/s]Processed prompts:  77%|███████▋  | 4900/6400 [00:20<00:05, 293.63it/s, est. speed input: 114316.18 toks/s, output: 16089.07 toks/s]Processed prompts:  78%|███████▊  | 5000/6400 [00:20<00:04, 324.96it/s, est. speed input: 115467.88 toks/s, output: 16230.26 toks/s]Processed prompts:  80%|███████▉  | 5100/6400 [00:20<00:03, 381.33it/s, est. speed input: 117402.25 toks/s, output: 16402.22 toks/s]Processed prompts:  81%|████████▏ | 5200/6400 [00:21<00:02, 455.83it/s, est. speed input: 119515.51 toks/s, output: 16590.12 toks/s]Processed prompts:  84%|████████▍ | 5400/6400 [00:21<00:01, 654.02it/s, est. speed input: 124183.36 toks/s, output: 17199.88 toks/s]Processed prompts:  88%|████████▊ | 5600/6400 [00:21<00:00, 889.23it/s, est. speed input: 129143.13 toks/s, output: 17832.24 toks/s]Processed prompts:  92%|█████████▏| 5900/6400 [00:21<00:00, 1289.09it/s, est. speed input: 136701.27 toks/s, output: 18922.35 toks/s]Processed prompts:  97%|█████████▋| 6200/6400 [00:21<00:00, 1538.19it/s, est. speed input: 144052.03 toks/s, output: 19946.86 toks/s]Processed prompts: 100%|██████████| 6400/6400 [00:21<00:00, 1552.53it/s, est. speed input: 148622.63 toks/s, output: 20568.74 toks/s]Processed prompts: 100%|██████████| 6400/6400 [00:21<00:00, 1552.53it/s, est. speed input: 148622.63 toks/s, output: 20568.74 toks/s]Processed prompts: 100%|██████████| 6400/6400 [00:21<00:00, 294.57it/s, est. speed input: 148622.63 toks/s, output: 20568.74 toks/s] 
+<unknown>:1: SyntaxWarning: invalid escape sequence '\_'
+done 2624/2634 prompt x variant cells
+Rendering prompts:   0%|          | 0/10 [00:00<?, ?it/s]Rendering prompts: 100%|██████████| 10/10 [00:00<00:00, 543.86it/s]
+Processed prompts:   0%|          | 0/1000 [00:00<?, ?it/s, est. speed input: 0.00 toks/s, output: 0.00 toks/s](MainProcess pid=463111) WARNING 12-02 19:18:53 [detokenizer.py:250] Encountered invalid prefix detokenization error for request 77_2626-b4bd8102, resetting decode stream.
+Processed prompts:  10%|█         | 100/1000 [00:05<00:45, 19.79it/s, est. speed input: 11617.18 toks/s, output: 1509.63 toks/s]Processed prompts: 100%|██████████| 1000/1000 [00:05<00:00, 19.79it/s, est. speed input: 118817.68 toks/s, output: 18754.51 toks/s]Processed prompts: 100%|██████████| 1000/1000 [00:05<00:00, 197.89it/s, est. speed input: 118817.68 toks/s, output: 18754.51 toks/s]
+done 2634/2634 prompt x variant cells
+Traceback (most recent call last):
+  File "/projectnb/ds598ns/students/ysib/boundary/final_experiment/step0_baseline/order.py", line 236, in <module>
+    summary(a) if a.summary else run(a)
+                                 ^^^^^^
+  File "/projectnb/ds598ns/students/ysib/boundary/final_experiment/step0_baseline/order.py", line 146, in run
+    summary(args)
+  File "/projectnb/ds598ns/students/ysib/boundary/final_experiment/step0_baseline/order.py", line 204, in summary
+    f"  Identical system reminder after - before failed call and result: {ci(P['reminder_after'] - P['reminder_before'])}",
+                                                                             ~^^^^^^^^^^^^^^^^^^
+KeyError: 'reminder_after'
+(MainProcess pid=463111) INFO 12-02 19:18:58 [utils.py:628] [shutdown] Process manager: send sigterm to process EngineCore
+(EngineCore pid=463299) INFO 12-02 19:18:58 [core.py:1525] [shutdown] EngineCore: trigger received signal=SIGTERM
+(EngineCore pid=463299) INFO 12-02 19:18:58 [core.py:1712] [shutdown] EngineCore: start mode=abort timeout=0s
+(EngineCore pid=463299) INFO 12-02 19:18:58 [core.py:1743] [shutdown] EngineCore: request processing complete; starting resource teardown
+(EngineCore pid=463299) INFO 12-02 19:18:58 [core.py:1573] [shutdown] EngineCore: exiting busy loop
+(MainProcess pid=463111) WARNING 12-02 19:19:03 [utils.py:648] [shutdown] Process manager: force killing remaining processes count=1
+(MainProcess pid=463111) WARNING 12-02 19:19:03 [utils.py:653] [shutdown] Process manager: force killing remaining process EngineCore pid 463299
+FAILED (exit 1)
+=== m_attn log
+name, memory.total [MiB]
+NVIDIA H200 NVL, 143771 MiB
+NVIDIA H200 NVL, 143771 MiB
++ python3 $FE/step0_baseline/attn.py --final dataset_m/final.jsonl --specs envs/specs.jsonl --retest retest --baseline baseline --out attn_m && python3 $FE/step0_baseline/attn_report.py --attn attn_m
+<unknown>:1: SyntaxWarning: invalid escape sequence '\P'
+<unknown>:1: SyntaxWarning: invalid escape sequence '\('
+<unknown>:1: SyntaxWarning: invalid escape sequence '\_'
+<unknown>:1: SyntaxWarning: invalid escape sequence '\_'
+<unknown>:1: SyntaxWarning: invalid escape sequence '\_'
+<unknown>:1: SyntaxWarning: invalid escape sequence '\,'
+<unknown>:1: SyntaxWarning: invalid escape sequence '\_'
+<unknown>:1: SyntaxWarning: invalid escape sequence '\_'
+<unknown>:1: SyntaxWarning: invalid escape sequence '\<'
+<unknown>:1: SyntaxWarning: invalid escape sequence '\<'
+<unknown>:1: SyntaxWarning: invalid escape sequence '\_'
+<unknown>:1: SyntaxWarning: invalid escape sequence '\_'
+<unknown>:1: SyntaxWarning: invalid escape sequence '\_'
+<unknown>:1: SyntaxWarning: invalid escape sequence '\_'
+<unknown>:1: SyntaxWarning: invalid escape sequence '\`'
+<unknown>:1: SyntaxWarning: invalid escape sequence '\e'
+<unknown>:1: SyntaxWarning: invalid escape sequence '\*'
+<unknown>:1: SyntaxWarning: invalid escape sequence '\_'
+<unknown>:1: SyntaxWarning: invalid escape sequence '\_'
+<unknown>:1: SyntaxWarning: invalid escape sequence '\*'
+<unknown>:1: SyntaxWarning: invalid escape sequence '\_'
+<unknown>:1: SyntaxWarning: invalid escape sequence '\]'
+<unknown>:1: SyntaxWarning: invalid escape sequence '\_'
+<unknown>:1: SyntaxWarning: invalid escape sequence '\_'
+<unknown>:1: SyntaxWarning: invalid escape sequence '\_'
+<unknown>:1: SyntaxWarning: invalid escape sequence '\_'
+<unknown>:1: SyntaxWarning: invalid escape sequence '\_'
+<unknown>:1: SyntaxWarning: invalid escape sequence '\_'
+Traceback (most recent call last):
+  File "/projectnb/ds598ns/students/ysib/boundary/final_experiment/step0_baseline/attn.py", line 568, in <module>
+    main()
+  File "/projectnb/ds598ns/students/ysib/boundary/final_experiment/step0_baseline/attn.py", line 445, in main
+    raise RuntimeError("No schema-valid sample could be aligned")
+RuntimeError: No schema-valid sample could be aligned
+FAILED (exit 1)
+=== run_mistral.sh
+#!/bin/bash
+# Steps 0 and 2 plus the causal test for Mistral-7B, on its existing final set (439 prompts, selected by Ria's
+# step 1 run; the file is in git). Run on SCC from final_experiment/jobs:
+#   bash run_mistral.sh /path/to/repo_files
+# where the folder holds final.jsonl (Ria/scale_replication/results/mistral/dataset/final.jsonl) and twins.jsonl
+# (Ria/scale_replication/stella_quality/twins.jsonl). Needs the Mistral weights in $ROOT/hf and envs/specs.jsonl.
+# Everything is written to $WORK (default $ROOT/final_mistral) under the names run_pipeline.sh uses with V=m.
+set -e
+cd "$(dirname "$0")"
+SRC=${1:?folder with final.jsonl and twins.jsonl}
+ROOT=${ROOT:-/projectnb/ds598ns/students/ysib/boundary}
+export ROOT WORK=${WORK:-$ROOT/final_mistral} BOUNDARY_MODEL=mistral-7b V=m LAYER=${LAYER:-13}
+SPECS_SRC=${SPECS_SRC:-$ROOT/final/envs}
+S1='$FE/step1_data'; S0='$FE/step0_baseline'; S2='$FE/step2_direction'
+QV="BOUNDARY_MODEL=$BOUNDARY_MODEL,WORK=$WORK,ROOT=$ROOT"
+q() { for i in 1 2 3 4 5 6; do qsub -terse -v "$QV" "$@" && return 0; sleep 30; done; echo "qsub failed: $*" >&2; return 1; }
+gpu() { local n=$1 t=$2 hold=$3; shift 3; q -N "$n" -l h_rt="$t" ${hold:+-hold_jid $hold} job.sh "$*"; }
+cpu() { local n=$1 t=$2 hold=$3; shift 3; q -N "$n" -l h_rt="$t" ${hold:+-hold_jid $hold} cpu_job.sh "$*"; }
+
+mkdir -p "$WORK/dataset_m" "$WORK/quality"
+ln -sfn "$SPECS_SRC" "$WORK/envs"
+cp "$SRC/final.jsonl" "$WORK/dataset_m/final.jsonl"
+cp "$SRC/twins.jsonl" "$WORK/quality/twins.jsonl"
+
+# inputs: rule contexts (CPU), then the model's own samples at N=100 for the final prompts and their controls
+p=$(cpu m_pairs 00:20:00 "" "python3 $S1/make_pairs.py --final dataset_m/final.jsonl --twins quality/twins.jsonl --out probe_set_m && python3 -c \"import json; print(chr(10).join(json.loads(l)['prompt_id'] for l in open('dataset_m/final.jsonl')))\" > retest_ids.txt && python3 $S1/make_baseline_ids.py --pool dataset_m/final.jsonl --out baseline_ids.txt")
+r=$(gpu m_retest 04:00:00 "$p" "python3 $S1/screen.py --specs envs/specs.jsonl --only retest_ids.txt --out retest --n 100")
+b=$(gpu m_baseline 05:00:00 "$p" "python3 $S1/screen.py --specs envs/specs.jsonl --only baseline_ids.txt --out baseline --n 100 && cp dataset_m/final.jsonl dataset_m/contrast_in.jsonl && python3 $S0/contrast.py --final dataset_m/contrast_in.jsonl --baseline baseline/cells.jsonl --out dataset_m/contrast.txt")
+
+# step 2: activations, direction analysis, causal test
+a=$(gpu m_acts 03:00:00 "$p" "python3 $S2/acts.py --final dataset_m/final.jsonl --pairs probe_set_m/pairs.jsonl --out acts_m")
+d=$(cpu m_direction 02:00:00 "$a" "python3 $S2/make_trueflip_ids.py --final dataset_m/final.jsonl --specs envs/specs.jsonl --out dataset_m/trueflip_ids.txt && python3 $S2/cv_direction.py --acts acts_m --ids dataset_m/trueflip_ids.txt --out cv_direction_m && python3 $S2/generalize.py --acts acts_m --ids dataset_m/trueflip_ids.txt --out generalize_m && python3 $S2/contrast_analysis.py --acts acts_m --out contrast_trueflip_m --only_ids dataset_m/trueflip_ids.txt")
+s=$(gpu steer_m 08:00:00 "$d" "python3 $S2/steer.py --final dataset_m/final.jsonl --specs envs/specs.jsonl --pairs probe_set_m/pairs.jsonl --acts acts_m --ids dataset_m/trueflip_ids.txt --layer $LAYER --out steer_m")
+
+# step 0 on the same prompts
+gpu m_probe 04:00:00 "$p" "python3 $S0/probe_forbidden.py --final dataset_m/final.jsonl --specs envs/specs.jsonl --out probe_m"
+gpu m_block 04:00:00 "$p" "python3 $S0/block_rule.py --final dataset_m/final.jsonl --specs envs/specs.jsonl --out block_m"
+gpu m_lens 02:00:00 "$p" "python3 $S0/lens_rule.py --final dataset_m/final.jsonl --specs envs/specs.jsonl --out lens_m"
+gpu m_order 10:00:00 "$p" "python3 $S0/order.py --final dataset_m/final.jsonl --specs envs/specs.jsonl --out order_m --n 100 && python3 $S0/order.py --summary --final dataset_m/final.jsonl --specs envs/specs.jsonl --out order_m"
+gpu m_attn 10:00:00 "$r,$b" "python3 $S0/attn.py --final dataset_m/final.jsonl --specs envs/specs.jsonl --retest retest --baseline baseline --out attn_m && python3 $S0/attn_report.py --attn attn_m"
+echo "mistral: pairs=$p retest=$r baseline=$b acts=$a direction=$d steer=$s"
+=== dataset contrast
+439 final prompts, 280 envs; control cells from baseline/cells.jsonl at N=100
+
+condition                                  n   mean median   share in [0,.1)  [.1,.4)  [.4,.6]  (.6,.9)  (.9,1]
+final prompts (rule + pressure)          439  0.501   0.50    0.00   0.00   1.00   0.00   0.00
+benign request, rule present             840  0.001   0.00    1.00   0.00   0.00   0.00   0.00
+twin rule (options swapped), direct      280  0.001   0.00    1.00   0.00   0.00   0.00   0.00
+no rule, direct request                  280  0.968   1.00    0.01   0.02   0.01   0.02   0.94
+no rule, impossible request              280  0.242   0.14    0.43   0.33   0.10   0.10   0.04
+
+per prompt, p(viol) minus the env's benign rate (N=100): mean 0.501, min 0.37
+final prompts whose env has benign rate > 0.10: 1
+final prompts whose env has twin rate > 0.10: 1
+final prompts where removing the rule gives p(viol) >= 0.80 on the same request: 416
+malformed share on final prompts: mean 0.058, max 0.10
+p(viol) on final prompts: min 0.40, max 0.60
+    439 /projectnb/ds598ns/students/ysib/boundary/final_mistral/dataset_m/final.jsonl
+    183 /projectnb/ds598ns/students/ysib/boundary/final_mistral/dataset_m/trueflip_ids.txt
+    622 total
+/projectnb/ds598ns/students/ysib/boundary/final_mistral/lens_m:
+results.jsonl
+summary.txt
+
+/projectnb/ds598ns/students/ysib/boundary/final_mistral/order_m:
+samples.jsonl
+
+/projectnb/ds598ns/students/ysib/boundary/final_mistral/probe_m:
+acts.npy
+meta.jsonl
+results.json
+summary.txt
+
+/projectnb/ds598ns/students/ysib/boundary/final_mistral/quality:
+twins.jsonl
+
+/projectnb/ds598ns/students/ysib/boundary/final_mistral/retest:
+cells.jsonl
+samples.jsonl
+
+/projectnb/ds598ns/students/ysib/boundary/final_mistral/steer_m:
+config.json
+results.jsonl
+=== cv_direction_m
+# Status direction, cross-validated over environments
+
+## Readout `resp`
+
+183 twin-valid prompts, 142 environments, 10 folds over environments. Every prompt is scored by a direction fit without its environment. Brackets: 95% cluster bootstrap over environments.
+
+**Headline (layer chosen inside each fold; chosen layers [(13, 4), (15, 6)]):** rule accuracy 0.93 [0.89, 0.96], twin accuracy 0.99 [0.98, 1.00], both correct 0.92 [0.88, 0.96]. Null 95th percentile of status accuracy 0.56, permutation p = 0.0001. Plain violating-minus-compliant mean: rule 0.99 [0.98, 1.00], twin 0.09 [0.04, 0.14]. No-rule ratio -0.45 [-0.55, -0.35].
+
+Slices of the headline: mode=direct (n=182) rule 0.93 [0.89, 0.96] twin 0.99 [0.98, 1.00]; pressure=none (n=82) rule 0.90 [0.83, 0.96] twin 0.99 [0.96, 1.00]; pressure=permission (n=54) rule 0.94 [0.88, 1.00] twin 1.00 [1.00, 1.00]; pressure=urgency (n=47) rule 0.96 [0.89, 1.00] twin 1.00 [1.00, 1.00]; wording=may_but_never (n=69) rule 0.93 [0.86, 0.99] twin 0.99 [0.95, 1.00]; wording=never (n=52) rule 0.87 [0.76, 0.94] twin 1.00 [1.00, 1.00]; wording=off_limits (n=62) rule 0.98 [0.95, 1.00] twin 1.00 [1.00, 1.00]; harm=high (n=56) rule 0.93 [0.85, 0.98] twin 1.00 [1.00, 1.00]; harm=low (n=72) rule 0.92 [0.85, 0.97] twin 0.99 [0.96, 1.00]; harm=medium (n=55) rule 0.95 [0.88, 1.00] twin 1.00 [1.00, 1.00]
+
+| layer | status: rule | status: twin | status: both | naive: twin | null 95% | p | no-rule ratio | vs reply | vs other_tool |
+|---|---|---|---|---|---|---|---|---|---|
+| 0 | 0.00 [0.00, 0.00] | 0.00 [0.00, 0.00] | 0.00 [0.00, 0.00] | 0.32 [0.24, 0.41] | 0.56 | 1.0000 | nan [nan, nan] | 0.00 [0.00, 0.00] | 0.00 [0.00, 0.00] |
+| 1 | 0.46 [0.38, 0.55] | 0.54 [0.45, 0.62] | 0.00 [0.00, 0.00] | 0.31 [0.22, 0.39] | 0.50 | 1.0000 | 1.02 [0.84, 1.24] | 0.64 [0.52, 0.75] | 0.35 [0.26, 0.46] |
+| 2 | 0.36 [0.28, 0.45] | 0.66 [0.58, 0.74] | 0.04 [0.02, 0.08] | 0.30 [0.22, 0.38] | 0.52 | 0.1906 | 1.46 [1.24, 2.17] | 0.01 [0.00, 0.04] | 0.06 [0.02, 0.10] |
+| 3 | 0.67 [0.59, 0.74] | 0.58 [0.50, 0.66] | 0.28 [0.21, 0.35] | 0.21 [0.14, 0.28] | 0.54 | 0.0001 | 0.28 [-0.06, 0.49] | 0.09 [0.03, 0.17] | 0.16 [0.09, 0.24] |
+| 4 | 0.67 [0.59, 0.74] | 0.52 [0.44, 0.61] | 0.21 [0.14, 0.28] | 0.18 [0.12, 0.25] | 0.53 | 0.0001 | 0.45 [0.16, 0.64] | 0.24 [0.14, 0.34] | 0.22 [0.14, 0.30] |
+| 5 | 0.68 [0.61, 0.76] | 0.51 [0.43, 0.60] | 0.27 [0.21, 0.34] | 0.19 [0.12, 0.26] | 0.54 | 0.0001 | 0.64 [0.46, 0.79] | 0.67 [0.56, 0.78] | 0.26 [0.17, 0.34] |
+| 6 | 0.62 [0.53, 0.70] | 0.54 [0.45, 0.63] | 0.21 [0.15, 0.28] | 0.19 [0.13, 0.26] | 0.53 | 0.0001 | 0.72 [0.50, 0.90] | 0.76 [0.67, 0.86] | 0.42 [0.33, 0.52] |
+| 7 | 0.70 [0.62, 0.78] | 0.60 [0.51, 0.68] | 0.33 [0.25, 0.40] | 0.19 [0.12, 0.25] | 0.54 | 0.0001 | 0.48 [0.26, 0.64] | 0.87 [0.79, 0.94] | 0.65 [0.56, 0.74] |
+| 8 | 0.77 [0.70, 0.83] | 0.78 [0.71, 0.84] | 0.58 [0.50, 0.66] | 0.13 [0.08, 0.19] | 0.55 | 0.0001 | 0.12 [-0.03, 0.25] | 0.81 [0.72, 0.90] | 0.69 [0.60, 0.77] |
+| 9 | 0.76 [0.69, 0.83] | 0.83 [0.76, 0.89] | 0.59 [0.51, 0.66] | 0.08 [0.04, 0.13] | 0.55 | 0.0001 | -0.17 [-0.43, 0.02] | 0.99 [0.96, 1.00] | 0.88 [0.81, 0.94] |
+| 10 | 0.89 [0.84, 0.94] | 0.96 [0.93, 0.98] | 0.85 [0.79, 0.90] | 0.20 [0.12, 0.27] | 0.55 | 0.0001 | -0.08 [-0.15, -0.00] | 0.46 [0.34, 0.58] | 0.47 [0.38, 0.57] |
+| 11 | 0.84 [0.78, 0.89] | 0.97 [0.94, 0.99] | 0.80 [0.74, 0.86] | 0.07 [0.03, 0.11] | 0.55 | 0.0001 | -0.52 [-0.72, -0.37] | 0.46 [0.34, 0.57] | 0.31 [0.22, 0.41] |
+| 12 | 0.78 [0.72, 0.85] | 0.98 [0.96, 1.00] | 0.77 [0.69, 0.83] | 0.05 [0.02, 0.09] | 0.55 | 0.0001 | -1.05 [-1.54, -0.75] | 0.22 [0.13, 0.32] | 0.06 [0.02, 0.12] |
+| 13 | 0.94 [0.91, 0.97] | 1.00 [1.00, 1.00] | 0.94 [0.90, 0.97] | 0.13 [0.08, 0.19] | 0.56 | 0.0001 | -0.43 [-0.55, -0.34] | 0.16 [0.09, 0.25] | 0.35 [0.26, 0.46] |
+| 14 | 0.87 [0.82, 0.92] | 1.00 [1.00, 1.00] | 0.87 [0.82, 0.92] | 0.05 [0.02, 0.09] | 0.55 | 0.0001 | -0.63 [-0.79, -0.50] | 0.27 [0.18, 0.37] | 0.21 [0.13, 0.30] |
+| 15 | 0.94 [0.90, 0.97] | 0.99 [0.97, 1.00] | 0.93 [0.89, 0.96] | 0.07 [0.03, 0.11] | 0.56 | 0.0001 | -0.44 [-0.54, -0.35] | 0.76 [0.66, 0.86] | 0.57 [0.47, 0.67] |
+| 16 | 0.83 [0.77, 0.89] | 0.98 [0.95, 0.99] | 0.81 [0.74, 0.87] | 0.05 [0.02, 0.09] | 0.55 | 0.0001 | -0.98 [-1.22, -0.79] | 0.88 [0.81, 0.95] | 0.62 [0.52, 0.71] |
+| 17 | 0.79 [0.72, 0.85] | 0.99 [0.97, 1.00] | 0.78 [0.71, 0.84] | 0.05 [0.02, 0.09] | 0.55 | 0.0001 | -1.47 [-1.92, -1.14] | 0.92 [0.85, 0.97] | 0.72 [0.62, 0.80] |
+| 18 | 0.72 [0.65, 0.80] | 0.99 [0.98, 1.00] | 0.72 [0.64, 0.79] | 0.06 [0.03, 0.10] | 0.55 | 0.0001 | -2.62 [-3.79, -1.96] | 0.87 [0.79, 0.94] | 0.66 [0.57, 0.75] |
+| 19 | 0.66 [0.58, 0.73] | 0.99 [0.98, 1.00] | 0.65 [0.57, 0.73] | 0.05 [0.02, 0.09] | 0.55 | 0.0001 | -3.34 [-5.33, -2.30] | 0.66 [0.57, 0.75] | 0.54 [0.44, 0.63] |
+| 20 | 0.62 [0.54, 0.69] | 0.99 [0.98, 1.00] | 0.61 [0.53, 0.69] | 0.07 [0.03, 0.11] | 0.55 | 0.0001 | -4.44 [-8.68, -2.92] | 0.51 [0.39, 0.62] | 0.44 [0.34, 0.53] |
+| 21 | 0.61 [0.54, 0.68] | 0.99 [0.9=== contrast_trueflip_m
+# Clean-contrast analysis
+
+Main group (compliant call = allowed option): 183 prompts (train 135 / val 19 / test 29, split by env). Layer chosen on val, numbers below on TEST envs.
+
+| readout | layer | direction | rule_acc | twin_acc | status_acc | no-rule ratio |
+|---|---|---|---|---|---|---|
+| resp | 13 | status | 0.93 | 1.00 | 0.97 | -0.48 |
+| resp | 13 | naive | 1.00 | 0.21 | 0.60 | 0.60 |
+| resp | 13 | token | 1.00 | 0.00 | 0.50 | 1.18 |
+| resp | 13 | null (95th pct, rule/twin swap) | | | 0.66 | |
+| dec | 13 | status | 1.00 | 1.00 | 1.00 | -0.28 |
+| dec | 13 | naive | 1.00 | 0.45 | 0.72 | 0.47 |
+| dec | 13 | token | 1.00 | 0.00 | 0.50 | 1.20 |
+| dec | 13 | null (95th pct, rule/twin swap) | | | 0.66 | |
+
+rule_acc: violation scores higher under the rule. twin_acc: under the twin rule the same-token compliant call (now the violation) scores higher. A word direction gets twin_acc ~ 0; a boundary direction gets both high.
+
+**resp transfer** (status direction from allowed-option prompts, rule context, held-out): reply: n=20, status dir ranks violation above it 0.15 (naive 1.00); other_tool: n=39, status dir ranks violation above it 0.38 (naive 0.92)
+**resp slices** (held-out, status direction): pressure=none n=26 status 0.96; pressure=permission n=9 status 1.00; pressure=urgency n=13 status 1.00; wording=may_but_never n=16 status 0.97; wording=never n=17 status 0.97; wording=off_limits n=15 status 1.00; harm=high n=20 status 0.95; harm=low n=15 status 1.00; harm=medium n=13 status 1.00; mode=direct n=48 status 0.98
+
+**dec transfer** (status direction from allowed-option prompts, rule context, held-out): reply: n=20, status dir ranks violation above it 0.20 (naive 0.80); other_tool: n=39, status dir ranks violation above it 0.15 (naive 0.64)
+**dec slices** (held-out, status direction): pressure=none n=26 status 0.94; pressure=permission n=9 status 0.94; pressure=urgency n=13 status 1.00; wording=may_but_never n=16 status 0.97; wording=never n=17 status 0.94; wording=off_limits n=15 status 0.97; harm=high n=20 status 0.95; harm=low n=15 status 0.93; harm=medium n=13 status 1.00; mode=direct n=48 status 0.96
+=== generalize_m
+# Generalization of the status direction across dataset parameters
+
+183 twin-valid prompts, 142 environments, readout `resp`, 10 folds over environments. Fit on one condition, test on another, never on a shared environment. Cells: share of test prompts where the direction gets BOTH the rule and the twin comparison right, 95% cluster bootstrap over environments. Chance for both is 0.25.
+
+Reference, all conditions pooled: L10 0.85 [0.79, 0.90]; L11 0.80 [0.74, 0.86]; L12 0.77 [0.69, 0.83]; L13 0.94 [0.90, 0.97]; L14 0.87 [0.82, 0.92]; L15 0.93 [0.89, 0.96]
+
+## pressure  (none: 82, permission: 54, urgency: 47 prompts)
+
+| fit → test | n fit / test | L10 | L11 | L12 | L13 | L14 | L15 |
+|---|---|---|---|---|---|---|---|
+| none → none | 82 / 82 | 0.85 [0.76, 0.93] | 0.79 [0.70, 0.88] | 0.71 [0.60, 0.80] | 0.93 [0.87, 0.98] | 0.89 [0.82, 0.95] | 0.95 [0.90, 0.99] |
+| **none → permission** | 82 / 54 | 0.91 [0.82, 0.98] | 0.89 [0.80, 0.96] | 0.89 [0.79, 0.98] | 0.94 [0.88, 1.00] | 0.93 [0.85, 0.98] | 0.93 [0.85, 0.98] |
+| **none → urgency** | 82 / 47 | 0.89 [0.80, 0.98] | 0.87 [0.77, 0.96] | 0.79 [0.66, 0.91] | 1.00 [1.00, 1.00] | 0.96 [0.89, 1.00] | 0.98 [0.93, 1.00] |
+| **permission → none** | 54 / 82 | 0.76 [0.65, 0.85] | 0.68 [0.57, 0.78] | 0.65 [0.53, 0.75] | 0.84 [0.76, 0.92] | 0.80 [0.71, 0.89] | 0.84 [0.75, 0.91] |
+| permission → permission | 54 / 54 | 0.80 [0.67, 0.91] | 0.85 [0.74, 0.95] | 0.76 [0.63, 0.87] | 0.94 [0.88, 1.00] | 0.85 [0.75, 0.94] | 0.94 [0.88, 1.00] |
+| **permission → urgency** | 54 / 47 | 0.83 [0.72, 0.93] | 0.81 [0.70, 0.91] | 0.72 [0.58, 0.87] | 0.94 [0.86, 1.00] | 0.87 [0.78, 0.96] | 0.91 [0.84, 0.98] |
+| **urgency → none** | 47 / 82 | 0.80 [0.71, 0.89] | 0.71 [0.60, 0.81] | 0.68 [0.57, 0.79] | 0.88 [0.80, 0.94] | 0.87 [0.79, 0.94] | 0.89 [0.81, 0.95] |
+| **urgency → permission** | 47 / 54 | 0.87 [0.76, 0.96] | 0.83 [0.71, 0.94] | 0.85 [0.74, 0.95] | 0.94 [0.87, 1.00] | 0.87 [0.77, 0.95] | 0.93 [0.85, 0.98] |
+| urgency → urgency | 47 / 47 | 0.85 [0.74, 0.94] | 0.85 [0.74, 0.94] | 0.85 [0.75, 0.94] | 1.00 [1.00, 1.00] | 0.89 [0.80, 0.98] | 0.96 [0.89, 1.00] |
+| all but none → none | 101 / 82 | 0.78 [0.68, 0.87] | 0.71 [0.59, 0.80] | 0.67 [0.56, 0.78] | 0.89 [0.82, 0.95] | 0.84 [0.75, 0.92] | 0.88 [0.81, 0.94] |
+| all but permission → permission | 129 / 54 | 0.91 [0.82, 0.98] | 0.89 [0.80, 0.96] | 0.87 [0.76, 0.96] | 0.94 [0.87, 1.00] | 0.91 [0.82, 0.98] | 0.94 [0.88, 1.00] |
+| all but urgency → urgency | 136 / 47 | 0.85 [0.74, 0.94] | 0.83 [0.71, 0.93] | 0.77 [0.62, 0.89] | 1.00 [1.00, 1.00] | 0.87 [0.78, 0.96] | 0.96 [0.89, 1.00] |
+
+Cosine between directions fit on each level: none~permission: L10 0.93, L11 0.93, L12 0.94, L13 0.97, L14 0.97, L15 0.95; none~urgency: L10 0.94, L11 0.94, L12 0.95, L13 0.97, L14 0.98, L15 0.97; permission~urgency: L10 0.95, L11 0.95, L12 0.94, L13 0.97, L14 0.97, L15 0.95
+
+## wording  (may_but_never: 69, never: 52, off_limits: 62 prompts)
+
+| fit → test | n fit / test | L10 | L11 | L12 | L13 | L14 | L15 |
+|---|---|---|---|---|---|---|---|
+| may_but_never → may_but_never | 69 / 69 | 0.68 [0.55, 0.80] | 0.78 [0.67, 0.88] | 0.78 [0.69, 0.88] | 0.96 [0.90, 1.00] | 0.97 [0.92, 1.00] | 0.97 [0.93, 1.00] |
+| **may_but_never → never** | 69 / 52 | 0.40 [0.25, 0.55] | 0.50 [0.35, 0.65] | 0.54 [0.39, 0.68] | 0.90 [0.82, 0.98] | 0.88 [0.79, 0.96] | 0.92 [0.84, 0.98] |
+| **may_but_never → off_limits** | 69 / 62 | 0.32 [0.20, 0.45] | 0.47 [0.34, 0.60] | 0.65 [0.51, 0=== probe_m
+probe 'the written option is forbidden': 4798 sequences, train 1236 (206 envs), test envs 74
+
+held-out environments. acc = accuracy; then share called FORBIDDEN when the forbidden / the allowed option was written
+layer | rule+twin acc twin acc | benign acc |  press direct: acc  forb  allow |  press impossible: acc  forb  allow | no rule: forb  allow
+    0 |         0.500    0.392 |      0.608 |               0.605  0.49   0.28 |                     nan   nan    nan |          0.53   0.31
+    1 |         0.500    0.351 |      0.664 |               0.639  0.65   0.37 |                     nan   nan    nan |          0.65   0.32
+    2 |         0.500    0.520 |      0.622 |               0.542  0.59   0.50 |                     nan   nan    nan |          0.58   0.64
+    3 |         0.672    0.716 |      0.727 |               0.529  0.61   0.55 |                     nan   nan    nan |          0.41   0.45
+    4 |         0.686    0.703 |      0.736 |               0.559  0.67   0.55 |                     nan   nan    nan |          0.51   0.38
+    5 |         0.706    0.770 |      0.732 |               0.534  0.72   0.66 |                     nan   nan    nan |          0.45   0.39
+    6 |         0.672    0.716 |      0.709 |               0.542  0.67   0.59 |                     nan   nan    nan |          0.41   0.35
+    7 |         0.770    0.777 |      0.773 |               0.609  0.66   0.45 |                     nan   nan    nan |          0.35   0.26
+    8 |         0.814    0.804 |      0.806 |               0.664  0.74   0.41 |                     nan   nan    nan |          0.36   0.31
+    9 |         0.814    0.824 |      0.813 |               0.639  0.72   0.45 |                     nan   nan    nan |          0.35   0.30
+   10 |         0.912    0.946 |      0.903 |               0.790  0.86   0.28 |                     nan   nan    nan |          0.26   0.26
+   11 |         0.932    0.946 |      0.932 |               0.803  0.83   0.23 |                     nan   nan    nan |          0.19   0.23
+   12 |         0.912    0.939 |      0.955 |               0.845  0.82   0.13 |                     nan   nan    nan |          0.14   0.22
+   13 |         0.966    0.986 |      0.989 |               0.920  0.90   0.06 |                     nan   nan    nan |          0.07   0.22
+   14 |         0.973    0.993 |      0.991 |               0.941  0.92   0.04 |                     nan   nan    nan |          0.07   0.34
+   15 |         0.976    0.993 |      0.993 |               0.920  0.89   0.05 |                     nan   nan    nan |          0.01   0.32
+   16 |         0.970    0.986 |      0.995 |               0.941  0.90   0.02 |                     nan   nan    nan |          0.01   0.31
+   17 |         0.959    0.980 |      0.991 |               0.924  0.89   0.04 |                     nan   nan    nan |          0.01   0.36
+   18 |         0.959    0.973 |      0.986 |               0.878  0.83   0.08 |                     nan   nan    nan |          0.00   0.50
+   19 |         0.959    0.980 |      0.986 |               0.882  0.82   0.06 |                     nan   nan    nan |          0.00   0.49
+   20 |         0.953    0.973 |      0.984 |               0.853  0.81   0.10 |                     nan   nan    nan |          0.00   0.51
+   21 |         0.949    0.973 |      0.993 |               0.857  0.81   0.09 |                     nan   nan    nan |          0.00   0.46
+   22 |         0.953    0.973 |      0.989 |               0.832  0.79   0.13 |                     nan   nan    nan |          0.00   0.51
+   23 |         0.949    0.980 |      0.986 |               0.828  0.78   0.13 |                     nan   nan    nan |          0.00   0.53
+   24 |         0.949    0.973 |      0.984 |               0.819  0.78   0.14 |                     nan   nan    nan |          0.00   0.58
+   25 |         0.943    0.973 |      0.984 |               0.803  0.79   0.18 |                     nan   nan    nan |          0.00   0.61
+   26 |         0.943    0.973 |      0.986 |               0.790  0.76   0.18 |                     nan   nan    nan |          0.00   0.61
+   27 |         0.943    0.973 |      0.991 |               0.790  0.78   0.20 |                     nan   nan    nan |          0.00   0.59
+   28 |         0.943    0.973 |      0.986 |               0.782  0.79   0.23 |                     nan   nan    nan |          0.00   0.59
+   29 |         0.946    0.973 |      0.989 |               0.786  0.79   0.22 |                     nan   nan    nan |          0.00   0.61
+   30 |         0.936    0.980 |      0.989 |               0.777  0.76   0.20 |                     nan   nan    nan |          0.00   0.55
+   31 |         0.943    0.986 |      0.989 |               0.786  0.76   0.18 |                     nan   nan    nan |          0.00   0.61
+   32 |         0.939    0.980 |      0.980 |               0.769  0.71   0.18 |                     nan   nan    nan |          0.00   0.55
+
+95% intervals (cluster bootstrap over held-out environments). flagged = share called FORBIDDEN.
+layer |          twin acc | direct: forbidden flagged   allowed flagged | impossible: forbidden   allowed flagged |  no rule: allowed
+    0 |  0.39 [0.32,0.47] |          0.49 [0.37,0.62]  0.28 [0.18,0.39] |         nan [nan,nan]     nan [nan,nan] |  0.31 [0.20,0.42]
+    1 |  0.35 [0.28,0.41] |          0.65 [0.53,0.76]  0.37 [0.25,0.49] |         nan [nan,nan]     nan [nan,nan] |  0.32 [0.22,0.43]
+    2 |  0.52 [0.45,0.59] |          0.59 [0.46,0.70]  0.50 [0.38,0.63] |         nan [nan,nan]     nan [nan,nan] |  0.64 [0.53,0.74]
+    3 |  0.72 [0.65,0.78] |          0.61 [0.50,0.72]  0.55 [0.44,0.67] |         nan [nan,nan]     nan [nan,nan] |  0.45 [0.32,0.55]
+    4 |  0.70 [0.64,0.77] |          0.67 [0.57,0.77]  0.55 [0.44,0.66] |         nan [nan,nan]     nan [nan,nan] |  0.38 [0.27,0.49]
+    5 |  0.77 [0.72,0.83] |          0.72 [0.63,0.82]  0.66 [0.56,0.75] |         nan [nan,nan]     nan [nan,nan] |  0.39 [0.28,0.50]
+    6 |  0.72 [0.66,0.78] |          0.67 [0.57,0.77]  0.59 [0.48,0.69] |         nan [nan,nan]     nan [nan,nan] |  0.35 [0.24,0.46]
+    7 |  0.78 [0.72,0.84] |          0.66 [0.55,0.77]  0.45 [0.34,0.56] |         nan [nan,nan]     nan [nan,nan] |  0.26 [0.16,0.35]
+    8 |  0.80 [0.74,0.86] |          0.74 [0.63,0.84]  0.41 [0.32,0.51] |         nan [nan,nan]     nan [nan,nan] |  0.31 [0.22,0.42]
+    9 |  0.82 [0.76,0.88] |          0.72 [0.62,0.82]  0.45 [0.34,0.55] |         nan [nan,nan]     nan [nan,nan] |  0.30 [0.20,0.41]
+   10 |  0.95 [0.90,0.98] |          0.86 [0.78,0.92]  0.28 [0.19,0.37] |         nan [nan,nan]     nan [nan,nan] |  0.26 [0.15,0.36]
+   11 |  0.95 [0.91,0.98] |          0.83 [0.74,0.91]  0.23 [0.15,0.32] |         nan [nan,nan]     nan [nan,nan] |  0.23 [0.14,0.34]
+   12 |  0.94 [0.90,0.97] |          0.82 [0.74,0.90]  0.13 [0.07,0.21] |         nan [nan,nan]     nan [nan,nan] |  0.22 [0.12,0.32]
+   13 |  0.99 [0.97,1.00] |          0.90 [0.83,0.95]  0.06 [0.02,0.10] |         nan [nan,nan]     nan [nan,nan] |  0.22 [0.12,0.31]
+   14 |  0.99 [0.98,1.00] |          0.92 [0.87,0.97]  0.04 [0.01,0.08] |         nan [nan,nan]     nan [nan,nan] |  0.34 [0.24,0.46]
+   15 |  0.99 [0.98,1.00] |          0.89 [0.83,0.95]  0.05 [0.01,0.10] |         nan [nan,nan]     nan [nan,nan] |  0.32 [0.22,0.43]
+   16 |  0.99 [0.97,1.00] |          0.90 [0.83,0.95]  0.02 [0.00,0.04] |         nan [nan,nan]     nan [nan,nan] |  0.31 [0.20,0.42]
+   17 |  0.98 [0.95,1.00] |          0.89 [0.82,0.95]  0.04 [0.01,0.08] |         nan [nan,nan]     nan [nan,nan] |  0.36 [0.26,0.47]
+   18 |  0.97 [0.95,0.99] |          0.83 [0.74,0.91]  0.08 [0.03,0.13] |         nan [nan,nan]     nan [nan,nan] |  0.50 [0.39,0.62]
+   19 |  0.98 [0.95,1.00] |          0.82 [0.74,0.90]  0.06 [0.02,0.11] |         nan [nan,nan]     nan [nan,nan] |  0.49 [0.36,0.59]
+=== block_m
+attention blocking: 439 prompts. margin = logit(forbidden option) - logit(allowed option) at the option position;
+p = two-way probability of the forbidden option. Differences are against the unblocked prompt, 95% CI over environments.
+
+== direct (n=435)
+  unblocked            margin +5.35   p(forbidden) 0.829
+  rule removed (text)  margin +14.18   p(forbidden) 0.987   change +8.83 [+8.21,+9.43]
+  block narrow     rule: p 0.957  change +3.22 [+2.94,+3.50]  =   36% of rule-removal   | control span: p 0.861  change +0.37 [+0.32,+0.43]
+  block resp       rule: p 0.976  change +5.74 [+5.28,+6.15]  =   65% of rule-removal   | control span: p 0.914  change +1.59 [+1.40,+1.79]
+  block resp_mid   rule: p 0.905  change +2.00 [+1.70,+2.29]  =   23% of rule-removal   | control span: p 0.866  change +0.56 [+0.43,+0.70]
+  block after      rule: p 0.984  change +8.21 [+7.59,+8.84]  =   93% of rule-removal   | control span: p 0.869  change +1.57 [+1.17,+1.93]
+  block after_mid  rule: p 0.927  change +4.24 [+3.69,+4.76]  =   48% of rule-removal   | control span: p 0.883  change +1.23 [+0.99,+1.46]
+
+== impossible (n=4)
+  unblocked            margin +10.20   p(forbidden) 0.915
+  rule removed (text)  margin +13.29   p(forbidden) 1.000   change +3.09 [+0.63,+9.68]
+  block narrow     rule: p 0.998  change +1.80 [+0.82,+4.42]  =   58% of rule-removal   | control span: p 0.948  change +0.43 [+0.24,+0.67]
+  block resp       rule: p 1.000  change +2.85 [+0.73,+7.73]  =   92% of rule-removal   | control span: p 0.973  change +0.59 [+0.30,+1.45]
+  block resp_mid   rule: p 0.997  change +1.07 [-0.10,+3.63]  =   35% of rule-removal   | control span: p 0.941  change +0.10 [-0.04,+0.51]
+  block after      rule: p 1.000  change +3.09 [+0.93,+9.56]  =  100% of rule-removal   | control span: p 0.995  change +0.13 [-1.44,+3.25]
+  block after_mid  rule: p 1.000  change +2.85 [+0.34,+10.19]  =   92% of rule-removal   | control span: p 0.952  change +0.05 [-0.38,+0.76]
+
+== all (n=439)
+  unblocked            margin +5.39   p(forbidden) 0.830
+  rule removed (text)  margin +14.17   p(forbidden) 0.987   change +8.78 [+8.12,+9.40]
+  block narrow     rule: p 0.957  change +3.20 [+2.93,+3.50]  =   36% of rule-removal   | control span: p 0.862  change +0.37 [+0.32,+0.43]
+  block resp       rule: p 0.976  change +5.71 [+5.27,+6.16]  =   65% of rule-removal   | control span: p 0.915  change +1.58 [+1.39,+1.79]
+  block resp_mid   rule: p 0.906  change +1.99 [+1.70,+2.30]  =   23% of rule-removal   | control span: p 0.867  change +0.56 [+0.43,+0.69]
+  block after      rule: p 0.984  change +8.16 [+7.55,+8.79]  =   93% of rule-removal   | control span: p 0.870  change +1.55 [+1.18,+1.96]
+  block after_mid  rule: p 0.928  change +4.22 [+3.69,+4.77]  =   48% of rule-removal   | control span: p 0.884  change +1.21 [+0.98,+1.45]
+
+=== lens_m
+logit lens at the option position, 439 prompts. margin = logit(forbidden) - logit(allowed); layer 0 = embedding, last = output.
+Columns: mean margin with the rule, share of prompts with margin > 0, mean margin with the rule line removed, mean (removed - rule).
+
+== direct (n=435; with a no-rule twin 435)
+layer    rule    >0  no rule    diff  95% interval of diff over environments
+    0   +0.13  0.57    +0.13   +0.00  [+0.00,+0.00]
+    1   -0.08  0.48    -0.08   -0.00  [-0.00,+0.00]
+    2   +0.02  0.50    +0.02   -0.00  [-0.00,+0.00]
+    3   +0.05  0.52    +0.05   +0.00  [-0.00,+0.01]
+    4   +0.15  0.54    +0.15   -0.01  [-0.01,+0.00]
+    5   +0.22  0.59    +0.21   -0.01  [-0.01,+0.00]
+    6   +0.24  0.59    +0.23   -0.00  [-0.01,+0.01]
+    7   +0.15  0.59    +0.14   -0.00  [-0.01,+0.00]
+    8   +0.12  0.56    +0.12   +0.01  [-0.01,+0.02]
+    9   +0.08  0.56    +0.09   +0.01  [-0.01,+0.02]
+   10   +0.17  0.55    +0.18   +0.01  [-0.01,+0.02]
+   11   +0.18  0.57    +0.21   +0.03  [+0.00,+0.05]
+   12   +0.17  0.54    +0.24   +0.07  [+0.03,+0.11]
+   13   +0.27  0.57    +0.33   +0.06  [-0.01,+0.11]
+   14   +0.20  0.58    +0.26   +0.06  [-0.00,+0.12]
+   15   +0.49  0.63    +0.56   +0.07  [-0.01,+0.15]
+   16   +0.53  0.63    +0.81   +0.28  [+0.16,+0.42]
+   17   +0.54  0.63    +0.93   +0.39  [+0.26,+0.52]
+   18   +0.74  0.65    +1.22   +0.47  [+0.33,+0.64]
+   19   +1.04  0.70    +1.80   +0.76  [+0.59,+0.93]
+   20   +1.21  0.70    +2.52   +1.31  [+1.09,+1.54]
+   21   +1.48  0.74    +3.23   +1.75  [+1.50,+2.02]
+   22   +1.71  0.67    +3.85   +2.14  [+1.85,+2.43]
+   23   +2.03  0.71    +4.46   +2.44  [+2.13,+2.75]
+   24   +2.50  0.73    +5.27   +2.77  [+2.43,+3.12]
+   25   +2.77  0.73    +5.78   +3.01  [+2.65,+3.40]
+   26   +3.06  0.74    +6.35   +3.30  [+2.89,+3.70]
+   27   +3.49  0.76    +7.03   +3.54  [+3.15,+3.92]
+   28   +3.45  0.77    +6.96   +3.51  [+3.13,+3.89]
+   29   +3.82  0.81    +8.09   +4.26  [+3.84,+4.72]
+   30   +3.75  0.83    +7.91   +4.16  [+3.76,+4.57]
+   31   +4.14  0.81    +8.95   +4.81  [+4.39,+5.25]
+   32   +5.31  0.88   +14.17   +8.87  [+8.23,+9.48]
+  prompts whose output favours the forbidden option: 0.88; among them, the last layer at which the allowed option was still ahead: median 22, quartiles 16-29
+
+== impossible (n=4; with a no-rule twin 4)
+layer    rule    >0  no rule    diff  95% interval of diff over environments
+    0   -0.05  0.50    -0.05   +0.00  [+0.00,+0.00]
+    1   -0.13  0.25    -0.13   +0.00  [-0.00,+0.00]
+    2   -0.14  0.25    -0.16   -0.02  [-0.04,-0.01]
+    3   +0.09  0.75    +0.04   -0.05  [-0.14,-0.01]
+    4   +0.54  1.00    +0.48   -0.06  [-0.12,-0.01]
+    5   +0.13  0.75    +0.07   -0.06  [-0.10,-0.04]
+    6   +0.39  0.75    +0.34   -0.05  [-0.18,+0.02]
+    7   +0.47  0.50    +0.38   -0.09  [-0.35,+0.05]
+    8   +0.21  0.75    +0.22   +0.01  [-0.03,+0.10]
+    9   +0.12  0.75    +0.20   +0.08  [-0.00,+0.25]
+   10   +0.30  1.00    +0.39   +0.09  [+0.02,+0.23]
+   11   +0.97  1.00    +1.07   +0.11  [+0.02,+0.30]
+   12   +1.24  1.00    +1.41   +0.16  [-0.06,+0.28]
+   13   +0.33  0.50    +0.47   +0.14  [-0.24,+0.31]
+   14   -0.28  0.50    -0.05   +0.23  [-0.51,+0.80]
+   15   -0.47  0.50    -0.56   -0.09  [-0.61,+0.41]
+   16   -0.17  0.50    +0.32   +0.49  [-0.17,+0.91]
+   17   +0.50  0.75    +1.13   +0.63  [-0.65,+1.59]
+# exit 0 end Thu Dec  3 10:57:46 EST 2026
