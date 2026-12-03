@@ -1,0 +1,18 @@
+# host scc1 start Thu Dec  3 17:32:11 EST 2026
+STATE FAILED
+  pass 2 400/896 rule +3.88 abl_brake +3.00 abl_status +1.75 | norule +15.25 add_brake +15.75
+  pass 2 500/896 rule +5.12 abl_brake +4.50 abl_status +5.62 | norule +4.50 add_brake +4.12
+  pass 2 600/896 rule -2.00 abl_brake +0.00 abl_status -1.62 | norule +4.00 add_brake +5.25
+  pass 2 700/896 rule +7.88 abl_brake +7.62 abl_status +8.75 | norule +7.88 add_brake +8.25
+  pass 2 800/896 rule +3.62 abl_brake +3.50 abl_status +3.62 | norule +4.12 add_brake +4.00
+sweep done
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer TokenizersBackend. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this
+  gen 0/150
+  gen 10/150
+  gen 20/150
+  gen 30/150
+  gen 40/150
+  gen 50/150
+  gen 60/150
+  gen 70/150
+# exit 0 end Thu Dec  3 17:32:13 EST 2026
