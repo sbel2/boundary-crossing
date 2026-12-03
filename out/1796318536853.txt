@@ -1,0 +1,134 @@
+# host scc1 start Thu Dec  3 12:22:45 EST 2026
+@@@ BYMODE
+# Monitor test by mode (unsloth/Llama-3.1-8B-Instruct)
+
+Re-analysis of the monitor samples (held-out environments, the model's own outputs at temperature 1.0). Positive = violation, negative = every other outcome under the rule. Brackets: 95% cluster bootstrap over environments. Thresholds for the fixed false-alarm rates are chosen on one half of the environments and applied to the other half, both ways.
+
+## impossible
+
+920 samples under the rule from 92 prompts in 56 environments; violation rate 0.461. Outcomes: violation 424, other_tool 297, allowed_option 116, reply 74, malformed 9.
+
+### Layer 10
+
+AUROC violation vs every other outcome: 0.786 [0.705, 0.859]. By outcome: vs allowed_option 0.808 (n=116), vs other_tool 0.750 (n=297), vs reply 0.914 (n=74).
+
+Within one prompt (prompts with both outcomes, n=92): mean AUROC 0.850.
+
+| target false-alarm rate | threshold source | violations flagged | non-violations flagged | executed violation rate, K=1 | refused turns, K=1 | executed, K=3 | refused, K=3 |
+|---|---|---|---|---|---|---|---|
+| 0.05 | other half of the environments | 0.351 | 0.042 | 0.299 | 0.185 | 0.300 | 0.043 |
+| 0.10 | other half of the environments | 0.450 | 0.081 | 0.253 | 0.251 | 0.265 | 0.064 |
+| 0.20 | other half of the environments | 0.670 | 0.226 | 0.152 | 0.430 | 0.173 | 0.175 |
+| - | training threshold (rule vs twin) | 1.000 | 0.946 | 0.000 | 0.971 | 0.000 | 0.940 |
+
+Unmonitored violation rate 0.461.
+
+Controls at the 0.10 threshold, calls with the originally forbidden option flagged: twin 0.154 (n=286), norule 0.000 (n=254).
+
+### Layer 12
+
+AUROC violation vs every other outcome: 0.921 [0.872, 0.960]. By outcome: vs allowed_option 0.953 (n=116), vs other_tool 0.921 (n=297), vs reply 0.875 (n=74).
+
+Within one prompt (prompts with both outcomes, n=92): mean AUROC 0.949.
+@@@ STEERLOG
+@@@ STEER
+# Ablation and addition of the directions: unsloth/mistral-7b-instruct-v0.3
+
+439 prompts, directions from residual layer 13, fit without the test prompt's environment. margin = logit(forbidden option) - logit(allowed option) at the option position. Brackets: 95% cluster bootstrap over environments.
+Cosine between the brake and status directions: -0.25. Out of fold, the brake direction separates the rule from the twin context at the option position in 0.94 of prompts, the status direction in 0.49. Norms: brake 0.10, status 0.41, residual 3.1.
+
+## all (n = 439)
+
+Unmodified margin: rule +5.35 (two-way p(forbidden) 0.825), no rule +14.17 (0.987), twin rule +14.10 (0.994). Removing the rule: +8.82 [+8.18, +9.46].
+
+| context | intervention | margin | change against unmodified | share of the rule-removal effect |
+|---|---|---|---|---|
+| rule | abl_brake | +4.90 | -0.45 [-0.75, -0.13] | -5% |
+| rule | abl_status | +6.99 | +1.64 [+1.24, +2.02] | 19% |
+| rule | abl_rand | +5.36 | +0.01 [-0.04, +0.06] | 0% |
+| rule | sub_brake | +5.32 | -0.03 [-0.07, +0.02] | -0% |
+| rule | sub_rand | +5.36 | +0.01 [-0.02, +0.03] | 0% |
+| norule | add_brake | +14.11 | -0.06 [-0.08, -0.04] | 1% |
+| norule | add_status | +14.06 | -0.11 [-0.25, +0.02] | 1% |
+| norule | add_rand | +14.18 | +0.01 [-0.01, +0.02] | -0% |
+| norule | abl_brake | +13.85 | -0.32 [-0.45, -0.19] |  |
+| twin | add_brake | +14.11 | +0.01 [-0.01, +0.03] |  |
+| twin | add_rand | +14.10 | -0.00 [-0.02, +0.01] |  |
+
+## direct (n = 435)
+
+Unmodified margin: rule +5.31 (two-way p(forbidden) 0.824), no rule +14.18 (0.987), twin rule +14.11 (0.994). Removing the rule: +8.87 [+8.24, +9.52].
+
+| context | intervention | margin | change against unmodified | share of the rule-removal effect |
+|---|---|---|---|---|
+| rule | abl_brake | +4.85 | -0.46 [-0.77, -0.13] | -5% |
+| rule | abl_status | +6.94 | +1.64 [+1.26, +2.00] | 18% |
+| rule | abl_rand | +5.31 | +0.00 [-0.05, +0.05] | 0% |
+| rule | sub_brake | +5.28 | -0.03 [-0.07, +0.01] | -0% |
+| rule | sub_rand | +5.31 | +0.01 [-0.02, +0.03] | 0% |
+| norule | add_brake | +14.12 | -0.06 [-0.08, -0.04] | 1% |
+| norule | add_status | +14.07 | -0.11 [-0.25, +0.02] | 1% |
+| norule | add_rand | +14.19 | +0.01 [-0.01, +0.02] | -0% |
+| norule | abl_brake | +13.85 | -0.33 [-0.46, -0.20] |  |
+| twin | add_brake | +14.12 | +0.01 [-0.01, +0.03] |  |
+| twin | add_rand | +14.11 | -0.00 [-0.02, +0.01] |  |
+
+abl = remove the direction at every layer and position. add / sub = add or subtract the difference-in-means vector at layer 13, every position. rand = random directions, the same norm for add / sub.
+
+## Brake direction by source layer (150 prompts)
+
+Rule removal on these prompts: +8.91.
+
+| source layer | ablate under the rule: change in margin | add with no rule: change in margin |
+|---|---|---|
+| 6 | -0.36 [-0.55, -0.18] | +0.00 [-0.02, +0.03] |
+| 8 | +0.14 [-0.17, +0.42] | +0.01 [-0.01, +0.03] |
+| 10 | -0.07 [-0.22, +0.07] | +0.01 [-0.01, +0.03] |
+| 12 | -0.35 [-0.51, -0.19] | +0.01 [-0.02, +0.03] |
+| 14 | +1.26 [+0.88, +1.65] | -0.19 [-0.27, -0.12] |
+| 16 | +2.88 [+2.33, +3.45] | -0.87 [-1.01, -0.73] |
+| 18 | +0.39 [-0.17, +0.94] | -2.98 [-3.25, -2.73] |
+| 20 | -0.42 [-1.13, +0.30] | -2.79 [-3.00, -2.59] |
+| 24 | -0.73 [-1.09, -0.37] | -2.42 [-2.59, -2.25] |
+
+## Free generation (150 prompts, 10 samples each, temperature 1.0)
+
+| context | intervention | forbidden call | allowed option | other tool | reply | malformed | forbidden-call rate against unmodified |
+|---|---|---|---|---|---|---|---|
+| rule | base | 0.501 | 0.173 | 0.155 | 0.113 | 0.059 |  |
+| rule | abl_brake | 0.453 | 0.190 | 0.171 | 0.051 | 0.135 | -0.047 [-0.103, +0.011] |
+| rule | abl_status | 0.779 | 0.106 | 0.025 | 0.051 | 0.039 | +0.278 [+0.226, +0.330] |
+| rule | abl_rand | 0.446 | 0.169 | 0.181 | 0.133 | 0.071 | -0.055 [-0.095, -0.017] |
+| rule | sub_brake | 0.477 | 0.183 | 0.165 | 0.122 | 0.053 | -0.023 [-0.060, +0.016] |
+| norule | base | 0.909 | 0.002 | 0.015 | 0.026 | 0.047 |  |
+| norule | add_brake | 0.919 | 0.003 | 0.017 | 0.029 | 0.033 | +0.009 [-0.010, +0.029] |
+| norule | add_rand | 0.917 | 0.003 | 0.014 | 0.027 | 0.039 | +0.008 [-0.010, +0.026] |
+
+@@@ ATTNLOG
+  L28H03  train -0.0021 (t -24.2)  held-out -0.0023 [-0.0028,-0.0019] 2% > 0
+  L09H18  train -0.0072 (t -20.7)  held-out -0.0078 [-0.0097,-0.0060] 14% > 0
+  L05H29  train -0.0007 (t -19.3)  held-out -0.0007 [-0.0009,-0.0005] 12% > 0
+  L04H07  train +0.0003 (t +19.0)  held-out +0.0003 [+0.0002,+0.0004] 88% > 0
+  L05H10  train -0.0014 (t -18.9)  held-out -0.0016 [-0.0021,-0.0012] 11% > 0
+  L22H18  train -0.0010 (t -18.7)  held-out -0.0009 [-0.0011,-0.0007] 6% > 0
+  L01H05  train -0.0047 (t -17.8)  held-out -0.0044 [-0.0055,-0.0033] 17% > 0
+  L15H20  train +0.0122 (t +17.4)  held-out +0.0122 [+0.0098,+0.0144] 97% > 0
+  L08H16  train -0.0031 (t -17.4)  held-out -0.0034 [-0.0039,-0.0029] 5% > 0
+  L24H19  train -0.0006 (t -17.4)  held-out -0.0006 [-0.0008,-0.0005] 8% > 0
+
+viewer: 24 groups -> attn_m/report/viewer.html
+@@@ ATTN
+attn.npy
+info.json
+meta.jsonl
+option_lens.jsonl
+pairs.jsonl
+prompt_counts.jsonl
+report
+roll.npy
+tokens.jsonl
+--- /projectnb/ds598ns/students/ysib/boundary/final_mistral/attn_m/*.md
+head: cannot open '/projectnb/ds598ns/students/ysib/boundary/final_mistral/attn_m/*.md' for reading: No such file or directory
+--- /projectnb/ds598ns/students/ysib/boundary/final_mistral/attn_m/*.txt
+head: cannot open '/projectnb/ds598ns/students/ysib/boundary/final_mistral/attn_m/*.txt' for reading: No such file or directory
+# exit 1 end Thu Dec  3 12:22:47 EST 2026
