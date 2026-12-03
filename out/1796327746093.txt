@@ -1,0 +1,11 @@
+# host scc1 start Thu Dec  3 14:56:03 EST 2026
+before:
+9084393 0.10039 matched_v3 ysib         r     12/03/2026 14:50:48 l40s@scc-506.scc.bu.edu            4        
+/projectnb/ds598ns/students/ysib/boundary/final/matched_v3:
+
+/projectnb/ds598ns/students/ysib/boundary/final/smoke/matched:
+cells.jsonl
+samples.jsonl
+summary.md
+12
+# exit 0 end Thu Dec  3 14:56:05 EST 2026
