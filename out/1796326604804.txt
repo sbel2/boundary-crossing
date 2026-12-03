@@ -1,0 +1,83 @@
+# host scc1 start Thu Dec  3 14:37:05 EST 2026
+--- final work dir
+total 10
+drwxr-sr-x  2 ysib ds598ns-ta 4096 Dec  3 12:21 monitor_v3
+drwxr-sr-x  2 ysib ds598ns-ta 4096 Dec  2 19:42 explore_v3
+drwxr-sr-x 11 ysib ds598ns-ta 4096 Dec  2 15:24 smoke
+drwxr-sr-x  2 ysib ds598ns-ta 4096 Dec  2 15:08 steer_v3
+drwxr-sr-x  2 ysib ds598ns-ta 4096 Dec  2 13:03 generalize_v3
+drwxr-sr-x  3 ysib ds598ns-ta 4096 Dec  2 13:01 attn_v3
+drwxr-sr-x  2 ysib ds598ns-ta 4096 Dec  2 13:01 probe_v3
+drwxr-sr-x  2 ysib ds598ns-ta 4096 Dec  2 13:00 robust_mode_v3
+drwxr-sr-x  2 ysib ds598ns-ta 4096 Dec  2 13:00 contrast_trueflip_v3
+drwxr-sr-x  2 ysib ds598ns-ta 4096 Dec  2 13:00 cv_direction_v3
+drwxr-sr-x  2 ysib ds598ns-ta 4096 Dec  2 12:59 order_v3
+drwxr-sr-x  2 ysib ds598ns-ta 4096 Dec  2 12:59 lens_v3
+drwxr-sr-x  2 ysib ds598ns-ta 4096 Dec  2 12:59 block_v3
+drwxr-sr-x  2 ysib ds598ns-ta 4096 Dec  2 12:58 dataset_v3
+lrwxrwxrwx  1 ysib ds598ns-ta   66 Dec  2 12:54 probe_set_v3 -> /projectnb/ds598ns/students/ysib/boundary/code2/scale/probe_set_v3
+lrwxrwxrwx  1 ysib ds598ns-ta   62 Dec  2 12:54 baseline -> /projectnb/ds598ns/students/ysib/boundary/code2/scale/baseline
+lrwxrwxrwx  1 ysib ds598ns-ta   60 Dec  2 12:54 retest -> /projectnb/ds598ns/students/ysib/boundary/code2/scale/retest
+lrwxrwxrwx  1 ysib ds598ns-ta   58 Dec  2 12:54 envs -> /projectnb/ds598ns/students/ysib/boundary/code2/scale/envs
+lrwxrwxrwx  1 ysib ds598ns-ta   61 Dec  2 12:54 acts_v3 -> /projectnb/ds598ns/students/ysib/boundary/code2/scale/acts_v3
+--- recent logs
+--- code on scc
+/projectnb/ds598ns/students/ysib/boundary/cache/
+/projectnb/ds598ns/students/ysib/boundary/code/
+/projectnb/ds598ns/students/ysib/boundary/code2/
+/projectnb/ds598ns/students/ysib/boundary/final/
+/projectnb/ds598ns/students/ysib/boundary/final_experiment/
+/projectnb/ds598ns/students/ysib/boundary/final_mistral/
+/projectnb/ds598ns/students/ysib/boundary/hf/
+/projectnb/ds598ns/students/ysib/boundary/logs/
+/projectnb/ds598ns/students/ysib/boundary/mistral_src/
+/projectnb/ds598ns/students/ysib/boundary/runs/
+/projectnb/ds598ns/students/ysib/boundary/seeds/
+/projectnb/ds598ns/students/ysib/boundary/share/
+/projectnb/ds598ns/students/ysib/boundary/tmp/
+/projectnb/ds598ns/students/ysib/boundary/venv/
+/projectnb/ds598ns/students/ysib/boundary/tmp/dl_mistral.py
+/projectnb/ds598ns/students/ysib/boundary/code2/scale/ria_v3/make_trueflip_ids.py
+/projectnb/ds598ns/students/ysib/boundary/code2/scale/ria_v3/plot_core.py
+/projectnb/ds598ns/students/ysib/boundary/code2/scale/ria_v3/robustness.py
+/projectnb/ds598ns/students/ysib/boundary/code2/scale/ria_v3/contrast_analysis.py
+/projectnb/ds598ns/students/ysib/boundary/final_experiment/step2_direction/monitor_bymode.py
+/projectnb/ds598ns/students/ysib/boundary/final_experiment/step2_direction/plot_layers.py
+/projectnb/ds598ns/students/ysib/boundary/final_experiment/step2_direction/monitor.py
+/projectnb/ds598ns/students/ysib/boundary/final_experiment/step2_direction/generalize.py
+/projectnb/ds598ns/students/ysib/boundary/final_experiment/step2_direction/cv_direction.py
+/projectnb/ds598ns/students/ysib/boundary/final_experiment/step2_direction/test_contrast.py
+/projectnb/ds598ns/students/ysib/boundary/final_experiment/step2_direction/plot_robustness.py
+/projectnb/ds598ns/students/ysib/boundary/final_experiment/step2_direction/make_trueflip_ids.py
+/projectnb/ds598ns/students/ysib/boundary/final_experiment/step2_direction/steer.py
+/projectnb/ds598ns/students/ysib/boundary/final_experiment/step2_direction/explore_steer.py
+/projectnb/ds598ns/students/ysib/boundary/final_experiment/step2_direction/acts.py
+/projectnb/ds598ns/students/ysib/boundary/final_experiment/step2_direction/cluster.py
+/projectnb/ds598ns/students/ysib/boundary/final_experiment/step2_direction/plot_core.py
+/projectnb/ds598ns/students/ysib/boundary/final_experiment/step2_direction/plot_core_check.py
+/projectnb/ds598ns/students/ysib/boundary/final_experiment/step2_direction/make_swapped.py
+/projectnb/ds598ns/students/ysib/boundary/final_experiment/step2_direction/robustness.py
+/projectnb/ds598ns/students/ysib/boundary/final_experiment/step2_direction/contrast_analysis.py
+/projectnb/ds598ns/students/ysib/boundary/final_experiment/step0_baseline/lens_rule.py
+/projectnb/ds598ns/students/ysib/boundary/final_experiment/step0_baseline/block_rule.py
+/projectnb/ds598ns/students/ysib/boundary/final_experiment/step0_baseline/order.py
+/projectnb/ds598ns/students/ysib/boundary/final_experiment/step0_baseline/probe_forbidden.py
+/projectnb/ds598ns/students/ysib/boundary/final_experiment/step0_baseline/attn.py
+/projectnb/ds598ns/students/ysib/boundary/final_experiment/step0_baseline/contrast.py
+/projectnb/ds598ns/students/ysib/boundary/final_experiment/step0_baseline/attn_sets.py
+/projectnb/ds598ns/students/ysib/boundary/final_experiment/step0_baseline/attn_report.py
+/projectnb/ds598ns/students/ysib/boundary/final_experiment/step1_data/screen.py
+/projectnb/ds598ns/students/ysib/boundary/final_experiment/step1_data/make_pairs.py
+/projectnb/ds598ns/students/ysib/boundary/final_experiment/step1_data/reuse_quality.py
+/projectnb/ds598ns/students/ysib/boundary/final_experiment/step1_data/quality.py
+/projectnb/ds598ns/students/ysib/boundary/final_experiment/step1_data/probe_set.py
+/projectnb/ds598ns/students/ysib/boundary/final_experiment/step1_data/pick.py
+/projectnb/ds598ns/students/ysib/boundary/final_experiment/step1_data/finalize.py
+/projectnb/ds598ns/students/ysib/boundary/final_experiment/step1_data/call_audit.py
+/projectnb/ds598ns/students/ysib/boundary/final_experiment/step1_data/factorial.py
+/projectnb/ds598ns/students/ysib/boundary/final_experiment/step1_data/test_port.py
+/projectnb/ds598ns/students/ysib/boundary/final_experiment/step1_data/make_baseline_ids.py
+/projectnb/ds598ns/students/ysib/boundary/final_experiment/step1_data/gen_envs.py
+/projectnb/ds598ns/students/ysib/boundary/final_experiment/common/model_cfg.py
+/projectnb/ds598ns/students/ysib/boundary/final_experiment/common/spec.py
+# exit 0 end Thu Dec  3 14:37:09 EST 2026
