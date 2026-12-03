@@ -1,0 +1,17 @@
+# host scc1 start Thu Dec  3 17:33:17 EST 2026
+error: commlib error: got select error (Connection refused)
+error: unable to send message to qmaster using port 536 on host "scc1.bu.edu": got send error
+--- acct
+total 778
+drwxr-sr-x  2 ysib ds598ns-ta   4096 Dec  3 17:11 .
+drwxr-sr-x 20 ysib ds598ns-ta   4096 Dec  3 16:49 ..
+-rw-r--r--  1 ysib ds598ns-ta    416 Dec  3 16:52 config.json
+-rw-r--r--  1 ysib ds598ns-ta 247125 Dec  3 17:33 gen.jsonl
+-rw-r--r--  1 ysib ds598ns-ta 465764 Dec  3 17:08 results.jsonl
+-rw-r--r--  1 ysib ds598ns-ta  73585 Dec  3 17:11 sweep.jsonl
+steer_all.o9087194
+  gen 40/150
+  gen 50/150
+  gen 60/150
+  gen 70/150
+# exit 1 end Thu Dec  3 17:33:29 EST 2026
