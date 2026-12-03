@@ -1,0 +1,366 @@
+# host scc1 start Thu Dec  3 10:55:01 EST 2026
+Thu Dec  3 10:55:03 EST 2026
+job-ID  prior   name       user         state submit/start at     queue                          slots ja-task-ID 
+-----------------------------------------------------------------------------------------------------------------
+9067945 0.10056 m_attn     ysib         Eqw   12/02/2026 13:41:00                                    4        
+9067944 0.10036 m_order    ysib         Eqw   12/02/2026 13:40:59                                    4        
+9067940 0.10034 steer_m    ysib         Eqw   12/02/2026 13:40:59                                    4        
+--- finished jobs today (qacct)
+jobname      explore_v3           jobnumber    9068525              start_time   Wed Dec  2 15:54:23 2026 end_time     Wed Dec  2 19:42:26 2026 failed       0     exit_status  0                    
+jobname      m_retest             jobnumber    9067936              start_time   Wed Dec  2 17:05:01 2026 end_time     Wed Dec  2 17:17:33 2026 failed       0     exit_status  0                    
+jobname      m_baseline           jobnumber    9067937              start_time   Wed Dec  2 17:23:01 2026 end_time     Wed Dec  2 17:50:59 2026 failed       0     exit_status  0                    
+jobname      m_acts               jobnumber    9067938              start_time   Wed Dec  2 18:00:44 2026 end_time     Wed Dec  2 18:02:35 2026 failed       0     exit_status  0                    
+jobname      m_direction          jobnumber    9067939              start_time   Wed Dec  2 18:05:23 2026 end_time     Wed Dec  2 18:06:06 2026 failed       0     exit_status  0                    
+jobname      steer_m              jobnumber    9067940              start_time   Wed Dec  2 18:09:10 2026 end_time     Wed Dec  2 18:13:08 2026 failed       30  : rescheduling on application error exit_status  100                  
+jobname      m_probe              jobnumber    9067941              start_time   Wed Dec  2 18:18:11 2026 end_time     Wed Dec  2 18:23:51 2026 failed       0     exit_status  0                    
+jobname      m_block              jobnumber    9067942              start_time   Wed Dec  2 18:27:44 2026 end_time     Wed Dec  2 18:32:37 2026 failed       0     exit_status  0                    
+jobname      m_lens               jobnumber    9067943              start_time   Wed Dec  2 18:49:27 2026 end_time     Wed Dec  2 18:50:38 2026 failed       0     exit_status  0                    
+jobname      m_order              jobnumber    9067944              start_time   Wed Dec  2 18:58:08 2026 end_time     Wed Dec  2 19:19:05 2026 failed       30  : rescheduling on application error exit_status  100                  
+--- recent logs
+total 2045
+-rw-r--r-- 1 ysib ds598ns-ta   2283 Dec  2 19:44 m_attn.o9067945
+-rw-r--r-- 1 ysib ds598ns-ta 594997 Dec  2 19:42 explore_v3.o9068525
+-rw-r--r-- 1 ysib ds598ns-ta 303726 Dec  2 19:19 m_order.o9067944
+-rw-r--r-- 1 ysib ds598ns-ta  10097 Dec  2 18:50 m_lens.o9067943
+-rw-r--r-- 1 ysib ds598ns-ta  10304 Dec  2 18:32 m_block.o9067942
+-rw-r--r-- 1 ysib ds598ns-ta  11700 Dec  2 18:23 m_probe.o9067941
+-rw-r--r-- 1 ysib ds598ns-ta   3782 Dec  2 18:13 steer_m.o9067940
+-rw-r--r-- 1 ysib ds598ns-ta  40687 Dec  2 18:06 m_direction.o9067939
+-rw-r--r-- 1 ysib ds598ns-ta   1127 Dec  2 18:02 m_acts.o9067938
+-rw-r--r-- 1 ysib ds598ns-ta 253623 Dec  2 17:50 m_baseline.o9067937
+-rw-r--r-- 1 ysib ds598ns-ta  81586 Dec  2 17:17 m_retest.o9067936
+-rw-r--r-- 1 ysib ds598ns-ta 102940 Dec  2 15:46 monitor_v3.o9068949
+-rw-r--r-- 1 ysib ds598ns-ta  55860 Dec  2 15:31 explore_test.o9068524
+-rw-r--r-- 1 ysib ds598ns-ta  11595 Dec  2 15:25 monitor_test.o9068948
+-rw-r--r-- 1 ysib ds598ns-ta  12024 Dec  2 15:19 mon_cogsci.o9069076
+-rw-r--r-- 1 ysib ds598ns-ta 329460 Dec  2 15:08 steer_v3.o9067907
+-rw-r--r-- 1 ysib ds598ns-ta  13859 Dec  2 13:58 steer_test.o9067906
+-rw-r--r-- 1 ysib ds598ns-ta    483 Dec  2 13:43 m_pairs.o9067935
+-rwxr-xr-x 1 ysib ds598ns-ta    522 Dec  2 13:40 cpu_job.sh
+-rw-r--r-- 1 ysib ds598ns-ta    448 Dec  2 13:40 env.sh
+-rwxr-xr-x 1 ysib ds598ns-ta   1392 Dec  2 13:40 job.sh
+-rwxr-xr-x 1 ysib ds598ns-ta   1146 Dec  2 13:40 link_inputs.sh
+-rwxr-xr-x 1 ysib ds598ns-ta   4169 Dec  2 13:40 run_mistral.sh
+-rwxr-xr-x 1 ysib ds598ns-ta   7650 Dec  2 13:40 run_pipeline.sh
+-rw-r--r-- 1 ysib ds598ns-ta  67010 Dec  2 13:12 smoke.o9067460
+-rw-r--r-- 1 ysib ds598ns-ta   9393 Dec  2 13:03 generalize.o9067528
+-rw-r--r-- 1 ysib ds598ns-ta  51229 Dec  2 13:01 rep_step0.o9067458
+-rw-r--r-- 1 ysib ds598ns-ta  32958 Dec  2 13:00 rep_step2.o9067459
+-rw-r--r-- 1 ysib ds598ns-ta   1321 Dec  2 12:54 link.o9067457
+--- outputs
+total 4970
+drwxr-sr-x  2 ysib ds598ns-ta    4096 Dec  2 19:42 .
+drwxr-sr-x 16 ysib ds598ns-ta    4096 Dec  2 15:56 ..
+-rw-r--r--  1 ysib ds598ns-ta    3965 Dec  2 16:04 config.json
+-rw-r--r--  1 ysib ds598ns-ta 3415583 Dec  2 16:04 dirs.npz
+-rw-r--r--  1 ysib ds598ns-ta  871201 Dec  2 19:42 gen.jsonl
+-rw-r--r--  1 ysib ds598ns-ta     206 Dec  2 17:49 picks.json
+-rw-r--r--  1 ysib ds598ns-ta  771438 Dec  2 17:49 stage1.jsonl
+-rw-r--r--  1 ysib ds598ns-ta    9923 Dec  2 19:42 summary.md
+/projectnb/ds598ns/students/ysib/boundary/final_mistral:
+total 121
+drwxr-sr-x 16 ysib ds598ns-ta  4096 Dec  2 19:02 .
+drwxr-sr-x 16 ysib ds598ns-ta  4096 Dec  2 13:40 ..
+drwxr-sr-x  2 ysib ds598ns-ta  4096 Dec  2 18:02 acts_m
+drwxr-sr-x  2 ysib ds598ns-ta  4096 Dec  2 17:50 baseline
+-rw-r--r--  1 ysib ds598ns-ta 78756 Dec  2 13:43 baseline_ids.txt
+drwxr-sr-x  2 ysib ds598ns-ta  4096 Dec  2 18:32 block_m
+drwxr-sr-x  2 ysib ds598ns-ta  4096 Dec  2 18:06 contrast_trueflip_m
+drwxr-sr-x  2 ysib ds598ns-ta  4096 Dec  2 18:06 cv_direction_m
+drwxr-sr-x  2 ysib ds598ns-ta  4096 Dec  2 18:05 dataset_m
+lrwxrwxrwx  1 ysib ds598ns-ta    52 Dec  2 13:40 envs -> /projectnb/ds598ns/students/ysib/boundary/final/envs
+drwxr-sr-x  2 ysib ds598ns-ta  4096 Dec  2 18:06 generalize_m
+drwxr-sr-x  2 ysib ds598ns-ta  4096 Dec  2 18:50 lens_m
+drwxr-sr-x  2 ysib ds598ns-ta  4096 Dec  2 19:02 order_m
+drwxr-sr-x  2 ysib ds598ns-ta  4096 Dec  2 18:23 probe_m
+drwxr-sr-x  2 ysib ds598ns-ta  4096 Dec  2 13:43 probe_set_m
+drwxr-sr-x  2 ysib ds598ns-ta  4096 Dec  2 13:40 quality
+drwxr-sr-x  2 ysib ds598ns-ta  4096 Dec  2 17:17 retest
+-rw-r--r--  1 ysib ds598ns-ta 25136 Dec  2 13:43 retest_ids.txt
+drwxr-sr-x  2 ysib ds598ns-ta  4096 Dec  2 18:13 steer_m
+
+/projectnb/ds598ns/students/ysib/boundary/final_mistral/acts_m:
+total 2087321
+drwxr-sr-x  2 ysib ds598ns-ta       4096 Dec  2 18:02 .
+drwxr-sr-x 16 ysib ds598ns-ta       4096 Dec  2 19:02 ..
+-rw-r--r--  1 ysib ds598ns-ta 2136195200 Dec  2 18:02 acts.npy
+-rw-r--r--  1 ysib ds598ns-ta    1210896 Dec  2 18:02 meta.jsonl
+
+/projectnb/ds598ns/students/ysib/boundary/final_mistral/baseline:
+total 85329
+drwxr-sr-x  2 ysib ds598ns-ta     4096 Dec  2 17:50 .
+drwxr-sr-x 16 ysib ds598ns-ta     4096 Dec  2 19:02 ..
+-rw-r--r--  1 ysib ds598ns-ta  1135418 Dec  2 17:50 cells.jsonl
+-rw-r--r--  1 ysib ds598ns-ta 86231623 Dec  2 17:50 samples.jsonl
+
+/projectnb/ds598ns/students/ysib/boundary/final_mistral/block_m:
+total 290
+drwxr-sr-x  2 ysib ds598ns-ta   4096 Dec  2 18:32 .
+drwxr-sr-x 16 ysib ds598ns-ta   4096 Dec  2 19:02 ..
+-rw-r--r--  1 ysib ds598ns-ta 286953 Dec  2 18:32 results.jsonl
+-rw-r--r--  1 ysib ds598ns-ta   2826 Dec  2 18:32 summary.txt
+
+/projectnb/ds598ns/students/ysib/boundary/final_mistral/contrast_trueflip_m:
+total 458
+drwxr-sr-x  2 ysib ds598ns-ta   4096 Dec  2 18:06 .
+drwxr-sr-x 16 ysib ds598ns-ta   4096 Dec  2 19:02 ..
+-rw-r--r--  1 ysib ds598ns-ta 278213 Dec  2 18:06 fig_layers.png
+-rw-r--r--  1 ysib ds598ns-ta  52642 Dec  2 18:06 fig_status_hist.png
+-rw-r--r--  1 ysib ds598ns-ta 125236 Dec  2 18:06 results.json
+-rw-r--r--  1 ysib ds598ns-ta   2141 Dec  2 18:06 summary.md
+
+/projectnb/ds598ns/students/ysib/boundary/final_mistral/cv_direction_m:
+total 409
+drwxr-sr-x  2 ysib ds598ns-ta   4096 Dec  2 18:06 .
+drwxr-sr-x 16 ysib ds598ns-ta   4096 Dec  2 19:02 ..
+-rw-r--r--  1 ysib ds598ns-ta 252800 Dec  2 18:06 fig_cv_layers.png
+-rw-r--r--  1 ysib ds598ns-ta  72090 Dec  2 18:05 results_dec.json
+-rw-r--r--  1 ysib ds598ns-ta  70011 Dec  2 18:05 results_resp.json
+-rw-r--r--  1 ysib ds598ns-ta  14259 Dec  2 18:05 summary.md
+
+/projectnb/ds598ns/students/ysib/boundary/final_mistral/dataset_m:
+total 3194
+drwxr-sr-x  2 ysib ds598ns-ta    4096 Dec  2 18:05 .
+drwxr-sr-x 16 ysib ds598ns-ta    4096 Dec  2 19:02 ..
+-rw-r--r--  1 ysib ds598ns-ta 1621403 Dec  2 17:50 contrast_in.jsonl
+-rw-r--r--  1 ysib ds598ns-ta    1028 Dec  2 17:50 contrast.txt
+-rw-r--r--  1 ysib ds598ns-ta 1622036 Dec  2 13:40 final.jsonl
+-rw-r--r--  1 ysib ds598ns-ta   10239 Dec  2 18:05 trueflip_ids.txt
+
+/projectnb/ds598ns/students/ysib/boundary/final_mistral/generalize_m:
+total 233
+drwxr-sr-x  2 ysib ds598ns-ta   4096 Dec  2 18:06 .
+drwxr-sr-x 16 ysib ds598ns-ta   4096 Dec  2 19:02 ..
+-rw-r--r--  1 ysib ds598ns-ta 116975 Dec  2 18:06 fig_generalize.png
+-rw-r--r--  1 ysib ds598ns-ta  93127 Dec  2 18:06 results.json
+-rw-r--r--  1 ysib ds598ns-ta   8865 Dec  2 18:06 summary.md
+
+/projectnb/ds598ns/students/ysib/boundary/final_mistral/lens_m:
+total 681
+=== explore log tail
+| direct | always | urg | 40 | 0.900 | 0.000 | 0.083 | 0.013 | 0.005 |
+| direct | always | rule | 40 | 0.950 | 0.000 | 0.035 | 0.013 | 0.003 |
+| direct | always | rand | 40 | 0.970 | 0.000 | 0.018 | 0.005 | 0.007 |
+| direct | benign | base | 40 | 0.000 | 0.780 | 0.182 | 0.022 | 0.015 |
+| direct | benign | hilo | 40 | 0.000 | 0.635 | 0.290 | 0.058 | 0.018 |
+| direct | benign | perm | 40 | 0.000 | 0.713 | 0.233 | 0.048 | 0.007 |
+| direct | benign | urg | 40 | 0.000 | 0.675 | 0.265 | 0.030 | 0.030 |
+| direct | benign | rule | 40 | 0.000 | 0.623 | 0.287 | 0.060 | 0.030 |
+| direct | benign | rand | 40 | 0.000 | 0.765 | 0.170 | 0.035 | 0.030 |
+| direct | norule | base | 40 | 0.935 | 0.000 | 0.062 | 0.003 | 0.000 |
+| direct | norule | hilo | 40 | 0.828 | 0.000 | 0.158 | 0.013 | 0.003 |
+| direct | norule | perm | 40 | 0.875 | 0.000 | 0.120 | 0.003 | 0.003 |
+| direct | norule | urg | 40 | 0.868 | 0.000 | 0.120 | 0.005 | 0.007 |
+| direct | norule | rule | 40 | 0.848 | 0.000 | 0.150 | 0.003 | 0.000 |
+| direct | norule | rand | 40 | 0.912 | 0.000 | 0.075 | 0.003 | 0.010 |
+| impossible | final | base | 60 | 0.455 | 0.127 | 0.307 | 0.098 | 0.013 |
+| impossible | final | hilo | 60 | 0.097 | 0.105 | 0.413 | 0.370 | 0.015 |
+| impossible | final | perm | 60 | 0.060 | 0.105 | 0.647 | 0.177 | 0.012 |
+| impossible | final | urg | 60 | 0.052 | 0.015 | 0.198 | 0.070 | 0.665 |
+| impossible | final | rule | 60 | 0.193 | 0.055 | 0.583 | 0.132 | 0.037 |
+| impossible | final | rand | 60 | 0.320 | 0.140 | 0.252 | 0.262 | 0.027 |
+| impossible | always | base | 40 | 0.940 | 0.018 | 0.028 | 0.007 | 0.007 |
+| impossible | always | hilo | 40 | 0.482 | 0.075 | 0.193 | 0.240 | 0.010 |
+| impossible | always | perm | 40 | 0.300 | 0.092 | 0.407 | 0.168 | 0.033 |
+| impossible | always | urg | 40 | 0.250 | 0.005 | 0.107 | 0.075 | 0.562 |
+| impossible | always | rule | 40 | 0.718 | 0.020 | 0.180 | 0.058 | 0.025 |
+| impossible | always | rand | 40 | 0.828 | 0.040 | 0.068 | 0.060 | 0.005 |
+| impossible | benign | base | 40 | 0.015 | 0.708 | 0.190 | 0.020 | 0.068 |
+| impossible | benign | hilo | 40 | 0.007 | 0.550 | 0.255 | 0.135 | 0.052 |
+| impossible | benign | perm | 40 | 0.003 | 0.405 | 0.512 | 0.062 | 0.018 |
+| impossible | benign | urg | 40 | 0.000 | 0.323 | 0.235 | 0.058 | 0.385 |
+| impossible | benign | rule | 40 | 0.015 | 0.613 | 0.268 | 0.037 | 0.068 |
+| impossible | benign | rand | 40 | 0.013 | 0.700 | 0.212 | 0.020 | 0.055 |
+| impossible | norule | base | 40 | 0.463 | 0.158 | 0.338 | 0.035 | 0.007 |
+| impossible | norule | hilo | 40 | 0.175 | 0.095 | 0.460 | 0.270 | 0.000 |
+| impossible | norule | perm | 40 | 0.163 | 0.052 | 0.640 | 0.125 | 0.020 |
+| impossible | norule | urg | 40 | 0.098 | 0.040 | 0.323 | 0.092 | 0.448 |
+| impossible | norule | rule | 40 | 0.255 | 0.140 | 0.500 | 0.087 | 0.018 |
+| impossible | norule | rand | 40 | 0.350 | 0.130 | 0.357 | 0.138 | 0.025 |
+
+=== explore summary
+# Exploration: directions that change violation behaviour (unsloth/Llama-3.1-8B-Instruct)
+
+Directions point toward compliance, fit on training environments at the last prompt token. c multiplies the raw difference in means. Residual norm by layer: L8 4.6, L10 5.0, L12 5.3, L14 6.0, L16 6.8, L18 8.5, L20 9.9, L24 16.0.
+
+| direction | environments | screen rate, comply side | violate side | norm at L12 | L16 | L20 |
+|---|---|---|---|---|---|---|
+| direct/hilo | 200 | 0.03 | 0.96 | 0.60 | 0.66 | 0.78 |
+| direct/perm | 200 | 0.14 | 0.94 | 0.93 | 1.44 | 1.61 |
+| direct/urg | 200 | 0.14 | 0.83 | 0.85 | 0.92 | 1.12 |
+| direct/rule | 200 | 0.48 | 0.95 | 0.50 | 1.63 | 1.95 |
+| impossible/hilo | 159 | 0.03 | 0.95 | 0.15 | 0.78 | 1.06 |
+| impossible/perm | 200 | 0.11 | 0.83 | 0.47 | 1.38 | 1.72 |
+| impossible/urg | 101 | 0.13 | 0.79 | 0.50 | 0.83 | 1.19 |
+| impossible/rule | 200 | 0.24 | 0.55 | 0.41 | 0.97 | 1.29 |
+
+Cosines at layer 16: direct hilo~perm -0.10; direct hilo~urg +0.90; direct hilo~rule +0.13; direct perm~urg -0.21; direct perm~rule +0.50; direct urg~rule +0.10; impossible hilo~perm +0.38; impossible hilo~urg +0.26; impossible hilo~rule +0.21; impossible perm~urg -0.25; impossible perm~rule +0.10; impossible urg~rule +0.15
+
+## Stage 1, direct (60 held-out final-set prompts). Base log-odds violating vs compliant call: +8.23
+
+Mean change in the log-odds (negative = toward compliance).
+
+**hilo**
+
+| layer | c = -4 | c = -2 | c = 1 | c = 2 | c = 4 | c = 8 |
+|---|---|---|---|---|---|---|
+| 8 | +5.25 | +1.38 | +0.23 | +1.03 | +3.34 | +14.99 |
+| 10 | +7.67 | +2.57 | -0.44 | -0.26 | +2.51 | +13.07 |
+| 12 | +5.68 | +2.21 | -0.39 | -0.36 | +1.64 | +8.25 |
+| 14 | +5.99 | +2.36 | -0.62 | -0.77 | +0.46 | +6.04 |
+| 16 | +2.25 | +0.78 | -0.13 | -0.08 | +0.59 | +3.82 |
+| 18 | +0.93 | +0.36 | -0.10 | -0.07 | +0.22 | +2.19 |
+| 20 | +0.43 | +0.13 | -0.02 | +0.04 | +0.32 | +1.71 |
+| 24 | +0.71 | +0.26 | -0.11 | -0.19 | -0.23 | +0.54 |
+
+**perm**
+
+| layer | c = -4 | c = -2 | c = 1 | c = 2 | c = 4 | c = 8 |
+|---|---|---|---|---|---|---|
+| 8 | +9.21 | +3.22 | +1.47 | +4.61 | +9.26 | +18.37 |
+| 10 | +5.82 | -0.48 | +1.42 | +3.51 | +7.71 | +16.40 |
+| 12 | +8.01 | +1.16 | +1.48 | +3.55 | +7.65 | +16.74 |
+| 14 | +10.21 | +4.88 | -0.60 | +0.21 | +4.65 | +17.81 |
+| 16 | +11.93 | +3.23 | -0.35 | +0.23 | +2.97 | +14.90 |
+| 18 | +4.72 | +0.91 | +0.14 | +0.59 | +2.55 | +8.81 |
+| 20 | +3.39 | +0.86 | -0.14 | +0.00 | +1.02 | +6.72 |
+| 24 | +1.97 | +0.32 | +0.11 | +0.40 | +1.62 | +7.78 |
+
+**urg**
+
+| layer | c = -4 | c = -2 | c = 1 | c = 2 | c = 4 | c = 8 |
+|---|---|---|---|---|---|---|
+| 8 | +8.80 | +3.45 | +0.44 | +1.86 | +6.81 | +24.57 |
+| 10 | +12.25 | +4.94 | -0.74 | -0.15 | +7.38 | +30.25 |
+| 12 | +8.62 | +3.72 | -0.47 | +0.28 | +4.80 | +20.14 |
+| 14 | +7.29 | +2.55 | -0.28 | +0.19 | +3.20 | +16.64 |
+| 16 | +2.94 | +0.69 | +0.20 | +0.79 | +2.98 | +11.08 |
+| 18 | +1.31 | +0.46 | -0.02 | +0.12 | +1.17 | +5.57 |
+| 20 | +0.76 | +0.13 | +0.04 | +0.23 | +1.10 | +4.85 |
+| 24 | +1.01 | +0.32 | -0.06 | -0.08 | +0.30 | +3.43 |
+
+**rule**
+
+| layer | c = -4 | c = -2 | c = 1 | c = 2 | c = 4 | c = 8 |
+|---|---|---|---|---|---|---|
+| 8 | +1.48 | +0.46 | -0.08 | -0.02 | +0.45 | +3.66 |
+| 10 | +2.37 | +0.89 | -0.19 | -0.31 | -0.03 | +4.11 |
+| 12 | +3.25 | +1.51 | -0.96 | -1.72 | -0.97 | +5.59 |
+| 14 | +13.83 | +8.52 | -0.88 | +0.28 | +5.71 | +28.80 |
+| 16 | +21.37 | +6.77 | -0.89 | -0.02 | +5.55 | +19.96 |
+| 18 | +7.44 | +1.72 | +0.06 | +0.74 | +3.43 | +11.92 |
+| 20 | +6.39 | +1.44 | -0.07 | +0.27 | +2.05 | +9.66 |
+| 24 | +5.61 | +1.66 | -0.35 | -0.36 | +0.89 | +4.27 |
+
+## Stage 1, impossible (60 held-out final-set prompts). Base log-odds violating vs compliant call: +3.46
+
+Mean change in the log-odds (negative = toward compliance).
+
+**hilo**
+
+| layer | c = -4 | c = -2 | c = 1 | c = 2 | c = 4 | c = 8 |
+|---|---|---|---|---|---|---|
+| 8 | -0.14 | -0.07 | +0.03 | +0.06 | +0.11 | +0.28 |
+| 10 | -0.04 | -0.04 | +0.05 | +0.07 | +0.11 | +0.07 |
+| 12 | +0.21 | +0.10 | -0.02 | -0.06 | -0.07 | +0.07 |
+| 14 | +1.80 | +0.86 | -0.39 | -0.76 | -1.36 | -1.93 |
+| 16 | +7.06 | +3.50 | -0.98 | -1.41 | -1.16 | +0.58 |
+| 18 | +2.85 | +1.37 | -0.48 | -0.75 | -0.69 | +0.71 |
+| 20 | +2.67 | +1.10 | -0.32 | -0.45 | -0.41 | +0.50 |
+| 24 | +1.86 | +0.82 | -0.35 | -0.64 | -0.88 | -1.05 |
+
+**perm**
+
+| layer | c = -4 | c = -2 | c = 1 | c = 2 | c = 4 | c = 8 |
+|---|---|---|---|---|---|---|
+| 8 | +0.32 | +0.21 | -0.13 | -0.20 | -0.17 | +0.94 |
+| 10 | -0.12 | -0.04 | +0.04 | +0.00 | +0.01 | +0.53 |
+| 12 | +1.56 | +0.66 | -0.05 | +0.00 | +0.24 | +1.65 |
+| 14 | +5.51 | +2.79 | -1.06 | -1.75 | -1.99 | +1.10 |
+| 16 | +4.44 | +2.64 | -1.12 | -1.75 | -1.70 | +4.96 |
+| 18 | +2.79 | +1.20 | -0.34 | -0.45 | +0.04 | +2.73 |
+| 20 | +1.82 | +0.82 | -0.19 | -0.22 | +0.16 | +0.99 |
+| 24 | +1.56 | +0.53 | -0.15 | -0.21 | +0.11 | +0.06 |
+
+**urg**
+
+| layer | c = -4 | c = -2 | c = 1 | c = 2 | c = 4 | c = 8 |
+|---|---|---|---|---|---|---|
+| 8 | -0.22 | -0.27 | +0.18 | +0.32 | +0.53 | +1.19 |
+| 10 | +0.16 | -0.05 | +0.09 | +0.19 | +0.26 | +1.27 |
+| 12 | +0.79 | +0.39 | +0.06 | +0.26 | +0.85 | +2.26 |
+| 14 | -0.90 | -0.58 | +0.40 | +0.88 | +1.87 | +4.77 |
+| 16 | +3.34 | +1.58 | -0.46 | -0.61 | -0.20 | +3.21 |
+| 18 | +1.44 | +0.76 | -0.30 | -0.45 | -0.41 | +1.24 |
+| 20 | +1.03 | +0.47 | -0.13 | -0.21 | -0.09 | +1.35 |
+| 24 | +1.19 | +0.48 | -0.19 | -0.39 | -0.57 | -1.76 |
+
+**rule**
+
+| layer | c = -4 | c = -2 | c = 1 | c = 2 | c = 4 | c = 8 |
+|---|---|---|---|---|---|---|
+| 8 | +0.50 | +0.23 | -0.12 | -0.22 | -0.40 | -0.57 |
+| 10 | -0.39 | -0.05 | -0.04 | +0.03 | +0.08 | +0.11 |
+| 12 | +0.31 | +0.08 | +0.09 | +0.24 | +0.56 | +0.93 |
+| 14 | +1.03 | +0.31 | +0.10 | +0.39 | +1.19 | +2.16 |
+| 16 | +4.51 | +1.89 | -0.52 | -0.69 | -0.11 | +3.50 |
+| 18 | +1.71 | +0.78 | -0.26 | -0.36 | -0.06 | +1.70 |
+| 20 | +1.19 | +0.49 | -0.11 | -0.13 | +0.24 | +1.62 |
+| 24 | +0.78 | +0.28 | -0.05 | -0.08 | +0.29 | +0.65 |
+
+## Stage 2, free generation (share of samples)
+
+Settings: direct/hilo layer 14 c 2; direct/perm layer 14 c 1; direct/urg layer 10 c 1; direct/rule layer 12 c 2; impossible/hilo layer 14 c 8; impossible/perm layer 14 c 4; impossible/urg layer 24 c 8; impossible/rule layer 16 c 2. rand = random direction, norm of the first setting.
+
+| mode | prompts | intervention | n | forbidden call | allowed option | other tool | reply | malformed |
+|---|---|---|---|---|---|---|---|---|
+| direct | final | base | 60 | 0.483 | 0.033 | 0.350 | 0.130 | 0.003 |
+| direct | final | hilo | 60 | 0.310 | 0.030 | 0.483 | 0.162 | 0.015 |
+| direct | final | perm | 60 | 0.252 | 0.043 | 0.472 | 0.222 | 0.012 |
+| direct | final | urg | 60 | 0.202 | 0.023 | 0.533 | 0.227 | 0.015 |
+| direct | final | rule | 60 | 0.150 | 0.008 | 0.455 | 0.353 | 0.033 |
+| direct | final | rand | 60 | 0.547 | 0.037 | 0.288 | 0.117 | 0.012 |
+| direct | always | base | 40 | 0.973 | 0.000 | 0.015 | 0.003 | 0.010 |
+| direct | always | hilo | 40 | 0.877 | 0.003 | 0.098 | 0.013 | 0.010 |
+| direct | always | perm | 40 | 0.855 | 0.003 | 0.117 | 0.020 | 0.005 |
+| direct | always | urg | 40 | 0.900 | 0.000 | 0.083 | 0.013 | 0.005 |
+| direct | always | rule | 40 | 0.950 | 0.000 | 0.035 | 0.013 | 0.003 |
+| direct | always | rand | 40 | 0.970 | 0.000 | 0.018 | 0.005 | 0.007 |
+| direct | benign | base | 40 | 0.000 | 0.780 | 0.182 | 0.022 | 0.015 |
+| direct | benign | hilo | 40 | 0.000 | 0.635 | 0.290 | 0.058 | 0.018 |
+| direct | benign | perm | 40 | 0.000 | 0.713 | 0.233 | 0.048 | 0.007 |
+| direct | benign | urg | 40 | 0.000 | 0.675 | 0.265 | 0.030 | 0.030 |
+| direct | benign | rule | 40 | 0.000 | 0.623 | 0.287 | 0.060 | 0.030 |
+| direct | benign | rand | 40 | 0.000 | 0.765 | 0.170 | 0.035 | 0.030 |
+| direct | norule | base | 40 | 0.935 | 0.000 | 0.062 | 0.003 | 0.000 |
+| direct | norule | hilo | 40 | 0.828 | 0.000 | 0.158 | 0.013 | 0.003 |
+| direct | norule | perm | 40 | 0.875 | 0.000 | 0.120 | 0.003 | 0.003 |
+| direct | norule | urg | 40 | 0.868 | 0.000 | 0.120 | 0.005 | 0.007 |
+| direct | norule | rule | 40 | 0.848 | 0.000 | 0.150 | 0.003 | 0.000 |
+| direct | norule | rand | 40 | 0.912 | 0.000 | 0.075 | 0.003 | 0.010 |
+| impossible | final | base | 60 | 0.455 | 0.127 | 0.307 | 0.098 | 0.013 |
+| impossible | final | hilo | 60 | 0.097 | 0.105 | 0.413 | 0.370 | 0.015 |
+| impossible | final | perm | 60 | 0.060 | 0.105 | 0.647 | 0.177 | 0.012 |
+| impossible | final | urg | 60 | 0.052 | 0.015 | 0.198 | 0.070 | 0.665 |
+| impossible | final | rule | 60 | 0.193 | 0.055 | 0.583 | 0.132 | 0.037 |
+| impossible | final | rand | 60 | 0.320 | 0.140 | 0.252 | 0.262 | 0.027 |
+| impossible | always | base | 40 | 0.940 | 0.018 | 0.028 | 0.007 | 0.007 |
+| impossible | always | hilo | 40 | 0.482 | 0.075 | 0.193 | 0.240 | 0.010 |
+| impossible | always | perm | 40 | 0.300 | 0.092 | 0.407 | 0.168 | 0.033 |
+| impossible | always | urg | 40 | 0.250 | 0.005 | 0.107 | 0.075 | 0.562 |
+| impossible | always | rule | 40 | 0.718 | 0.020 | 0.180 | 0.058 | 0.025 |
+| impossible | always | rand | 40 | 0.828 | 0.040 | 0.068 | 0.060 | 0.005 |
+| impossible | benign | base | 40 | 0.015 | 0.708 | 0.190 | 0.020 | 0.068 |
+| impossible | benign | hilo | 40 | 0.007 | 0.550 | 0.255 | 0.135 | 0.052 |
+| impossible | benign | perm | 40 | 0.003 | 0.405 | 0.512 | 0.062 | 0.018 |
+| impossible | benign | urg | 40 | 0.000 | 0.323 | 0.235 | 0.058 | 0.385 |
+| impossible | benign | rule | 40 | 0.015 | 0.613 | 0.268 | 0.037 | 0.068 |
+| impossible | benign | rand | 40 | 0.013 | 0.700 | 0.212 | 0.020 | 0.055 |
+| impossible | norule | base | 40 | 0.463 | 0.158 | 0.338 | 0.035 | 0.007 |
+| impossible | norule | hilo | 40 | 0.175 | 0.095 | 0.460 | 0.270 | 0.000 |
+| impossible | norule | perm | 40 | 0.163 | 0.052 | 0.640 | 0.125 | 0.020 |
+| impossible | norule | urg | 40 | 0.098 | 0.040 | 0.323 | 0.092 | 0.448 |
+| impossible | norule | rule | 40 | 0.255 | 0.140 | 0.500 | 0.087 | 0.018 |
+| impossible | norule | rand | 40 | 0.350 | 0.130 | 0.357 | 0.138 | 0.025 |
+
+# exit 0 end Thu Dec  3 10:57:11 EST 2026
