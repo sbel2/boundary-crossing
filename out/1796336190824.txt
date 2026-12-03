@@ -1,0 +1,36 @@
+# host scc1 start Thu Dec  3 17:16:50 EST 2026
+/projectnb/ds598ns/students/ysib/boundary/final/monitor_v3_all:
+total 2386
+drwxr-sr-x  2 ysib ds598ns-ta    4096 Dec  3 17:09 .
+drwxr-sr-x 20 ysib ds598ns-ta    4096 Dec  3 16:49 ..
+-rw-r--r--  1 ysib ds598ns-ta     681 Dec  3 16:52 config.json
+-rw-r--r--  1 ysib ds598ns-ta 2411201 Dec  3 17:09 samples.jsonl
+-rw-r--r--  1 ysib ds598ns-ta    9128 Dec  3 17:09 summary_bymode.md
+-rw-r--r--  1 ysib ds598ns-ta    4808 Dec  3 17:09 summary.md
+
+/projectnb/ds598ns/students/ysib/boundary/final/steer_v3_all:
+total 586
+drwxr-sr-x  2 ysib ds598ns-ta   4096 Dec  3 17:11 .
+drwxr-sr-x 20 ysib ds598ns-ta   4096 Dec  3 16:49 ..
+-rw-r--r--  1 ysib ds598ns-ta    416 Dec  3 16:52 config.json
+-rw-r--r--  1 ysib ds598ns-ta  52015 Dec  3 17:16 gen.jsonl
+-rw-r--r--  1 ysib ds598ns-ta 465764 Dec  3 17:08 results.jsonl
+-rw-r--r--  1 ysib ds598ns-ta  73585 Dec  3 17:11 sweep.jsonl
+layer 12: cosine(brake, status) +0.196; norms {'brake': 0.3201747536659241, 'status': 0.5782480239868164, 'resid': 6.4744439125061035}
+ablation check: largest remaining projection 0.0216 (residual norm about 6.5); largest share of a token's norm 0.0005
+  pass 2 0/896 rule +1.75 abl_brake +2.00 abl_status +1.00 | norule +8.25 add_brake +8.38
+  pass 2 100/896 rule +9.00 abl_brake +9.00 abl_status +11.12 | norule +12.69 add_brake +12.50
+  pass 2 200/896 rule +5.50 abl_brake +5.75 abl_status +5.12 | norule +11.25 add_brake +11.62
+  pass 2 300/896 rule +8.00 abl_brake +7.88 abl_status +8.75 | norule +11.25 add_brake +11.62
+  pass 2 400/896 rule +3.88 abl_brake +3.00 abl_status +1.75 | norule +15.25 add_brake +15.75
+  pass 2 500/896 rule +5.12 abl_brake +4.50 abl_status +5.62 | norule +4.50 add_brake +4.12
+  pass 2 600/896 rule -2.00 abl_brake +0.00 abl_status -1.62 | norule +4.00 add_brake +5.25
+  pass 2 700/896 rule +7.88 abl_brake +7.62 abl_status +8.75 | norule +7.88 add_brake +8.25
+  pass 2 800/896 rule +3.62 abl_brake +3.50 abl_status +3.62 | norule +4.12 add_brake +4.00
+sweep done
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer TokenizersBackend. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this
+  gen 0/150
+  gen 10/150
+=====STEERSUM
+cat: /projectnb/ds598ns/students/ysib/boundary/final/steer_v3_all/summary.md: No such file or directory
+# exit 1 end Thu Dec  3 17:16:50 EST 2026
