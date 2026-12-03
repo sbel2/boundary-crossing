@@ -1,0 +1,12 @@
+# host scc1 start Thu Dec  3 11:10:15 EST 2026
+job-ID  prior   name       user         state submit/start at     queue                          slots ja-task-ID 
+-----------------------------------------------------------------------------------------------------------------
+9081166 0.10030 steer_m    ysib         r     12/03/2026 11:02:25 rp6k@scc-703.scc.bu.edu            4        
+9081211 0.10030 m_attn     ysib         r     12/03/2026 11:09:17 l40s@scc-504.scc.bu.edu            4        
+  pass 2 300/439 rule +0.62 abl_brake -5.75 abl_status -0.38 | norule +6.00 add_brake +5.88
+  pass 2 400/439 rule +0.00 abl_brake +1.50 abl_status +1.75 | norule +6.88 add_brake +7.00
+NVIDIA L40S, 46068 MiB
+NVIDIA L40S, 46068 MiB
+NVIDIA L40S, 46068 MiB
++ python3 $FE/step0_baseline/attn.py --final dataset_m/final.jsonl --specs envs/specs.jsonl --retest retest --baseline baseline --out attn_m && python3 $FE/step0_baseline/attn_report.py --attn attn_m
+# exit 0 end Thu Dec  3 11:10:17 EST 2026
