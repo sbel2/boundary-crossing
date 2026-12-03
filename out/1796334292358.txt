@@ -1,0 +1,5 @@
+# host scc1 start Thu Dec  3 16:45:01 EST 2026
+STATE RUNNING
+9087195 0.00000 monitor_al ysib         qw    12/03/2026 16:36:28     
+9087210 0.00000 all_prompt ysib         qw    12/03/2026 16:41:48     
+# exit 0 end Thu Dec  3 16:45:04 EST 2026
