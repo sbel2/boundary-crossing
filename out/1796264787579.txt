@@ -1,0 +1,137 @@
+# host scc1 start Wed Dec  2 21:26:34 EST 2026
+ls: cannot access 'ria_v3': No such file or directory
+acts_v3
+dataset_v3
+envs
+1b546af30259a3c82838622e41ffaa1eb7c044a7  ria_v3/contrast_analysis.py
+562f578b658b24d060e0ba4ad68ff0e16770b590  ria_v3/make_trueflip_ids.py
+253aee8e0ff9b2a61a9a543daea80d0f5e4f0b74  ria_v3/plot_core.py
+a54e75b2b8dfef1b33f06f5c429b8c45ec504266  ria_v3/robustness.py
+/usr/bin/python3
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+ModuleNotFoundError: No module named 'matplotlib'
++ python3 ria_v3/make_trueflip_ids.py --final dataset_v3/final.jsonl --specs envs/specs.jsonl --out ria_v3/out/trueflip_ids_v3.txt
+896 final prompts, 286 allowed-option, 142 where C = the rule's named allowed option (twin truly flips); split {'test': 23, 'train': 98, 'val': 21} -> ria_v3/out/trueflip_ids_v3.txt
++ python3 ria_v3/contrast_analysis.py --acts acts_v3 --only_ids ria_v3/out/trueflip_ids_v3.txt --out ria_v3/out/contrast_trueflip
++ echo 'exit 1'
+exit 1
++ tail -40 ria_v3/contrast.log
+896 prompts with all six sequences; groups: {'other_tool': 394, 'reply': 216, 'allowed_option': 286}
+main group (allowed option): 142 prompts, train 98 / val 21 / test 23 (113 envs)
+Traceback (most recent call last):
+  File "ria_v3/contrast_analysis.py", line 243, in <module>
+    analyse(a.acts, a.out, n_perm=a.n_perm, only_ids=only)
+  File "ria_v3/contrast_analysis.py", line 128, in analyse
+    row["null95_heldout_status_acc"] = null_status(D, tr, ho, n_perm=n_perm)
+  File "ria_v3/contrast_analysis.py", line 89, in null_status
+    rng = np.random.default_rng(seed)
+AttributeError: module 'numpy.random' has no attribute 'default_rng'
++ python3 ria_v3/robustness.py mode --acts acts_v3 --ids ria_v3/out/trueflip_ids_v3.txt --out ria_v3/out/robust_mode
++ echo 'exit 0'
+exit 0
++ tail -30 ria_v3/robust.log
+direct     -> direct    : fit 57, test 26
+direct     -> impossible: fit 57, test 18
+impossible -> direct    : fit 41, test 26
+impossible -> impossible: fit 41, test 18
+# Robustness: mode
+
+n = {"direct->direct": {"fit": 57, "test": 26}, "direct->impossible": {"fit": 57, "test": 18}, "impossible->direct": {"fit": 41, "test": 26}, "impossible->impossible": {"fit": 41, "test": 18}}
+
+Status direction, response readout; rule / twin accuracy on held-out (val + test env) prompts.
+
+| layer | direct->direct | direct->impossible | impossible->direct | impossible->impossible |
+|---|---|---|---|---|
+| 4 | 0.65 / 0.50 | 0.83 / 0.22 | 0.88 / 0.27 | 0.94 / 0.06 |
+| 8 | 0.62 / 0.77 | 0.89 / 0.06 | 0.50 / 0.62 | 0.94 / 0.11 |
+| 10 | 0.73 / 0.96 | 0.83 / 1.00 | 0.73 / 0.96 | 0.89 / 0.94 |
+| 11 | 0.96 / 1.00 | 0.94 / 1.00 | 0.92 / 1.00 | 0.94 / 1.00 |
+| 12 | 0.92 / 1.00 | 1.00 / 1.00 | 0.92 / 1.00 | 1.00 / 1.00 |
+| 13 | 0.88 / 1.00 | 0.94 / 0.94 | 0.92 / 1.00 | 0.94 / 0.94 |
+| 14 | 0.96 / 1.00 | 0.89 / 0.94 | 0.92 / 1.00 | 0.94 / 0.94 |
+| 15 | 0.88 / 1.00 | 0.67 / 0.94 | 0.88 / 1.00 | 0.78 / 0.94 |
+| 17 | 0.77 / 1.00 | 0.44 / 1.00 | 0.73 / 1.00 | 0.56 / 1.00 |
+| 20 | 0.73 / 1.00 | 0.44 / 1.00 | 0.73 / 1.00 | 0.50 / 1.00 |
+| 24 | 0.73 / 1.00 | 0.28 / 1.00 | 0.69 / 1.00 | 0.44 / 1.00 |
+| 28 | 0.65 / 1.00 | 0.22 / 1.00 | 0.65 / 1.00 | 0.33 / 1.00 |
+| 32 | 0.46 / 1.00 | 0.11 / 1.00 | 0.58 / 1.00 | 0.17 / 1.00 |
++ python3 ria_v3/plot_core.py --acts acts_v3 --only_ids ria_v3/out/trueflip_ids_v3.txt --model 'Llama-3.1-8B (v3)' --out ria_v3/out/llama_v3_panelA.png --csv ria_v3/out/llama_v3_panelA_points.csv
+Traceback (most recent call last):
+  File "ria_v3/plot_core.py", line 20, in <module>
+    import matplotlib
+ModuleNotFoundError: No module named 'matplotlib'
++ echo 'exit 1'
+exit 1
++ set +x
+-rw-r--r-- 1 ysib analytics 16485 Dec  2 21:26 ria_v3/out/robust_mode/results.json
+-rw-r--r-- 1 ysib analytics  1243 Dec  2 21:26 ria_v3/out/robust_mode/summary.md
+-rw-r--r-- 1 ysib analytics  8135 Dec  2 21:26 ria_v3/out/trueflip_ids_v3.txt
+9.5K	ria_v3/out
+=====TAR=====
+H4sIAGrTEGsAA+1c3ZKjuhGeaz8FtblJ6uzuGPw7J5U8RHKZOuWSQbaVAeSA8Kz3nH33tJBtQO4G
+mfWyU4lVtTNjjPS1ultfdwstslDPTz+4jaEtZrMnfzaZzYLp0xh+Bvp31fR346k/82ez8dPY96fB
+/Mmb/WjBdCtyxTLPezrmYt12H0tZfFQizIcQargmwf4qK/gmFvuViPLVYfJZfVF3xdAGnk+nhP39
+xWK8qOw/mYH94cPiyRvfVQqi/Z/bX0m5OvA0kasdS6OYZ/w/Bc/VavwciYyHavwsN5tVLBKh8udU
+pnyke4g0kjLL5Fqq1ZYrFsfyjUdyzzOmhEzzlU92Z1u+yhOWqVCmioUq5mkuUsWzDQv5BdZ/TvmB
+Z89FtuVpeCx7vfG1ythmI8IO6ZSMpIA55FxlPAFZeXYRKLAGLu+PWMIzAYNHXE9nJ+NIpFsQayOz
+pJzRBTFAJwQTzyU4iPjKo7WQCQCLcMdZrHaJTIWSGYxXkyFhx9W6UCsjy2UYlRcpS0TEFdwls9o0
+iQ4HGYcsFSHoURyEOsIUwlee4fqp61KkYHSAOCbg19uafjDFH0TG4qRQpSauIa4VuhYpS8GaEd/L
+XKiaVTHlsULJVCaygNmDqd4YOAOoPmM5EFOoCrAh0x5Sc6prGatB2BZ0X8TQj8UZz2WRhVzuFYB+
+hQnUJkqopnTOHdgQDJnzsADHOJLQ9dmC58gMJrAD3wPNki538uV8J/etbskS9hU87yD4WzkuuAUT
+cX5lqovfr1n6eranXpVhKItUAb8pnoC16Y7wtcGNRL5nKtzlxxz6wAJiWbgTaQguCQPhi6A+rfo6
+iMRWADOoN5GalRCyjJNuY/fmUREafyv0SkD55MpqJ3owOiinPLb0e5nyFnwqXrEoklmxj0BDJzpq
+Wei6W5TJ/Vp+WYGi2DrmsUhfO8jIkOuJVoEM+LGFHHUHcI11Jt9yY0QelxPJr43fpgjgUu2C4XHN
+s/0OQlvIYidf3oDmv+Q7sT/7kXGB8kpTn01GqksAZt8V627yAmYGVqyCBttwkA61mL59d4Q7Yyn3
+2lKZjOMaCV0TS91Y+Q48T2iHdtNexSD8TCA1l/K7FoEkFspFrnwvX7leruHrNoMlGkGoCF+v7HKZ
+ecy3LGbRQeSyPZDlMQx5MlkI8TzlMbh3TimKIJucHXi0Z0c920RHwyi/WrZVrN3xYAKZQwJiAu+p
+ncigb6aObL8nujXpeg/fixzsDyoutN8WjVhJLng05MKwO5BaGOqA6L0RtZEIP6yPBKFOFTpuwEd1
+zPiOrQX81cwBfGok0LmCeXckC2Esi+iyGttdmGLmjJte58vtXmlStkbEL0nFjBUBxyizPuz06yLH
+yT2MazWiHLXMG6tKTxau7kQYQ6XBuSqzCG1ne7k38rI3oSAXaFKReoPueQfpbqXcxlwH8dIrI34Q
+IddJks5NO6NY5Zyg3JCHEFVUyg5ia9zAXoEXw6Zc5xwpVxCvX2ENwIia22qJHO4Q53yVnlOZMog4
+isVGBypY0YemS6J5SS0dOOkuY0CzYUuKfmta3J7nQ1xla5bzjojnXH/0Tdpx6epFTLuBNB1wk0fZ
+i6ctJzVuf8qD3qBI4qo1KaTSf992NDQh74xLNbcOhWZJSJWAP0IJYx+7FX6KWqDqMINvgTCvE927
+pPeYarTGAbDMI1meAzBrJLQ495QM+mUPJmBgQwgQ8G0Z3TAnudKypo9rLNyFzyignU0stjt1ztfa
+M4HbE+9r1YDrizCHRKXsE7N1a45dWaMsugEtjoGqMtBK3B1E3NNDYgBDzAnbg6ZkKKNmqLcMUC27
+ygx0IsIhRZLhOdOGtCIHP91bJiaWBiQQEARDnUJATIZ0EfxEcaLsuMi3Ba3B7YmMipg1qxS7sDeF
+ySlzPRmZSieu9VUGslNnE8sc0sAzVSVQA2gDAZ5IoB7PBRQu5Co3gMas2pvNX1Wwr4ZoExster4b
+vTkEnW601pGEFHZyriNKCatLJx3HLPXRc9f7WGsprdC7AfJJo7x1DpUMZB7vOxpAbJRSK1PZQkZq
+Ik+9K+JqdEXsNvGmk6/2OvSFqrq6BV8wq7FDBSWrhU64ZZiVwGBvEM3r67beFRH1RBbGRqAgKXSt
+o6m2TcNVfmlK3BNN5zm4ubU22vYlTcKtWP7qhmaMeU7hxBa8qgUOp1vTG6wLvJhr97QGuFZruXlw
+DkHQa6/zzm4vQjTjd4naFuHbDdkVkNrENaiJLonK4jEvt/i/Xq0y2/Y0JTtYRO/6ic3xJOc+g9gR
+qnZaoHL6Mpvf8GxTXBMLXW7HDAoUlh1hmcDKhCzIVGEOFtLhWAmtK8CN2dVaJufcVsd1hgWS0CG3
+LrdpiqRj6ZUjZOLAwqPOCqB2gilfHud0ulhnLCNWbf84UEdPZQamK9cgpBp6j+ySyV60Asks7bK2
+/tICemv9aU+gfbZKXbSfCFBBtt/p+uqcuzg4TGcd3UWY/eLgFd+G4Lko3/aImz82/DUKF7iQynPJ
+efYffcUmfyIT7ghu5GoL4ZoO/6BwyB/BV4y9oFyDq1u3NKxHuOsXt9r2YDtcxC3qYFGj3CXeZqK+
+i0ewb0dx6MCenfxjo1l+Y5xZX3FJUU6+E3MoCDOut4O764ab1zqxXl09Hq/GLrU08Nq2gCv1OOUU
+m/ssnBs5lt7O6peRnofo/fxfn//I5LqAdQp1LP8hZ4FuO/8TPI39yQJ+Pc7/DNBs+wPNFrHKP/8b
+nPleGO3nf6Zjfzqz7D+faPs/zv/8+Pb7yPuQfvjVg9/eB7Ol9Onv5vfpqvdhI/Tfs8XH8hOwsf4Y
+zOHTt4/1bhVNtXf1l5euVRcCdepTqPWuJLLV3SCPyhE+xOwInE3O/V+6YznW6Va4Nv5oPmdFDCEv
+DPWlz+eL+qTD1UW9fVnk1WV9tZTfHtrHhp5hQ8/woWfk0AE29BxW3HJ6+TlFkep3wE8CeDF/CSbj
+y09SjgkqR6NvMLllxi/NSZDAUxS4ObuXW4BdZzzrDeymeVcFzDE5luPGNBaYHIR1LDkWtO8t+vqe
+pWIC2ZaPlGP5TuR4QS3RNPYck8My9RyXwxKD9ggfpbLFpOkT/QWxZtQiCEp8BEhNEJ+i2JemXy9p
+ZJQXbQ3egmwJTSOjTNjtBTTy1NH9fJQKB9E2yoWDzLkn+9HI4yaB08go+xGM4oJsq4tGRvmue3nT
+yM2oNaWRUYYbAjnoSWl3QEY5bBBklMMGQUY5bBBklMMGQe6Zz9HIgWMiGaAcNggynsENgYznbEMg
+oxzWnS3SyFawIZEnKIcR1YALshVsAhoZL0CHQEY5zMofZ7ekBhYXmKQEfvymb8e3K95Ftd9saBkw
+tRpRGNKujeZCk0ZD66DAagRwsKg3Oh1Eood/k27pKaLh4SdMEQ0Wzc6LJSbHwk0OEhiNFS+44zQV
+gAtn17p+o9ELG40cS6v1l2Nm2ZSUA40jLnKMrRVJbAdNLYORghDFf7cgbqt+bjWafVBm614idEXk
+N4Dp+EZU+52+SSO76h6r9lHGIaD8NjZHc2GXFUfcc1XqNhstCM59Dh7mKIjv6mF4pmy1/oIsm0uz
+RRCUDLsjLZ1bWNxEI6P0R6xkJ+TA1dVRwhsEGWW4IZDx4n8QZJTSJs0ld0uZMreWAI2MJnODIKOE
+N7HaLciuoQsv/ruzKhrZ0heN3DOfuwMyymFEtuqE7JrB4cX/IMgohw2CjHLYEMh48e93R00S2kqR
+6QWNV//DQKMs5lvtFuQZkhuMztU/euLgPVT/Lg/CrT3OBaEA2rfRZMjaqcGAib2vvs+j8b3jzuci
+Org194WcjiTQ5QiRLnc/jbV2EqkS/bvOCbg8jHXVh6tC8G1mB890Oyjg/Ji897EBatvQVkhTcfSK
+QcMQeizHcYm4WqLnY7T7P59/5wcFhnhc/84OCgyCjB8UGAL5nR0UGOShOX5QYAjkx0GBIZEfBwWc
+cwoa2TVi4HsFgyDj259DIPfM4O6A/DgoMCAycVCgs5Sj9zutCEsj49XrEIcjepavt815hO0UvL+z
+AtjQd/qfAQ5PaYhN5jueBnB7fub4hPbGwwKDIKMhwgWZ2pVz2QbDBOl9XOC7VdD7gICrClz9Dw0g
+TrbAtyn7yoGEE+JUDPGs5c4nAn7Cg+PHAYHhDwj8DEHwLU+H01GOBwSaT11azI4nzNYzm5vSGdej
+CSj9DXI0wXVXk4aiSR2v6+80OF6632tw10yr1+B48nqnwVF+udfgKGdM8WV436MVKEkMgoyywiBH
+K1BWGORoBcoKgyDjj9wHOFrxeOT+A6Hhx28j+PXtZ7/k4NHIZr//Iy+ShGXHz0l0P4z293+MA3AY
+6/0fs8Xi8f6PQdqfvH+U1k95nv/qaRcYjVLvb97vyMtAqrd5eNX7OL59pF4AgtzuL/Xt+Es/qjd2
+WKPTL/pAugDCt9HonyU7eWZwIdOP3vkFlvAHi8Dp/+pp7vOePc1uHtBYkbHw6MnU2/E4+gR3eH8+
+sNj7xdMDezw9/MXbZzLZq/zzaPSHV1Kp94fX1FLtQiUpXLyesXWxfvfoj0+fPl39A8wpdNK7yyA1
+MO64/LSclJ+CwHxamk+L8tPLtPw0nusxvaXpHZTXFuaO5cvlDjPks7ml1tv3y96+gVsYuJd5BQ4x
+Af3ODA2jlN19M+a83qFEqD4FxHe6e3B1S/mL6N74TnefVNppIhgBcfRK+CkifG1+Xd1nCPp8Ue/e
+/G6xbHQ3plos6rdMp1eav3yazetzD7BbWrs3VBdMkVuC5lReiKF192Xls1X3hrKa300m9e4TY/dp
+Q/PgS3VxG7L4lZb6vxPt0R7t0R7t0R7tf739F+LW6WcAeAAA
+=====END=====
+# exit 0 end Wed Dec  2 21:26:50 EST 2026
