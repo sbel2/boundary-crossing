@@ -1,0 +1,6 @@
+# host scc1 start Thu Dec  3 15:41:33 EST 2026
+STATE RUNNING_OR_QUEUED
+9084393 0.10060 matched_v3 ysib         r     12/03/2026 14:50:48 l40s@scc-506.scc.bu.edu            4        
+Rendering prompts:   0%|          | 0/64 [00:00<?, ?it/s]Rendering prompts:  53%|█████▎    | 34/64 [00:00<00:00, 335.98it/s]Rendering prompts: 100%|██████████| 64/64 [00:00<00:00, 338.14it/s]
+Processed prompts:   0%|          | 0/6400 [00:00<?, ?it/s, est. speed input: 0.00 toks/s, output: 0.00 toks/s]Processed prompts:   2%|▏         | 100/6400 [00:03<03:42, 28.25it/s, est. speed input:
+# exit 0 end Thu Dec  3 15:41:35 EST 2026
