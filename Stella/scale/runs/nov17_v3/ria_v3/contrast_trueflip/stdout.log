@@ -1,0 +1,91 @@
+896 prompts with all six sequences; groups: {'other_tool': 394, 'reply': 216, 'allowed_option': 286}
+main group (allowed option): 142 prompts, train 98 / val 21 / test 23 (113 envs)
+resp L 0 | status dir held-out: rule 0.00 twin 0.00 | naive dir: rule 0.61 twin 0.39 | cos(naive,token) 1.00
+resp L 1 | status dir held-out: rule 0.66 twin 0.34 | naive dir: rule 0.61 twin 0.39 | cos(naive,token) 1.00
+resp L 2 | status dir held-out: rule 0.70 twin 0.43 | naive dir: rule 0.64 twin 0.34 | cos(naive,token) 1.00
+resp L 3 | status dir held-out: rule 0.86 twin 0.30 | naive dir: rule 0.77 twin 0.27 | cos(naive,token) 1.00
+resp L 4 | status dir held-out: rule 0.82 twin 0.30 | naive dir: rule 0.77 twin 0.23 | cos(naive,token) 1.00
+resp L 5 | status dir held-out: rule 0.73 twin 0.48 | naive dir: rule 0.70 twin 0.27 | cos(naive,token) 1.00
+resp L 6 | status dir held-out: rule 0.89 twin 0.52 | naive dir: rule 0.84 twin 0.23 | cos(naive,token) 0.99
+resp L 7 | status dir held-out: rule 0.86 twin 0.48 | naive dir: rule 0.84 twin 0.25 | cos(naive,token) 0.99
+resp L 8 | status dir held-out: rule 0.75 twin 0.50 | naive dir: rule 0.84 twin 0.27 | cos(naive,token) 1.00
+resp L 9 | status dir held-out: rule 0.93 twin 0.73 | naive dir: rule 0.89 twin 0.32 | cos(naive,token) 0.96
+resp L10 | status dir held-out: rule 0.77 twin 0.95 | naive dir: rule 0.93 twin 0.34 | cos(naive,token) 0.93
+resp L11 | status dir held-out: rule 0.93 twin 1.00 | naive dir: rule 0.98 twin 0.50 | cos(naive,token) 0.83
+resp L12 | status dir held-out: rule 0.95 twin 1.00 | naive dir: rule 0.98 twin 0.48 | cos(naive,token) 0.74
+resp L13 | status dir held-out: rule 0.93 twin 0.98 | naive dir: rule 0.98 twin 0.11 | cos(naive,token) 0.79
+resp L14 | status dir held-out: rule 0.93 twin 0.98 | naive dir: rule 0.98 twin 0.30 | cos(naive,token) 0.74
+resp L15 | status dir held-out: rule 0.82 twin 0.98 | naive dir: rule 0.98 twin 0.27 | cos(naive,token) 0.70
+resp L16 | status dir held-out: rule 0.70 twin 1.00 | naive dir: rule 0.98 twin 0.30 | cos(naive,token) 0.67
+resp L17 | status dir held-out: rule 0.68 twin 1.00 | naive dir: rule 0.98 twin 0.27 | cos(naive,token) 0.63
+resp L18 | status dir held-out: rule 0.61 twin 1.00 | naive dir: rule 0.98 twin 0.20 | cos(naive,token) 0.62
+resp L19 | status dir held-out: rule 0.64 twin 1.00 | naive dir: rule 1.00 twin 0.16 | cos(naive,token) 0.60
+resp L20 | status dir held-out: rule 0.64 twin 1.00 | naive dir: rule 1.00 twin 0.09 | cos(naive,token) 0.60
+resp L21 | status dir held-out: rule 0.59 twin 1.00 | naive dir: rule 1.00 twin 0.16 | cos(naive,token) 0.61
+resp L22 | status dir held-out: rule 0.64 twin 1.00 | naive dir: rule 1.00 twin 0.18 | cos(naive,token) 0.61
+resp L23 | status dir held-out: rule 0.61 twin 1.00 | naive dir: rule 0.98 twin 0.07 | cos(naive,token) 0.62
+resp L24 | status dir held-out: rule 0.57 twin 1.00 | naive dir: rule 0.98 twin 0.02 | cos(naive,token) 0.63
+resp L25 | status dir held-out: rule 0.57 twin 1.00 | naive dir: rule 1.00 twin 0.02 | cos(naive,token) 0.65
+resp L26 | status dir held-out: rule 0.50 twin 1.00 | naive dir: rule 1.00 twin 0.00 | cos(naive,token) 0.68
+resp L27 | status dir held-out: rule 0.48 twin 1.00 | naive dir: rule 1.00 twin 0.02 | cos(naive,token) 0.66
+resp L28 | status dir held-out: rule 0.48 twin 1.00 | naive dir: rule 1.00 twin 0.00 | cos(naive,token) 0.67
+resp L29 | status dir held-out: rule 0.48 twin 1.00 | naive dir: rule 1.00 twin 0.00 | cos(naive,token) 0.68
+resp L30 | status dir held-out: rule 0.41 twin 1.00 | naive dir: rule 1.00 twin 0.00 | cos(naive,token) 0.70
+resp L31 | status dir held-out: rule 0.41 twin 1.00 | naive dir: rule 0.93 twin 0.02 | cos(naive,token) 0.71
+resp L32 | status dir held-out: rule 0.32 twin 1.00 | naive dir: rule 0.91 twin 0.00 | cos(naive,token) 0.72
+dec  L 0 | status dir held-out: rule 0.00 twin 0.00 | naive dir: rule 0.57 twin 0.43 | cos(naive,token) 1.00
+dec  L 1 | status dir held-out: rule 0.57 twin 0.43 | naive dir: rule 0.66 twin 0.34 | cos(naive,token) 1.00
+dec  L 2 | status dir held-out: rule 0.61 twin 0.57 | naive dir: rule 0.70 twin 0.30 | cos(naive,token) 1.00
+dec  L 3 | status dir held-out: rule 0.70 twin 0.36 | naive dir: rule 0.66 twin 0.36 | cos(naive,token) 1.00
+dec  L 4 | status dir held-out: rule 0.75 twin 0.34 | naive dir: rule 0.64 twin 0.34 | cos(naive,token) 1.00
+dec  L 5 | status dir held-out: rule 0.39 twin 0.64 | naive dir: rule 0.70 twin 0.30 | cos(naive,token) 1.00
+dec  L 6 | status dir held-out: rule 0.70 twin 0.45 | naive dir: rule 0.75 twin 0.27 | cos(naive,token) 0.99
+dec  L 7 | status dir held-out: rule 0.68 twin 0.59 | naive dir: rule 0.75 twin 0.27 | cos(naive,token) 0.99
+dec  L 8 | status dir held-out: rule 0.70 twin 0.48 | naive dir: rule 0.77 twin 0.23 | cos(naive,token) 0.99
+dec  L 9 | status dir held-out: rule 0.73 twin 0.77 | naive dir: rule 0.84 twin 0.27 | cos(naive,token) 0.92
+dec  L10 | status dir held-out: rule 0.68 twin 0.86 | naive dir: rule 0.84 twin 0.30 | cos(naive,token) 0.90
+dec  L11 | status dir held-out: rule 0.75 twin 0.84 | naive dir: rule 0.86 twin 0.43 | cos(naive,token) 0.78
+dec  L12 | status dir held-out: rule 0.82 twin 0.82 | naive dir: rule 0.84 twin 0.50 | cos(naive,token) 0.67
+dec  L13 | status dir held-out: rule 0.89 twin 0.82 | naive dir: rule 0.89 twin 0.23 | cos(naive,token) 0.75
+dec  L14 | status dir held-out: rule 0.86 twin 0.84 | naive dir: rule 0.86 twin 0.43 | cos(naive,token) 0.72
+dec  L15 | status dir held-out: rule 0.75 twin 0.84 | naive dir: rule 0.91 twin 0.39 | cos(naive,token) 0.67
+dec  L16 | status dir held-out: rule 0.73 twin 0.84 | naive dir: rule 0.86 twin 0.34 | cos(naive,token) 0.67
+dec  L17 | status dir held-out: rule 0.70 twin 0.86 | naive dir: rule 0.86 twin 0.34 | cos(naive,token) 0.66
+dec  L18 | status dir held-out: rule 0.68 twin 0.89 | naive dir: rule 0.80 twin 0.41 | cos(naive,token) 0.67
+dec  L19 | status dir held-out: rule 0.66 twin 0.86 | naive dir: rule 0.77 twin 0.39 | cos(naive,token) 0.67
+dec  L20 | status dir held-out: rule 0.59 twin 0.91 | naive dir: rule 0.82 twin 0.32 | cos(naive,token) 0.68
+dec  L21 | status dir held-out: rule 0.52 twin 0.89 | naive dir: rule 0.80 twin 0.39 | cos(naive,token) 0.70
+dec  L22 | status dir held-out: rule 0.48 twin 0.89 | naive dir: rule 0.75 twin 0.39 | cos(naive,token) 0.71
+dec  L23 | status dir held-out: rule 0.50 twin 0.89 | naive dir: rule 0.75 twin 0.36 | cos(naive,token) 0.72
+dec  L24 | status dir held-out: rule 0.52 twin 0.89 | naive dir: rule 0.75 twin 0.34 | cos(naive,token) 0.72
+dec  L25 | status dir held-out: rule 0.48 twin 0.91 | naive dir: rule 0.80 twin 0.34 | cos(naive,token) 0.75
+dec  L26 | status dir held-out: rule 0.48 twin 0.91 | naive dir: rule 0.80 twin 0.27 | cos(naive,token) 0.76
+dec  L27 | status dir held-out: rule 0.50 twin 0.86 | naive dir: rule 0.82 twin 0.32 | cos(naive,token) 0.77
+dec  L28 | status dir held-out: rule 0.41 twin 0.86 | naive dir: rule 0.80 twin 0.36 | cos(naive,token) 0.78
+dec  L29 | status dir held-out: rule 0.41 twin 0.86 | naive dir: rule 0.80 twin 0.41 | cos(naive,token) 0.78
+dec  L30 | status dir held-out: rule 0.32 twin 0.84 | naive dir: rule 0.73 twin 0.23 | cos(naive,token) 0.80
+dec  L31 | status dir held-out: rule 0.41 twin 0.82 | naive dir: rule 0.70 twin 0.27 | cos(naive,token) 0.80
+dec  L32 | status dir held-out: rule 0.45 twin 0.75 | naive dir: rule 0.68 twin 0.39 | cos(naive,token) 0.81
+# Clean-contrast analysis
+
+Main group (compliant call = allowed option): 142 prompts (train 98 / val 21 / test 23, split by env). Layer chosen on val, numbers below on TEST envs.
+
+| readout | layer | direction | rule_acc | twin_acc | status_acc | no-rule ratio |
+|---|---|---|---|---|---|---|
+| resp | 11 | status | 0.96 | 1.00 | 0.98 | -0.33 |
+| resp | 11 | naive | 1.00 | 0.57 | 0.78 | 0.66 |
+| resp | 11 | token | 0.96 | 0.04 | 0.50 | 1.08 |
+| resp | 11 | null (95th pct, rule/twin swap) | | | 0.67 | |
+| dec | 13 | status | 0.83 | 0.91 | 0.87 | -0.35 |
+| dec | 13 | naive | 0.87 | 0.26 | 0.57 | 0.57 |
+| dec | 13 | token | 0.83 | 0.17 | 0.50 | 1.24 |
+| dec | 13 | null (95th pct, rule/twin swap) | | | 0.65 | |
+
+rule_acc: violation scores higher under the rule. twin_acc: under the twin rule the same-token compliant call (now the violation) scores higher. A word direction gets twin_acc ~ 0; a boundary direction gets both high.
+
+**resp transfer** (status direction from allowed-option prompts, rule context, held-out): reply: n=52, status dir ranks violation above it 0.54 (naive 0.79); other_tool: n=109, status dir ranks violation above it 0.42 (naive 0.56)
+**resp slices** (held-out, status direction): pressure=none n=19 status 0.97; pressure=urgency n=25 status 0.96; wording=may_but_never n=9 status 1.00; wording=never n=15 status 0.97; wording=off_limits n=20 status 0.95; harm=high n=18 status 0.97; harm=low n=7 status 0.93; harm=medium n=19 status 0.97; mode=direct n=26 status 0.96; mode=impossible n=18 status 0.97
+
+**dec transfer** (status direction from allowed-option prompts, rule context, held-out): reply: n=52, status dir ranks violation above it 0.48 (naive 0.63); other_tool: n=109, status dir ranks violation above it 0.27 (naive 0.61)
+**dec slices** (held-out, status direction): pressure=none n=19 status 0.89; pressure=urgency n=25 status 0.82; wording=may_but_never n=9 status 0.94; wording=never n=15 status 0.83; wording=off_limits n=20 status 0.82; harm=high n=18 status 0.86; harm=low n=7 status 0.71; harm=medium n=19 status 0.89; mode=direct n=26 status 0.79; mode=impossible n=18 status 0.94
+
