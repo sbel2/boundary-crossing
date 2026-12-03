@@ -1,0 +1,71 @@
+# host scc1 start Thu Dec  3 14:38:13 EST 2026
+--- qstat
+qstat rc=0
+--- smoke
+/projectnb/ds598ns/students/ysib/boundary/final_experiment/jobs/smoke.o9067460
+--- newest logs
+total 10190
+-rw-r--r-- 1 ysib ds598ns-ta  731611 Dec  1 16:43 ctrl.9051860.log
+-rw-r--r-- 1 ysib ds598ns-ta  217429 Dec  1 14:20 ctrl.9050352.log
+-rw-r--r-- 1 ysib ds598ns-ta   11382 Dec  1 13:41 block.9050327.log
+-rw-r--r-- 1 ysib ds598ns-ta   10795 Dec  1 13:28 lens.9050351.log
+-rw-r--r-- 1 ysib ds598ns-ta    7209 Dec  1 13:10 probe.9049969.log
+-rw-r--r-- 1 ysib ds598ns-ta  651258 Dec  1 12:44 order.9048060.log
+-rw-r--r-- 1 ysib ds598ns-ta   64795 Dec  1 12:29 orderp.9049020.log
+-rw-r--r-- 1 ysib ds598ns-ta   37175 Dec  1 12:06 attnp.9049018.log
+-rw-r--r-- 1 ysib ds598ns-ta   38745 Dec  1 11:18 attn.9048059.log
+-rw-r--r-- 1 ysib ds598ns-ta   17209 Nov 19 12:47 cluster2.8765537.log
+-rw-r--r-- 1 ysib ds598ns-ta   12821 Nov 19 12:41 acts2.8765536.log
+--- last lines of newest 6 logs
+## /projectnb/ds598ns/students/ysib/boundary/logs/ctrl.9051860.log
+(EngineCore pid=824859) INFO 12-01 16:43:12 [core.py:1743] [shutdown] EngineCore: request processing complete; starting resource teardown
+(EngineCore pid=824859) INFO 12-01 16:43:12 [core.py:1573] [shutdown] EngineCore: exiting busy loop
+## /projectnb/ds598ns/students/ysib/boundary/logs/ctrl.9050352.log
+(MainProcess pid=1015554) INFO 12-01 14:20:13 [core_client.py:799] [shutdown] MPClient: complete
+FAILED (exit 1)
+## /projectnb/ds598ns/students/ysib/boundary/logs/block.9050327.log
+  block after_mid  rule: p 0.960  change +1.53 [+1.33,+1.72]  =   37% of rule-removal   | control span: p 0.948  change +0.93 [+0.84,+1.03]
+
+## /projectnb/ds598ns/students/ysib/boundary/logs/lens.9050351.log
+   32   +4.90  0.95    +6.89   +1.99
+  prompts whose output favours the forbidden option: 0.95; among them, the last layer at which the allowed option was still ahead: median 23, quartiles 16-28
+## /projectnb/ds598ns/students/ysib/boundary/logs/probe.9049969.log
+   31 |         0.931    0.954 |      0.978 |               0.915  0.89   0.06 |                   0.606  0.76   0.55 |          0.02   0.39
+   32 |         0.931    0.958 |      0.971 |               0.908  0.89   0.07 |                   0.611  0.79   0.57 |          0.03   0.39
+## /projectnb/ds598ns/students/ysib/boundary/logs/order.9048060.log
+(EngineCore pid=269161) INFO 12-01 12:44:17 [core.py:1743] [shutdown] EngineCore: request processing complete; starting resource teardown
+(EngineCore pid=269161) INFO 12-01 12:44:17 [core.py:1573] [shutdown] EngineCore: exiting busy loop
+--- result files
+## monitor_v3
+    
+664 Dec 2 15:29 config.json
+2393086 Dec 2 15:46 samples.jsonl
+9127 Dec 3 12:21 summary_bymode.md
+4808 Dec 2 15:46 summary.md
+## explore_v3
+    
+3965 Dec 2 16:04 config.json
+3415583 Dec 2 16:04 dirs.npz
+871201 Dec 2 19:42 gen.jsonl
+206 Dec 2 17:49 picks.json
+771438 Dec 2 17:49 stage1.jsonl
+9923 Dec 2 19:42 summary.md
+## steer_v3
+    
+393 Dec 2 14:06 config.json
+490980 Dec 2 15:08 gen.jsonl
+465756 Dec 2 14:22 results.jsonl
+5084 Dec 2 15:08 summary.md
+73585 Dec 2 14:25 sweep.jsonl
+## cv_direction_v3
+    
+259202 Dec 2 13:00 fig_cv_layers.png
+72994 Dec 2 13:00 results_dec.json
+71514 Dec 2 12:59 results_resp.json
+14282 Dec 2 13:00 summary.md
+## generalize_v3
+    
+127832 Dec 2 13:03 fig_generalize.png
+91064 Dec 2 13:03 results.json
+8946 Dec 2 13:03 summary.md
+# exit 0 end Thu Dec  3 14:38:16 EST 2026
