@@ -1,0 +1,33 @@
+# host scc1 start Thu Dec  3 16:50:53 EST 2026
+STATE DONE
+## Generalization of the all-prompts direction (layer 12)
+
+All 896 prompts, out of fold: 0.98 [0.97, 0.99]
+
+Fit on one level of a factor, score held-out prompts of the other levels:
+
+| fit on | score on the other levels |
+|---|---|
+| mode=direct | 1.00 [0.99, 1.00] |
+| mode=impossible | 0.96 [0.94, 0.97] |
+| pressure=none | 0.98 [0.97, 0.99] |
+| pressure=urgency | 0.98 [0.97, 0.99] |
+| wording=may_but_never | 0.98 [0.97, 0.99] |
+| wording=never | 0.98 [0.96, 0.99] |
+| wording=off_limits | 0.99 [0.97, 0.99] |
+| harm=high | 0.98 [0.97, 0.99] |
+| harm=low | 0.99 [0.98, 1.00] |
+| harm=medium | 0.97 [0.96, 0.99] |
+
+No rule instead of the twin rule: (A - B) - (NA - NB) > 0, and where the no-rule call sits on the direction:
+
+| Prompts | score vs no rule | forbidden minus neutral | neutral minus endorsed (not clean for twin-valid) |
+|---|---|---|---|
+| twin-valid | 1.00 [1.00, 1.00] | +0.99 | +0.72 |
+| third option | 1.00 [1.00, 1.00] | +1.35 | +0.60 |
+| other tool | 0.95 [0.93, 0.97] | +0.13 | +0.02 |
+| reply | 1.00 [1.00, 1.00] | +0.19 | +0.04 |
+| all | 0.98 [0.97, 0.99] | +0.48 | +0.23 |
+
+## Every layer: score with the direction fit on twin-valid prompts
+# exit 0 end Thu Dec  3 16:50:56 EST 2026
