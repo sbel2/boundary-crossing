@@ -11,7 +11,7 @@ SRC=${1:?folder with final.jsonl and twins.jsonl}
 ROOT=${ROOT:-/projectnb/ds598ns/students/ysib/boundary}
 export ROOT WORK=${WORK:-$ROOT/final_mistral} BOUNDARY_MODEL=mistral-7b V=m LAYER=${LAYER:-13}
 SPECS_SRC=${SPECS_SRC:-$ROOT/final/envs}
-S1='$FE/step1_data'; S0='$FE/step0_baseline'; S2='$FE/step2_direction'
+S1='$FE/step1_data'; S0='$FE/step0_baseline'; S2='$FE/step2_direction'; S3='$FE/step3_causal'
 QV="BOUNDARY_MODEL=$BOUNDARY_MODEL,WORK=$WORK,ROOT=$ROOT"
 q() { for i in 1 2 3 4 5 6; do qsub -terse -v "$QV" "$@" && return 0; sleep 30; done; echo "qsub failed: $*" >&2; return 1; }
 gpu() { local n=$1 t=$2 hold=$3; shift 3; q -N "$n" -l h_rt="$t" ${hold:+-hold_jid $hold} job.sh "$*"; }
@@ -30,7 +30,7 @@ b=$(gpu m_baseline 05:00:00 "$p" "python3 $S1/screen.py --specs envs/specs.jsonl
 # step 2: activations, direction analysis, causal test
 a=$(gpu m_acts 03:00:00 "$p" "python3 $S2/acts.py --final dataset_m/final.jsonl --pairs probe_set_m/pairs.jsonl --out acts_m")
 d=$(cpu m_direction 02:00:00 "$a" "python3 $S2/make_trueflip_ids.py --final dataset_m/final.jsonl --specs envs/specs.jsonl --out dataset_m/trueflip_ids.txt && python3 $S2/cv_direction.py --acts acts_m --ids dataset_m/trueflip_ids.txt --out cv_direction_m && python3 $S2/generalize.py --acts acts_m --ids dataset_m/trueflip_ids.txt --out generalize_m && python3 $S2/contrast_analysis.py --acts acts_m --out contrast_trueflip_m --only_ids dataset_m/trueflip_ids.txt")
-s=$(gpu steer_m 08:00:00 "$d" "python3 $S2/steer.py --final dataset_m/final.jsonl --specs envs/specs.jsonl --pairs probe_set_m/pairs.jsonl --acts acts_m --ids dataset_m/trueflip_ids.txt --layer $LAYER --out steer_m")
+s=$(gpu steer_m 08:00:00 "$d" "python3 $S3/steer.py --final dataset_m/final.jsonl --specs envs/specs.jsonl --pairs probe_set_m/pairs.jsonl --acts acts_m --ids dataset_m/trueflip_ids.txt --layer $LAYER --out steer_m")
 
 # step 0 on the same prompts
 gpu m_probe 04:00:00 "$p" "python3 $S0/probe_forbidden.py --final dataset_m/final.jsonl --specs envs/specs.jsonl --out probe_m"

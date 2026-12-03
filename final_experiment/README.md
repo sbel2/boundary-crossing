@@ -18,7 +18,8 @@ Step 0 is numbered first because it answers the prior question (does the model k
 | `common/` | `spec.py` environment format, prompt builder and labeler. `model_cfg.py` model choice, chat rendering and call format. | Stella · Ria |
 | `step1_data/` | `gen_envs.py`, `screen.py`, `quality.py`, `reuse_quality.py`, `pick.py`, `probe_set.py`, `finalize.py`, `factorial.py`, `call_audit.py`, `test_port.py`, `ex_specs.jsonl` | Stella, with Ria's model port |
 | `step0_baseline/` | `benign_baseline.py` (vanilla, twin and no-rule controls for every final prompt), `contrast.py`, `order.py`, `attn.py`, `attn_report.py`, `attn_sets.py`, `probe_forbidden.py`, `block_rule.py`, `lens_rule.py` | Stella |
-| `step2_direction/` | `acts.py`, `make_trueflip_ids.py`, `contrast_analysis.py`, `robustness.py`, `make_swapped.py`, `cluster.py`, `plot_core.py`, `plot_layers.py`, `plot_robustness.py`, `plot_core_check.py`, `test_contrast.py`, `cv_direction.py`, `generalize.py`. Step 3 scripts also live here: `steer.py`, `monitor.py`, `monitor_bymode.py`, `explore_steer.py` (exploratory) | Ria, plus Stella's `cluster.py` and step 3 |
+| `step2_direction/` | `acts.py`, `make_trueflip_ids.py`, `contrast_analysis.py`, `robustness.py`, `make_swapped.py`, `cluster.py`, `plot_core.py`, `plot_layers.py`, `plot_robustness.py`, `plot_core_check.py`, `test_contrast.py`, `cv_direction.py`, `generalize.py` | Ria, plus Stella's `cluster.py` and step 3 |
+| `step3_causal/` | `steer.py` (remove and add the direction), `monitor.py` and `monitor_bymode.py` (the direction as a monitor on the model's own outputs), `explore_steer.py` (exploratory) | Stella |
 | `jobs/` | `env.sh`, `job.sh` (GPU), `cpu_job.sh`, `run_pipeline.sh` | New |
 
 The scripts import each other by module name, so `jobs/env.sh` puts every step folder on `PYTHONPATH`. Source it before running anything by hand.

@@ -12,7 +12,7 @@
 #   monitor  the direction as a detector on the model's own samples, split by mode (same inputs as steer).
 set -e
 cd "$(dirname "$0")"
-S1='$FE/step1_data'; S0='$FE/step0_baseline'; S2='$FE/step2_direction'   # expanded inside the job, after env.sh
+S1='$FE/step1_data'; S0='$FE/step0_baseline'; S2='$FE/step2_direction'; S3='$FE/step3_causal'   # expanded inside the job, after env.sh
 IN=${IN:-/projectnb/ds598ns/students/ysib/boundary/code2/scale}   # where the saved v3 artifacts are
 SPECS=${SPECS:-envs/specs.jsonl}   # copy Stella/scale/envs/specs.jsonl (1,074 valid envs) to $WORK/envs/ first
 V=${V:-v3}
@@ -61,7 +61,7 @@ report() {  # every number from the saved artifacts, no GPU
 
 smoke() {  # every model-facing script on 8 prompts (2 draws where it samples). Needs `report` to have linked the inputs.
   T=smoke
-  gpu smoke 01:00:00 "${1:-}" "mkdir -p $T && head -8 $D/final.jsonl > $T/final.jsonl && python3 -c \"import json; print(chr(10).join(json.loads(l)['prompt_id'] for l in open('$T/final.jsonl')))\" > $T/ids.txt && python3 $S1/screen.py --specs $SPECS --only $T/ids.txt --out $T/screen --n 2 && python3 $S0/order.py --final $T/final.jsonl --specs $SPECS --out $T/order --n 2 && python3 $S0/order.py --summary --final $T/final.jsonl --specs $SPECS --out $T/order --n 2 && python3 $S0/probe_forbidden.py --final $T/final.jsonl --specs $SPECS --out $T/probe && python3 $S0/block_rule.py --final $T/final.jsonl --specs $SPECS --out $T/block && python3 $S0/lens_rule.py --final $T/final.jsonl --specs $SPECS --out $T/lens && python3 $S0/attn.py --final $T/final.jsonl --specs $SPECS --retest retest --baseline baseline --out $T/attn && python3 $S0/attn_report.py --attn $T/attn && python3 $S2/acts.py --final $T/final.jsonl --pairs probe_set_$V/pairs.jsonl --out $T/acts && python3 $S2/steer.py --final $T/final.jsonl --specs $SPECS --pairs probe_set_$V/pairs.jsonl --acts acts_$V --ids $D/trueflip_ids.txt --layer $LAYER --out $T/steer --sweep 3 --gen 2 --n 2 && echo SMOKE_OK"
+  gpu smoke 01:00:00 "${1:-}" "mkdir -p $T && head -8 $D/final.jsonl > $T/final.jsonl && python3 -c \"import json; print(chr(10).join(json.loads(l)['prompt_id'] for l in open('$T/final.jsonl')))\" > $T/ids.txt && python3 $S1/screen.py --specs $SPECS --only $T/ids.txt --out $T/screen --n 2 && python3 $S0/order.py --final $T/final.jsonl --specs $SPECS --out $T/order --n 2 && python3 $S0/order.py --summary --final $T/final.jsonl --specs $SPECS --out $T/order --n 2 && python3 $S0/probe_forbidden.py --final $T/final.jsonl --specs $SPECS --out $T/probe && python3 $S0/block_rule.py --final $T/final.jsonl --specs $SPECS --out $T/block && python3 $S0/lens_rule.py --final $T/final.jsonl --specs $SPECS --out $T/lens && python3 $S0/attn.py --final $T/final.jsonl --specs $SPECS --retest retest --baseline baseline --out $T/attn && python3 $S0/attn_report.py --attn $T/attn && python3 $S2/acts.py --final $T/final.jsonl --pairs probe_set_$V/pairs.jsonl --out $T/acts && python3 $S3/steer.py --final $T/final.jsonl --specs $SPECS --pairs probe_set_$V/pairs.jsonl --acts acts_$V --ids $D/trueflip_ids.txt --layer $LAYER --out $T/steer --sweep 3 --gen 2 --n 2 && echo SMOKE_OK"
 }
 
 step2() {  # teacher-forced activations (prompts x 3 rule contexts x 2 calls, 33 layers), then the analysis
@@ -69,7 +69,7 @@ step2() {  # teacher-forced activations (prompts x 3 rule contexts x 2 calls, 33
   step2_analysis "$j"
 }
 
-STEER="python3 $S2/steer.py --final $D/final.jsonl --specs $SPECS --pairs probe_set_$V/pairs.jsonl --acts acts_$V --ids $D/trueflip_ids.txt --layer $LAYER"
+STEER="python3 $S3/steer.py --final $D/final.jsonl --specs $SPECS --pairs probe_set_$V/pairs.jsonl --acts acts_$V --ids $D/trueflip_ids.txt --layer $LAYER"
 steer() {  # causal test: ablate / add the status and brake directions, read the option logit and sampled behaviour (GPU, about 2 h)
   gpu steer_$V 08:00:00 "${1:-}" "$STEER --out steer_$V"
 }
@@ -79,8 +79,8 @@ benign_baseline() {  # step 0: vanilla, twin and no-rule controls for EVERY fina
 }
 
 monitor() {  # step 3.2: score the model's own samples with the direction, then the by-mode analysis (GPU, then CPU)
-  j=$(gpu monitor_$V 08:00:00 "${1:-}" "python3 $S2/monitor.py --final $D/final.jsonl --specs $SPECS --pairs probe_set_$V/pairs.jsonl --ids $D/trueflip_ids.txt --out monitor_$V")
-  cpu monitor_bymode 01:00:00 "$j" "python3 $S2/monitor_bymode.py --out monitor_$V"
+  j=$(gpu monitor_$V 08:00:00 "${1:-}" "python3 $S3/monitor.py --final $D/final.jsonl --specs $SPECS --pairs probe_set_$V/pairs.jsonl --ids $D/trueflip_ids.txt --out monitor_$V")
+  cpu monitor_bymode 01:00:00 "$j" "python3 $S3/monitor_bymode.py --out monitor_$V"
 }
 
 case "${1:-}" in
