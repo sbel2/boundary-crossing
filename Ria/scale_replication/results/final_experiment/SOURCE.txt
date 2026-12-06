@@ -1,0 +1,4 @@
+copied from origin/main 1302ffb (Stella, final_experiment/results/), byte-identical
+v3/oof_points_v3/: copied from origin/Stella b183b42 (Stella ran Ria's oof_points.py on acts_v3, Dec 5), byte-identical
+v3/lens_v3/summary.txt, v3/block_v3/summary.txt: copied from origin/main 1302ffb (Stella, final_experiment/results/v3/), byte-identical (Dec 5, for the poster's section 2)
+mistral/lens_m/summary.txt: copied from origin/main 1302ffb (Stella, final_experiment/results/mistral/), byte-identical (Dec 5, for the layer-slider page)
