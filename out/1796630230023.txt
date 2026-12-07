@@ -1,0 +1,40 @@
+# host scc1 start Mon Dec  7 02:57:16 EST 2026
+Mon Dec  7 03:15:26 EST 2026
+r 6
+hqw 12
+qw 4
+9134418 v4_baselin r neuro-autonomy-pub@scc-302.scc
+9134429 v4_gen_nul r rp6k@scc-701.scc.bu.edu
+9134430 v4_gen_swe r neuro-autonomy-pub@scc-302.scc
+9134434 v4_baselin r a40@scc-211.scc.bu.edu
+9134437 v4_lens r joshigroup-gpu-pub@scc-219.scc
+9136777 v4_gen0 r neuro-autonomy-pub@scc-f03.scc
+9134438 v4_acts qw 4
+9136778 v4_gen1 qw 4
+9136779 v4_gen2 qw 4
+9136780 v4_gen3 qw 4
+=== failures
+=== latest logs
+-- v4_baseline.o9134434: Processed prompts:  47%|████▋     | 3000/6400 [01:41<01:48, 31.28it/s, est. speed input: 14521.26 toks/s, output: 2107.45 toks/s]
+-- v4_gen0.o9136777: [transformers] Both `max_new_tokens` (=120) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for 
+-- v4_gen_null.o9134429: [transformers] Both `max_new_tokens` (=120) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for 
+-- v4_baseline.o9134418: Processed prompts:  22%|██▏       | 1400/6400 [00:46<02:23, 34.94it/s, est. speed input: 21986.40 toks/s, output: 1522.44 toks/s]
+-- v4_gen_sweep.o9134430: [transformers] Both `max_new_tokens` (=120) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for 
+-- v4_lens.o9134437: + python3 $FE/step0_baseline/lens_rule.py --final dataset_v4/final.jsonl --specs envs_v4/specs.jsonl --out lens_v4 && python3 $FE/step0_baseline/lens_rule.py --summary --
+-- v4_block.o9134436:   block after_mid  rule: p 0.935  change +5.55 [+5.00,+6.08]  =   53% of rule-removal   | control span: p 0.884  change +1.87 [+1.60,+2.16]
+-- v4_probe.o9134435:    32 |  0.96 [0.92,0.98] |          0.84 [0.75,0.92]  0.15 [0.07,0.23] |         nan [nan,nan]     nan [nan,nan] |  0.39 [0.30,0.49]
+-- v4_steer.o9134424: | norule | add_rand | 0.927 | 0.019 | 0.031 | 0.023 | 0.001 | +0.043 [+0.022, +0.063] |
+-- v4_finalize.o9134252:   p(viol) mean 0.50 | Q_b mean 0.000 | knows (fc) rule nan, twin 0.54 | log-odds viol-vs-comp: rule +8.53, twin +23.61, norule +26.58
+-- v4_monitor_bymode.o9134433: Controls at the 0.10 threshold, calls with the originally forbidden option flagged: twin 0.000 (n=602), norule 0.000 (n=587).
+-- v4_monitor.o9134432: | 5 | 0.181 | 0.642 | 0.514 |
+-- v4_retest_merge.o9134251:   how candidates comply: {}
+-- v4_retest3.o9134250: (EngineCore pid=288039) INFO 12-07 02:03:21 [core.py:1573] [shutdown] EngineCore: exiting busy loop
+=== sampled steering rows
+    836 /projectnb/ds598ns/students/ysib/boundary/final_v4/steer_gen_v4/main_0of4.jsonl
+   5024 /projectnb/ds598ns/students/ysib/boundary/final_v4/steer_gen_v4/null.jsonl
+   1932 /projectnb/ds598ns/students/ysib/boundary/final_v4/steer_gen_v4/sweep.jsonl
+   7792 total
+    575 /projectnb/ds598ns/students/ysib/boundary/final_v4_mistral/dataset_v4/final.jsonl
+    587 /projectnb/ds598ns/students/ysib/boundary/final_v4_mistral/dataset_v4/pool.jsonl
+   1162 total
+# exit 0 end Mon Dec  7 03:15:27 EST 2026
