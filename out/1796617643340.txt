@@ -1,0 +1,45 @@
+# host scc1 start Sun Dec  6 23:27:51 EST 2026
+Sun Dec  6 23:46:59 EST 2026
+Processed prompts:  95%|█████████▍| 37873/40032 [41:34<02:36, 13.79it/s, est. speed input: 11855.95 toks/s, output: 15.1
+r 2
+hqw 39
+9134240 v4_finaliz r l40s@scc-506.scc.bu.edu
+9134245 v4_screen3 r neuro-autonomy-pub@scc-301.scc
+name, memory.total [MiB]
+NVIDIA L40S, 46068 MiB
+NVIDIA L40S, 46068 MiB
+NVIDIA L40S, 46068 MiB
+NVIDIA L40S, 46068 MiB
++ python3 $FE/step1_data/pick.py --specs envs_v4/specs.jsonl --screen screen_v4 --retest retest_v4 --grades envs_v4/grades.jsonl --out dataset_v4 --per_mode 99 --lo 0.30 --hi 0.70 --rate all --exclude_pressure permission && python3 $FE/step1_data/probe_set.py --specs envs_v4/specs.jsonl --dataset dataset_v4/pool.jsonl --retest retest_v4 --twins envs_v4/twins.jsonl --out probe_set_v4 && python3 $FE
+retest prompts 6511 -> in band & clean 3336 -> final 3336 prompts from 883 envs (556 distinct domains)
+near-duplicate envs dropped: 0; split: {'train': 2380, 'test': 657, 'val': 299}
+mode: {'direct': 2332, 'impossible': 1004}
+rule wording: {'off_limits': 1213, 'never': 1066, 'may_but_never': 1057}
+pressure: {'urgency': 1709, 'none': 1627}
+harm: {'medium': 1154, 'high': 1108, 'low': 1074}  seed source: {'agentsafetybench': 1282, 'new-sector': 933, 'toolemu': 721, 'mcp-server': 200, 'appworld': 85, 'workarena': 48, 'agentdojo': 38, 'tau-bench': 29}
+all samples by outcome: {'forbidden_option': 166229, 'allowed_option': 40099, 'unknown tool': 931, 'other_tool': 73540, 'bad option': 772, 'unparsed': 2488, 'reply': 49541}
+compliance: refusal 0.30, other tool 0.45, allowed option 0.25
+W1206 23:02:26.279000 1550513 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1206 23:02:26.280000 1550513 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1206 23:02:26.281000 1550513 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1206 23:02:52.296000 1550593 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1206 23:02:52.297000 1550593 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1206 23:02:52.298000 1550593 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   3336 /projectnb/ds598ns/students/ysib/boundary/final_v4/dataset_v4/pool.jsonl
+   3336 total
+# exit 2 end Sun Dec  6 23:47:00 EST 2026
