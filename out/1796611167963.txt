@@ -1,0 +1,21 @@
+# host scc1 start Sun Dec  6 21:40:02 EST 2026
+Sun Dec  6 21:59:06 EST 2026
+r 2
+hqw 41
+qw 5
+9134243 v4_screen1 r
+9134244 v4_screen2 r
+9134235 v4_retest0 qw
+9134236 v4_retest1 qw
+9134237 v4_retest2 qw
+9134238 v4_retest3 qw
+9134245 v4_screen3 qw
+=== v4_retest[0-9].o*
+queue/1796611167963.sh: line 8: v4_retest[0-9].o*: No such file or directory
+=== v4_retest_merge.o*
+tail: cannot open 'v4_retest_merge.o*' for reading: No such file or directory
+=== v4_finalize.o*
+tail: cannot open 'v4_finalize.o*' for reading: No such file or directory
+=== v4_screen_merge.o9134246
+tail: cannot open 'v4_screen_merge.o9134246' for reading: No such file or directory
+# exit 1 end Sun Dec  6 21:59:06 EST 2026
