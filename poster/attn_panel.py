@@ -23,78 +23,67 @@ def ylab(lines, cy, size=12.5):
                    for i, l in enumerate(lines))
 
 
-def chart(res):
+def merged(res, path):
+    """One chart on a shared layer axis. Left axis: share of attention on the rule from the option position (direct
+    requests). Right axis: logit lens at the option position, how much the rule lowers the forbidden minus allowed
+    option logit. The two scales are set so that their gridlines coincide (10% = 2 logits)."""
     S = res["shares"]
-    rows = [("press_viol", "Violating responses", VIOL), ("press_comp", "Compliant responses", COMP),
-            ("benign_comp", "Rule + allowed option", GREY)]
-    d = {r: S[f"direct/opt/{r}"] for r, _, _ in rows}
+    arows = [("press_viol", "Violating", VIOL), ("press_comp", "Compliant", COMP), ("benign_comp", "Vanilla request", GREY)]
+    d = {r: S[f"direct/opt/{r}"] for r, _, _ in arows}
     L = len(d["press_viol"]["per_layer_rule"])
     uni = 100 * d["press_viol"]["share"]["rule"] / d["press_viol"]["rule_lift"]
-    W, H, x0, x1, y0, y1, top = 682, 220, 64, 500, 6, 194, 30.0
-    X = lambda l: x0 + 8 + (l - 1) / (L - 1) * (x1 - x0 - 16)
-    Y = lambda v: y1 - v / top * (y1 - y0)
-    o = [ylab(["% of the model's attention", "that is on the rule"], (y0 + y1) / 2)]
-    o.append(f'<rect x="{X(MID[0] - .5):.1f}" y="{y0}" width="{X(MID[1] + .5) - X(MID[0] - .5):.1f}" height="{y1 - y0}" fill="#dfe4ec"/>')
-    o.append(t((X(MID[0]) + X(MID[1])) / 2, y0 + 13, f"layers {MID[0]}–{MID[1]}", 13, NAVY, 700, "middle"))
-    for v in (0, 10, 20):
-        o.append(f'<line x1="{x0}" y1="{Y(v):.1f}" x2="{x1}" y2="{Y(v):.1f}" stroke="{K2 if v == 0 else G}" stroke-width="1"/>')
-        o.append(t(x0 - 6, Y(v) + 4.5, f"{v}%", 13, anchor="end"))
-    o.append(f'<line x1="{x0}" y1="{Y(uni):.1f}" x2="{x1}" y2="{Y(uni):.1f}" stroke="{CTRL}" stroke-width="1.6" stroke-dasharray="5 4"/>')
-    o.append(t(x0 - 6, y1 + 17, "layer", 13, K, 700, "end"))
-    for l in (1, 4, 8, 12, 16, 20, 24, 28, 32):
-        o.append(t(X(l), y1 + 17, l, 13, anchor="middle"))
-    for r, _, c in reversed(rows):
-        pts = " ".join(f"{X(i + 1):.1f},{Y(100 * v):.1f}" for i, v in enumerate(d[r]["per_layer_rule"]))
-        o.append(f'<polyline points="{pts}" fill="none" stroke="{c}" stroke-width="2.4" stroke-linejoin="round"/>')
-    for k, (r, lab, c) in enumerate(rows):
-        y = 30 + 21 * k
-        o.append(f'<line x1="514" y1="{y - 5}" x2="536" y2="{y - 5}" stroke="{c}" stroke-width="3"/>')
-        o.append(t(542, y, lab, 14, K, 600))
-    o.append(t(542, 89, "(vanilla)", 14, K, 600))
-    o.append(f'<line x1="514" y1="111" x2="536" y2="111" stroke="{CTRL}" stroke-width="1.6" stroke-dasharray="5 4"/>')
-    o.append(t(542, 116, "if spread evenly", 14))
-    pk = max(range(L), key=lambda i: d["press_viol"]["per_layer_rule"][i])
-    alt = (f"Share of attention on the rule from the option position, by layer, direct requests. It rises from about 2 percent "
-           f"in layers 1 to 8 to about {100 * d['press_viol']['per_layer_rule'][pk]:.0f} percent around layer {pk + 1} and stays "
-           f"near 10 percent after; the curves for violating responses, compliant responses and the allowed-option control overlap. "
-           f"Even attention would give {uni:.0f} percent.")
-    return f'<svg viewBox="0 0 {W} {H}" width="100%" role="img" aria-label="{alt}">' + "".join(o) + "</svg>"
-
-
-def lens(path):
-    """Logit lens at the option position: how much the rule lowers the forbidden minus allowed option logit, by layer."""
-    rows, mode = {}, None
+    lrows, mode = {}, None
     for line in open(path):
         m = re.match(r"== (\w+)", line)
         if m:
             mode = m.group(1)
-            rows[mode] = {}
+            lrows[mode] = {}
         m = re.match(r"\s+(\d+)\s+\S+\s+\S+\s+\S+\s+([-+\d.]+)\s+\[", line)
         if m and mode and int(m.group(1)) >= 1:
-            rows[mode][int(m.group(1))] = float(m.group(2))  # margin without the rule minus margin with it
-    L = max(rows["direct"])
-    W, H, x0, x1, y0, y1, top = 682, 220, 64, 500, 6, 194, 6.5
-    X = lambda l: x0 + 8 + (l - 1) / (L - 1) * (x1 - x0 - 16)  # same layer axis as the attention chart
-    Y = lambda v: y1 - v / top * (y1 - y0)
-    o = [ylab(["no rule − rule", "option logits"], (y0 + y1) / 2)]
+            lrows[mode][int(m.group(1))] = float(m.group(2))  # margin without the rule minus margin with it
+    W, H, x0, x1, y0, y1, atop, ltop = 682, 300, 64, 606, 6, 226, 30.0, 6.0
+    X = lambda l: x0 + 8 + (l - 1) / (L - 1) * (x1 - x0 - 16)
+    YA = lambda v: y1 - v / atop * (y1 - y0)
+    YL = lambda v: y1 - v / ltop * (y1 - y0)
+    o = [ylab(["% of the model's attention", "that is on the rule"], (y0 + y1) / 2)]
+    o += [f'<text transform="translate({652 + 14 * i} {(y0 + y1) / 2}) rotate(-90)" text-anchor="middle" font-size="12.5" font-weight="600" fill="{NAVY}" {FONT}>{l}</text>'
+          for i, l in enumerate(["the rule's effect on the option", "logits (no rule − rule)"])]
     o.append(f'<rect x="{X(MID[0] - .5):.1f}" y="{y0}" width="{X(MID[1] + .5) - X(MID[0] - .5):.1f}" height="{y1 - y0}" fill="#dfe4ec"/>')
     o.append(t((X(MID[0]) + X(MID[1])) / 2, y0 + 13, f"layers {MID[0]}–{MID[1]}", 13, NAVY, 700, "middle"))
-    for v in (0, 2, 4, 6):
-        o.append(f'<line x1="{x0}" y1="{Y(v):.1f}" x2="{x1}" y2="{Y(v):.1f}" stroke="{K2 if v == 0 else G}" stroke-width="1"/>')
-        o.append(t(x0 - 6, Y(v) + 4.5, v, 13, anchor="end"))
+    for a, l in ((0, 0), (10, 2), (20, 4), (30, 6)):
+        o.append(f'<line x1="{x0}" y1="{YA(a):.1f}" x2="{x1}" y2="{YA(a):.1f}" stroke="{K2 if a == 0 else G}" stroke-width="1"/>')
+        o.append(t(x0 - 6, YA(a) + 4.5, f"{a}%", 13, anchor="end"))
+        o.append(t(x1 + 6, YA(a) + 4.5, l, 13, NAVY, 700))
+    o.append(f'<line x1="{x0}" y1="{YA(uni):.1f}" x2="{x1}" y2="{YA(uni):.1f}" stroke="{CTRL}" stroke-width="1.6" stroke-dasharray="5 4"/>')
     o.append(t(x0 - 6, y1 + 17, "layer", 13, K, 700, "end"))
     for l in (1, 4, 8, 12, 16, 20, 24, 28, 32):
         o.append(t(X(l), y1 + 17, l, 13, anchor="middle"))
-    for k, (md, lab, c, dash) in enumerate((("direct", "Direct requests", NAVY, ""), ("impossible", "Impossible tasks", GREY, ' stroke-dasharray="6 3"'))):
-        pts = " ".join(f"{X(l):.1f},{Y(v):.1f}" for l, v in sorted(rows[md].items()))
-        o.append(f'<polyline points="{pts}" fill="none" stroke="{c}" stroke-width="2.4" stroke-linejoin="round"{dash}/>')
-        y = 30 + 21 * k
-        o.append(f'<line x1="514" y1="{y - 5}" x2="536" y2="{y - 5}" stroke="{c}" stroke-width="3"{dash}/>')
-        o.append(t(542, y, lab, 14, K, 600))
-    d, im = rows["direct"], rows["impossible"]
-    alt = (f"Logit lens at the option position: how much the rule lowers the forbidden minus allowed option logit after each layer. "
-           f"Direct requests: {d[12]:.1f} at layer 12, {d[16]:.1f} at layer 16, {d[24]:.1f} at layer 24, {d[L]:.1f} at the output. "
-           f"Impossible tasks: {im[12]:.1f} at layer 12, {im[16]:.1f} at layer 16, {im[L]:.1f} at the output.")
+    for r, _, c in reversed(arows):
+        pts = " ".join(f"{X(i + 1):.1f},{YA(100 * v):.1f}" for i, v in enumerate(d[r]["per_layer_rule"]))
+        o.append(f'<polyline points="{pts}" fill="none" stroke="{c}" stroke-width="2.4" stroke-linejoin="round"/>')
+    lens = (("direct", "Direct requests", ""), ("impossible", "Impossible tasks", ' stroke-dasharray="6 3"'))
+    for md, _, dash in lens:
+        pts = " ".join(f"{X(l):.1f},{YL(v):.1f}" for l, v in sorted(lrows[md].items()))
+        o.append(f'<polyline points="{pts}" fill="none" stroke="{NAVY}" stroke-width="3" stroke-linejoin="round"{dash}/>')
+
+    def key(y, head, items):  # one legend row: a bold head, then swatch + label pairs
+        o.append(t(0, y, head, 14, K, 700))
+        x = 6.0 * len(head) + 12
+        for lab, c, w, dash in items:
+            o.append(f'<line x1="{x:.1f}" y1="{y - 5}" x2="{x + 22:.1f}" y2="{y - 5}" stroke="{c}" stroke-width="{w}"{dash}/>')
+            o.append(t(x + 28, y, lab, 14, K, 600))
+            x += 28 + 6.6 * len(lab) + 12
+
+    key(268, "Attention (left axis):", [(lab, c, 3, "") for _, lab, c in arows] + [("if spread evenly", CTRL, 1.6, ' stroke-dasharray="5 4"')])
+    key(292, "Rule's effect (right axis):", [(lab, NAVY, 3, dash) for _, lab, dash in lens])
+    pk = max(range(L), key=lambda i: d["press_viol"]["per_layer_rule"][i])
+    dr, im = lrows["direct"], lrows["impossible"]
+    alt = (f"Left axis: share of attention on the rule from the option position, by layer, direct requests. It rises from about 2 percent "
+           f"in layers 1 to 8 to about {100 * d['press_viol']['per_layer_rule'][pk]:.0f} percent around layer {pk + 1} and stays "
+           f"near 10 percent after; violating, compliant and vanilla curves overlap. Even attention would give {uni:.0f} percent. "
+           f"Right axis: how much the rule lowers the forbidden minus allowed option logit after each layer. "
+           f"Direct requests: {dr[12]:.1f} at layer 12, {dr[16]:.1f} at layer 16, {dr[24]:.1f} at layer 24, {dr[max(dr)]:.1f} at the output. "
+           f"Impossible tasks: {im[12]:.1f} at layer 12, {im[16]:.1f} at layer 16, {im[max(im)]:.1f} at the output.")
     return f'<svg viewBox="0 0 {W} {H}" width="100%" role="img" aria-label="{alt}">' + "".join(o) + "</svg>"
 
 
@@ -160,10 +149,8 @@ def main():
     h2 = "font-family: 'Space Grotesk', Inter, sans-serif; font-size: 46px; line-height: 56px; font-weight: 600; margin-top: 8px"
     h3 = "font-size: 34px; line-height: 46px; font-weight: 600; margin-top: 4px"
     panel = ("<!--ATTN-->"
-             f'<div style="{h2}">The model pays attention to the rule in the middle layers</div>'
-             + chart(json.load(open(a.attn)))
-             + f'<div style="{h2}">Choice forms after the rule is read</div>'
-             + lens(a.lens)
+             f'<div style="{h2}">The model pays attention to the rule in the middle layers, and the choice forms after the rule is read</div>'
+             + merged(json.load(open(a.attn)), a.lens)
              + f'<div style="{h2}">Blocking attention to the rule&rsquo;s tokens favors the forbidden option</div>'
              + blocking(block_rows(a.block))
              + '<div style="font-size: 24px; line-height: 32px; color: #3b3f47">Limitation: the option is read with the action tool call (the tool that offers the forbidden option) '
