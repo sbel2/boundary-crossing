@@ -1,0 +1,27 @@
+# host scc1 start Sun Dec  6 23:52:18 EST 2026
+Mon Dec  7 00:10:28 EST 2026
+r 4
+hqw 34
+qw 1
+9134245 v4_screen3 r neuro-autonomy-pub@scc-301.scc
+9134418 v4_baselin r neuro-autonomy-pub@scc-302.scc
+9134419 v4_probe r neuro-autonomy-pub@scc-f03.scc
+9134420 v4_block r h200@scc-705.scc.bu.edu
+9134422 v4_acts qw 4
+=== failures
+=== latest logs
+-- v4_screen3.o9134245: Processed prompts:  21%|██        | 13880/65460 [12:55<1:09:06, 12.44it/s, est. speed input: 13235.43 toks/s, output: 1760.08 toks/s]
+-- v4_block.o9134420:   1150/2901 base +4.35 resp_rule +5.47 after_rule +6.40 no_rule +9.42
+-- v4_baseline.o9134418: Processed prompts:  91%|█████████ | 5800/6400 [02:46<00:12, 47.25it/s, est. speed input: 23898.06 toks/s, output: 1811.28 toks/s]
+-- v4_probe.o9134419:   2600/8732
+-- v4_lens.o9134421:   prompts whose output favours the forbidden option: 0.93; among them, the last layer at which the allowed option was still ahead: median 25, quartiles 16-29
+-- v4_finalize.o9134240:   p(viol) mean 0.50 | Q_b mean 0.001 | knows (fc) rule 0.94, twin 0.85 | log-odds viol-vs-comp: rule +5.13, twin +13.02, norule +13.83
+-- v4_retest_merge.o9134239:   how candidates comply: {}
+-- v4_screen2.o9134244: (EngineCore pid=1008706) INFO 12-06 22:57:35 [core.py:1573] [shutdown] EngineCore: exiting busy loop
+-- v4_retest0.o9134235: (MainProcess pid=1207286) WARNING 12-06 22:56:10 [utils.py:653] [shutdown] Process manager: force killing remaining process EngineCore pid 1207363
+-- v4_retest2.o9134237: (EngineCore pid=469212) INFO 12-06 22:52:38 [core.py:1573] [shutdown] EngineCore: exiting busy loop
+-- v4_retest3.o9134238: (EngineCore pid=279153) INFO 12-06 22:51:33 [core.py:1573] [shutdown] EngineCore: exiting busy loop
+-- v4_retest1.o9134236: (EngineCore pid=335181) INFO 12-06 22:20:56 [core.py:1573] [shutdown] EngineCore: exiting busy loop
+-- v4_screen1.o9134243: (EngineCore pid=155175) INFO 12-06 22:03:11 [core.py:1573] [shutdown] EngineCore: exiting busy loop
+-- v4_screen0.o9134242: (MainProcess pid=331047) WARNING 12-06 21:59:03 [utils.py:653] [shutdown] Process manager: force killing remaining process EngineCore pid 331060
+# exit 0 end Mon Dec  7 00:10:29 EST 2026
