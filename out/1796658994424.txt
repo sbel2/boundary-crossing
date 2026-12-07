@@ -1,0 +1,11 @@
+# host scc1 start Mon Dec  7 10:56:51 EST 2026
+Mon Dec  7 11:11:55 EST 2026
+LEFT 0
+   2304 /projectnb/ds598ns/students/ysib/boundary/final_v4_mistral/steer_gen_v4/main_0of4.jsonl
+   2304 /projectnb/ds598ns/students/ysib/boundary/final_v4_mistral/steer_gen_v4/main_1of4.jsonl
+   2304 /projectnb/ds598ns/students/ysib/boundary/final_v4_mistral/steer_gen_v4/main_2of4.jsonl
+   2288 /projectnb/ds598ns/students/ysib/boundary/final_v4_mistral/steer_gen_v4/main_3of4.jsonl
+   5280 /projectnb/ds598ns/students/ysib/boundary/final_v4_mistral/steer_gen_v4/null.jsonl
+   3480 /projectnb/ds598ns/students/ysib/boundary/final_v4_mistral/steer_gen_v4/sweep.jsonl
+  17960 total
+# exit 1 end Mon Dec  7 11:11:56 EST 2026
