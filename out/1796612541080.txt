@@ -1,0 +1,17 @@
+# host scc1 start Sun Dec  6 22:02:49 EST 2026
+Sun Dec  6 22:02:50 EST 2026
+=== v4_retest0.o9134235
+name, memory.total [MiB]
+NVIDIA A40, 46068 MiB
+NVIDIA A40, 46068 MiB
+0
+W1206 22:02:45.421000 1207286 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+progress lines: 0
+9134235 v4_retest0 r neuro-autonomy-pub@scc-302.scc
+9134243 v4_screen1 r li-rbsp-gpu-pub@scc-b04.scc.bu
+9134244 v4_screen2 r l40s@scc-511.scc.bu.edu
+9134236 v4_retest1 qw 4
+9134237 v4_retest2 qw 4
+9134238 v4_retest3 qw 4
+9134245 v4_screen3 qw 4
+# exit 0 end Sun Dec  6 22:02:50 EST 2026
