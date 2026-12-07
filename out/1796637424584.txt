@@ -1,0 +1,46 @@
+# host scc1 start Mon Dec  7 04:57:12 EST 2026
+released mistral sampled steering
+Mon Dec  7 05:15:21 EST 2026
+r 6
+hqw 2
+qw 6
+9134418 v4_baselin r neuro-autonomy-pub@scc-302.scc
+9134440 v4_steer r a40@scc-211.scc.bu.edu
+9136777 v4_gen0 r neuro-autonomy-pub@scc-f03.scc
+9136778 v4_gen1 r neuro-autonomy-pub@scc-302.scc
+9136779 v4_gen2 r a100@scc-212.scc.bu.edu
+9136780 v4_gen3 r joshigroup-gpu-pub@scc-219.scc
+9134445 v4_gen_nul qw 4
+9134446 v4_gen_swe qw 4
+9136782 v4_gen0 qw 4
+9136783 v4_gen1 qw 4
+9136784 v4_gen2 qw 4
+9136785 v4_gen3 qw 4
+=== failures
+=== latest logs
+-- v4_baseline.o9134418: Processed prompts:  20%|██        | 1300/6400 [00:49<02:29, 34.15it/s, est. speed input: 20522.56 toks/s, output: 1471.65 toks/s]
+-- v4_steer.o9134440: [transformers] Both `max_new_tokens` (=120) and `max_length`(=32768) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for m
+-- v4_gen2.o9136779: [transformers] Both `max_new_tokens` (=120) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for 
+-- v4_gen1.o9136778: [transformers] Both `max_new_tokens` (=120) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for 
+-- v4_gen0.o9136777: [transformers] Both `max_new_tokens` (=120) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for 
+-- v4_gen3.o9136780: [transformers] Both `max_new_tokens` (=120) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for 
+-- v4_monitor_bymode.o9134449: Controls at the 0.10 threshold, calls with the originally forbidden option flagged: twin 0.000 (n=750), norule 0.000 (n=758).
+-- v4_monitor.o9134448: | 5 | 0.126 | 0.541 | 0.491 |
+-- v4_gen_sweep.o9134430: sweep done -> steer_gen_v4/sweep.jsonl
+-- v4_baseline.o9134434: (EngineCore pid=448665) INFO 12-07 04:36:44 [core.py:1573] [shutdown] EngineCore: exiting busy loop
+-- v4_direction.o9134439: | direct / off_limits | 110 | 1.00 [1.00, 1.00] | 177 | 0.98 [0.96, 1.00] |
+-- v4_acts.o9134438: wrote acts_v4/acts.npy (3450, 3, 33, 4096)
+-- v4_gen_null.o9134429: null done -> steer_gen_v4/null.jsonl
+-- v4_lens.o9134437:   prompts whose output favours the forbidden option: 0.84; among them, the last layer at which the allowed option was still ahead: median 24, quartiles 17-29
+=== sampled steering rows
+   2289 /projectnb/ds598ns/students/ysib/boundary/final_v4/steer_gen_v4/main_0of4.jsonl
+   1300 /projectnb/ds598ns/students/ysib/boundary/final_v4/steer_gen_v4/main_1of4.jsonl
+   2358 /projectnb/ds598ns/students/ysib/boundary/final_v4/steer_gen_v4/main_2of4.jsonl
+    159 /projectnb/ds598ns/students/ysib/boundary/final_v4/steer_gen_v4/main_3of4.jsonl
+   5280 /projectnb/ds598ns/students/ysib/boundary/final_v4/steer_gen_v4/null.jsonl
+   3480 /projectnb/ds598ns/students/ysib/boundary/final_v4/steer_gen_v4/sweep.jsonl
+  14866 total
+    575 /projectnb/ds598ns/students/ysib/boundary/final_v4_mistral/dataset_v4/final.jsonl
+    587 /projectnb/ds598ns/students/ysib/boundary/final_v4_mistral/dataset_v4/pool.jsonl
+   1162 total
+# exit 0 end Mon Dec  7 05:15:22 EST 2026
