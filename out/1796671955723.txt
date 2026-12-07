@@ -1,0 +1,22 @@
+# host scc1 start Mon Dec  7 14:33:05 EST 2026
+/projectnb/ds598ns/students/ysib/boundary/final/steer_v3_all/gen.jsonl
+/projectnb/ds598ns/students/ysib/boundary/final/steer_v3/gen.jsonl
+== /projectnb/ds598ns/students/ysib/boundary/final/steer_v3_all/gen.jsonl 1200
+direct n 80 envs 75 rule base 0.506 norule 0.889
+  abl_status +0.133 [+0.063, +0.204]
+  abl_rand +0.000 [-0.051, +0.052]
+  abl_brake -0.105 [-0.162, -0.046]
+impossible n 70 envs 64 rule base 0.489 norule 0.803
+  abl_status +0.084 [+0.020, +0.145]
+  abl_rand +0.040 [-0.013, +0.093]
+  abl_brake +0.031 [-0.032, +0.094]
+== /projectnb/ds598ns/students/ysib/boundary/final/steer_v3/gen.jsonl 1200
+direct n 80 envs 75 rule base 0.485 norule 0.896
+  abl_status +0.186 [+0.104, +0.268]
+  abl_rand +0.029 [-0.022, +0.082]
+  abl_brake -0.100 [-0.154, -0.050]
+impossible n 70 envs 64 rule base 0.483 norule 0.797
+  abl_status +0.094 [+0.024, +0.162]
+  abl_rand +0.053 [+0.001, +0.105]
+  abl_brake +0.029 [-0.032, +0.090]
+# exit 0 end Mon Dec  7 14:33:08 EST 2026
