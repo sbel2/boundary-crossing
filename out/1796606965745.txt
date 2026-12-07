@@ -1,0 +1,61 @@
+# host scc1 start Sun Dec  6 20:29:36 EST 2026
+b592d3b Add the v4 data round: Fable-graded environment file, screen plan, by-cell direction and sampled steering
+Files src/final_experiment/common/spec.py and final_experiment/common/spec.py differ
+Only in src/final_experiment: data_v4
+Only in final_experiment/jobs: all_prompts2.o9087210
+Only in final_experiment/jobs: all_prompts.o9085050
+Files src/final_experiment/jobs/env.sh and final_experiment/jobs/env.sh differ
+Only in final_experiment/jobs: explore_test.o9068524
+Only in final_experiment/jobs: explore_v3.o9068525
+Only in final_experiment/jobs: generalize.o9067528
+Only in final_experiment/jobs: link.o9067457
+Only in final_experiment/jobs: m_acts.o9067938
+Only in final_experiment/jobs: matched_v3.o9084393
+Only in final_experiment/jobs: m_attn.o9067945
+Only in final_experiment/jobs: m_attn.o9081211
+Only in final_experiment/jobs: m_attn.o9081482
+Only in final_experiment/jobs: m_baseline.o9067937
+Only in final_experiment/jobs: m_block.o9067942
+Only in final_experiment/jobs: m_direction.o9067939
+Only in final_experiment/jobs: m_lens.o9067943
+Only in final_experiment/jobs: mon_cogsci.o9069076
+Only in final_experiment/jobs: monitor_all.o9087195
+Only in final_experiment/jobs: monitor_test.o9068948
+Only in final_experiment/jobs: monitor_v3.o9068949
+Only in final_experiment/jobs: m_order.o9067944
+Only in final_experiment/jobs: m_ordsum.o9081167
+Only in final_experiment/jobs: m_ordsum.o9081197
+Only in final_experiment/jobs: m_pairs.o9067935
+Only in final_experiment/jobs: m_probe.o9067941
+Only in final_experiment/jobs: m_retest.o9067936
+Only in final_experiment/jobs: rep_step0.o9067458
+Only in final_experiment/jobs: rep_step2.o9067459
+Files src/final_experiment/jobs/run_mistral.sh and final_experiment/jobs/run_mistral.sh differ
+Files src/final_experiment/jobs/run_pipeline.sh and final_experiment/jobs/run_pipeline.sh differ
+Only in src/final_experiment/jobs: run_v4.sh
+Only in final_experiment/jobs: smoke.o9067460
+Only in final_experiment/jobs: steer_all.o9087194
+Only in final_experiment/jobs: steer_m.o9067940
+Only in final_experiment/jobs: steer_m.o9081166
+Only in final_experiment/jobs: steer_test.o9067906
+Only in final_experiment/jobs: steer_v3.o9067907
+Files src/final_experiment/README.md and final_experiment/README.md differ
+Only in src/final_experiment: results
+Files src/final_experiment/step0_baseline/benign_baseline.py and final_experiment/step0_baseline/benign_baseline.py differ
+Files src/final_experiment/step1_data/make_baseline_ids.py and final_experiment/step1_data/make_baseline_ids.py differ
+Only in src/final_experiment/step1_data: merge_v4.py
+Files src/final_experiment/step1_data/pick.py and final_experiment/step1_data/pick.py differ
+Only in src/final_experiment/step1_data: plan_v4.py
+Files src/final_experiment/step1_data/screen.py and final_experiment/step1_data/screen.py differ
+Only in src/final_experiment/step2_direction: by_cell.py
+Only in final_experiment/step2_direction: explore_steer.py
+Only in final_experiment/step2_direction: monitor_bymode.py
+Only in final_experiment/step2_direction: monitor.py
+Only in final_experiment/step2_direction: steer.py
+Only in src/final_experiment: step3_causal
+# Source this before running any script in final_experiment/ (the job wrappers do it for you).
+# The scripts import each other by module name, so every step folder goes on PYTHONPATH.
+FE="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+export FE PYTHONPATH="$FE/common:$FE/step1_data:$FE/step0_baseline:$FE/step2_direction${PYTHONPATH:+:$PYTHONPATH}"
+export BOUNDARY_MODEL="${BOUNDARY_MODEL:-llama3.1-8b}"   # or mistral-7b (common/model_cfg.py)
+# exit 0 end Sun Dec  6 20:29:42 EST 2026
