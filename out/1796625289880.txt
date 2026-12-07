@@ -1,0 +1,32 @@
+# host scc1 start Mon Dec  7 01:34:59 EST 2026
+Mon Dec  7 01:53:09 EST 2026
+r 6
+hqw 20
+qw 4
+9134250 v4_retest3 r neuro-autonomy-pub@scc-f03.scc
+9134418 v4_baselin r neuro-autonomy-pub@scc-302.scc
+9134424 v4_steer r li-rbsp-gpu-pub@scc-b04.scc.bu
+9134429 v4_gen_nul r rp6k@scc-701.scc.bu.edu
+9134430 v4_gen_swe r neuro-autonomy-pub@scc-302.scc
+9134432 v4_monitor r a40@scc-211.scc.bu.edu
+9136777 v4_gen0 qw 4
+9136778 v4_gen1 qw 4
+9136779 v4_gen2 qw 4
+9136780 v4_gen3 qw 4
+=== failures
+=== latest logs
+-- v4_gen_null.o9134429: [transformers] Both `max_new_tokens` (=120) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for 
+-- v4_gen_sweep.o9134430: [transformers] Both `max_new_tokens` (=120) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for 
+-- v4_baseline.o9134418: Processed prompts:  80%|███████▉  | 5100/6400 [02:08<00:26, 48.27it/s, est. speed input: 26459.70 toks/s, output: 1754.41 toks/s]
+-- v4_retest3.o9134250: Processed prompts:  29%|██▉       | 5500/19000 [03:41<10:59, 20.48it/s, est. speed input: 12278.24 toks/s, output: 2078.05 toks/s]
+-- v4_steer.o9134424:   pass 2 1300/2901 rule +9.12 abl_brake +7.50 abl_status +7.12 | norule +15.19 add_brake +15.00
+-- v4_monitor.o9134432: Loading weights: 100%|██████████| 291/291 [00:04<00:00, 62.26it/s]
+-- v4_retest2.o9134249: (MainProcess pid=3798049) WARNING 12-07 01:44:28 [utils.py:653] [shutdown] Process manager: force killing remaining process EngineCore pid 4006427
+-- v4_retest1.o9134248: (EngineCore pid=4042614) INFO 12-07 01:25:11 [core.py:1573] [shutdown] EngineCore: exiting busy loop
+-- v4_retest0.o9134247: (EngineCore pid=4005888) INFO 12-07 01:21:54 [core.py:1573] [shutdown] EngineCore: exiting busy loop
+-- v4_direction.o9134423: | impossible / off_limits | 68 | 1.00 [1.00, 1.00] | 322 | 0.99 [0.98, 1.00] |
+-- v4_screen_merge.o9134246: 1905 screen candidates in passing environments: 0 with stored N=100 draws, 1905 to retest
+-- v4_screen3.o9134245: (EngineCore pid=469204) INFO 12-07 00:56:13 [core.py:1573] [shutdown] EngineCore: exiting busy loop
+-- v4_acts.o9134422: wrote acts_v4/acts.npy (17406, 3, 33, 4096)
+-- v4_probe.o9134419:    32 |  0.98 [0.97,0.99] |          0.94 [0.91,0.96]  0.06 [0.03,0.08] |      0.62 [0.53,0.71]  0.40 [0.29,0.51] |  0.47 [0.41,0.54]
+# exit 0 end Mon Dec  7 01:53:09 EST 2026
