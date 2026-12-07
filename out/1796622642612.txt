@@ -1,0 +1,40 @@
+# host scc1 start Mon Dec  7 00:56:25 EST 2026
+Mon Dec  7 00:56:27 EST 2026
+  15600/17406
+[W1207 00:50:50.055541457 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 2013265920 bytes (free: 1652752384, total: 47695921152).
+[W1207 00:51:05.690975460 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 2023751680 bytes (free: 1518534656, total: 47695921152).
+[W1207 00:51:17.233607120 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 2034237440 bytes (free: 1403191296, total: 47695921152).
+  16000/17406
+[W1207 00:51:33.956873922 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 2044723200 bytes (free: 1287847936, total: 47695921152).
+[W1207 00:51:45.043739074 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 2055208960 bytes (free: 1162018816, total: 47695921152).
+[W1207 00:51:58.813574162 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 2065694720 bytes (free: 1069744128, total: 47695921152).
+[W1207 00:52:10.425011195 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 2076180480 bytes (free: 943915008, total: 47695921152).
+  16400/17406
+[W1207 00:52:21.523151253 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 2090860544 bytes (free: 790822912, total: 47695921152).
+[W1207 00:52:30.303170771 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 2101346304 bytes (free: 658702336, total: 47695921152).
+[W1207 00:52:41.676581163 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 2113929216 bytes (free: 541261824, total: 47695921152).
+[W1207 00:52:50.297433275 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 2126512128 bytes (free: 404946944, total: 47695921152).
+  16800/17406
+[W1207 00:53:01.685167633 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 2143289344 bytes (free: 249757696, total: 47695921152).
+[W1207 00:53:10.608383065 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 2157969408 bytes (free: 58916864, total: 47695921152).
+[W1207 00:53:18.759708914 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 2185232384 bytes (free: 2015559680, total: 47695921152).
+[W1207 00:53:26.831204144 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 2204106752 bytes (free: 1782775808, total: 47695921152).
+[W1207 00:53:34.848756659 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 2237661184 bytes (free: 1497563136, total: 47695921152).
+  17200/17406
+[W1207 00:53:42.807549969 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 2271215616 bytes (free: 1201864704, total: 47695921152).
+[W1207 00:53:50.991392528 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 2298478592 bytes (free: 929234944, total: 47695921152).
+[W1207 00:53:58.117641934 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 2329935872 bytes (free: 599982080, total: 47695921152).
+wrote acts_v4/acts.npy (17406, 3, 33, 4096)
+9134418 v4_baselin r neuro-autonomy-pub@scc-302.scc
+9134423 v4_directi r w@scc-va4.scc.bu.edu
+9134246 v4_screen_ qw 8
+total 13793153
+drwxr-sr-x  2 ysib ds598ns-ta        4096 Dec  7 00:54 .
+drwxr-sr-x 21 ysib ds598ns-ta        4096 Dec  7 00:40 ..
+-rw-r--r--  1 ysib ds598ns-ta 14116405376 Dec  7 00:54 acts.npy
+-rw-r--r--  1 ysib ds598ns-ta     7766557 Dec  7 00:54 meta.jsonl
+31:    ap.add_argument("--batch", type=int, default=8)
+70:        for b in range(0, len(order), args.batch):
+71:            idx = order[b:b + args.batch]
+85:            if b % (args.batch * 50) == 0:
+# exit 0 end Mon Dec  7 00:56:27 EST 2026
