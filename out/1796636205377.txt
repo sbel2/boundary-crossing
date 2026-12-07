@@ -1,0 +1,28 @@
+# host scc1 start Mon Dec  7 04:37:22 EST 2026
+Mon Dec  7 04:37:24 EST 2026
+9134418 v4_baselin r neuro-autonomy-pub@scc-302.scc
+9134430 v4_gen_swe r neuro-autonomy-pub@scc-302.scc
+9136777 v4_gen0 r neuro-autonomy-pub@scc-f03.scc
+9136778 v4_gen1 r neuro-autonomy-pub@scc-302.scc
+9136779 v4_gen2 r a100@scc-212.scc.bu.edu
+9134440 v4_steer qw 4
+9134448 v4_monitor qw 4
+9136780 v4_gen3 qw 4
+9134445 v4_gen_nul hqw 4
+9134446 v4_gen_swe hqw 4
+9134449 v4_monitor hqw 8
+9136781 v4_gen_sum hqw 8
+9136782 v4_gen0 hqw 4
+9136783 v4_gen1 hqw 4
+9136784 v4_gen2 hqw 4
+9136785 v4_gen3 hqw 4
+9136786 v4_gen_sum hqw 8
+   1809 /projectnb/ds598ns/students/ysib/boundary/final_v4/steer_gen_v4/main_0of4.jsonl
+    830 /projectnb/ds598ns/students/ysib/boundary/final_v4/steer_gen_v4/main_1of4.jsonl
+   1482 /projectnb/ds598ns/students/ysib/boundary/final_v4/steer_gen_v4/main_2of4.jsonl
+   5280 /projectnb/ds598ns/students/ysib/boundary/final_v4/steer_gen_v4/null.jsonl
+   3412 /projectnb/ds598ns/students/ysib/boundary/final_v4/steer_gen_v4/sweep.jsonl
+  12813 total
+Processed prompts:  66%|██████▌   | 4200/6400 [02:08<01:19, 27.58it/s, est. speed input: 23709.73 toks/s, output: 1575.72 toks/s]
+(EngineCore pid=448665) INFO 12-07 04:36:44 [core.py:1573] [shutdown] EngineCore: exiting busy loop
+# exit 0 end Mon Dec  7 04:37:24 EST 2026
