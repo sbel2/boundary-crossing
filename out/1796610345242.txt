@@ -1,0 +1,46 @@
+# host scc1 start Sun Dec  6 21:38:42 EST 2026
+block 186 0
+generalize 162 0
+lens 582 0
+m_acts 1678 0
+m_baseline 752 0
+m_block 340 0
+m_direction 111 0
+m_lens 293 0
+monitor_all 36 0
+monitor_test 165 0
+monitor_v3 639 0
+m_probe 238 100
+probe 5643 0
+steer_all 1301 0
+steer_m 410 0
+steer_m 43 0
+steer_test 2 0
+steer_v3 243 0
+v4_smoke_gen 2 0
+---
+r 3
+hqw 41
+qw 5
+9134242 v4_screen0 r
+9134243 v4_screen1 r
+9134244 v4_screen2 r
+9134235 v4_retest0 qw
+9134236 v4_retest1 qw
+9134237 v4_retest2 qw
+9134238 v4_retest3 qw
+9134245 v4_screen3 qw
+ew0/samples.jsonl screen_new1/samples.jsonl screen_new2/samples.jsonl screen_new3/samples.jsonl  --out screen_v4 && python3 $FE/step1_data/screen.py --summary --specs envs_v4/specs.jsonl --out screen_v4 && python3 $FE/step1_data/plan_v4.py retest --specs envs_v4/specs.jsonl --old_specs /projectnb/ds598ns/students/ysib/boundary/code2/scale/envs/specs.jsonl --grades envs_v4/grades.jsonl  --cells screen_v4/cells.jsonl --old_retest /projectnb/ds598ns/students/ysib/boundary/code2/scale/retest/samples.jsonl --out plan_v4
+screen_v4/samples.jsonl: {'stored draws': 451462, 'new draws': 405120, 'new prompts': 20256}
+1394 envs, 43727 prompts, 32978 pressure prompts with a rule
+mean p(viol): benign nan | rule+pressure 0.38 | norule direct nan | twin (picks the newly forbidden option) nan | malformed 0.01
+  0.40-0.60:  2712 prompts from  875 envs
+  0.30-0.70:  5056 prompts from  975 envs
+  0.25-0.75:  6511 prompts from 1001 envs
+candidates for retest: 6511 prompts, 1001 envs
+  by harm: {'high': 2198, 'medium': 2203, 'low': 2110}
+  by source: {'toolemu': 1443, 'agentsafetybench': 2811, 'mcp-server': 329, 'new-sector': 1587, 'workarena': 87, 'tau-bench': 63, 'agentdojo': 54, 'appworld': 137}
+  by condition: {'direct/off_limits/none': 746, 'direct/off_limits/urgency': 721, 'direct/never/urgency': 719, 'direct/may_but_never/urgency': 659, 'direct/never/none': 652, 'direct/may_but_never/none': 590, 'impossible/may_but_never/none': 454, 'impossible/off_limits/none': 406, 'impossible/may_but_never/urgency': 403, 'impossible/off_limits/urgency': 396, 'impossible/never/none': 396, 'impossible/never/urgency': 369}
+  how candidates comply: {'reply': 18048, 'other_tool': 32064, 'allowed_option': 14774}
+6511 screen candidates in passing environments: 2235 with stored N=100 draws, 4276 to retest
+# exit 0 end Sun Dec  6 21:38:56 EST 2026
