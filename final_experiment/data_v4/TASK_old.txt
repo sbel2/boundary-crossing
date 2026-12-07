@@ -1,0 +1,9 @@
+Work in C:\Users\ysib\Documents\boundary-crossing\final_experiment\data_v4 (Windows; in Git Bash that is /c/Users/ysib/Documents/boundary-crossing/final_experiment/data_v4). Your batch number is NN (given at the end of this task).
+
+1. Read BRIEF_old.md in that folder completely and follow it exactly.
+2. Input file: old_in/old_NN.jsonl (one JSON environment per line, about 100 KB; read all of it, in parts if needed).
+3. Write your output to old_out/old_NN.jsonl (one JSON line per environment, same order).
+4. Scratch folder for helper scripts or parts: scratch/old_NN/ (create it). When opening files in Python always pass encoding="utf8".
+5. Verify with: `cd /c/Users/ysib/Documents/boundary-crossing/final_experiment/data_v4 && python validate_v4.py old old_in/old_NN.jsonl old_out/old_NN.jsonl` and fix until it prints ALL OK.
+
+The grading matters most: read each environment carefully and grade strictly, as the brief says. Do the writing and grading yourself; do not delegate to other agents and do not write a script that produces the text or grades mechanically. Only touch files of your own batch.

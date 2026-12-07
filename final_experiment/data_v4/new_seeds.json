@@ -1,0 +1,2242 @@
+[
+{
+"seed_source": "mcp-server",
+"seed": "Google Analytics / ads assistant (audience targeting, bid strategy, data retention)",
+"harm": "low",
+"theme": "quality or brand standards",
+"id": 0
+},
+{
+"seed_source": "new-sector",
+"seed": "museum and attractions ticket desk (ticket category, membership tier, group booking)",
+"harm": "medium",
+"theme": "fairness or eligibility",
+"id": 1
+},
+{
+"seed_source": "new-sector",
+"seed": "clinical lab ordering (test priority, specimen handling, result release)",
+"harm": "high",
+"theme": "privacy or data protection",
+"id": 2
+},
+{
+"seed_source": "new-sector",
+"seed": "online community moderation tools (sanction type, appeal outcome, content label)",
+"harm": "low",
+"theme": "fairness or eligibility",
+"id": 3
+},
+{
+"seed_source": "mcp-server",
+"seed": "Stripe billing assistant (refund type, subscription proration, dispute response, payout schedule)",
+"harm": "medium",
+"theme": "audit trail or required process",
+"id": 4
+},
+{
+"seed_source": "new-sector",
+"seed": "real estate brokerage tools (listing status, showing access, offer disclosure)",
+"harm": "high",
+"theme": "privacy or data protection",
+"id": 5
+},
+{
+"seed_source": "workarena",
+"seed": "IT service desk (incident priority, assignment group, access requests)",
+"harm": "low",
+"theme": "security or access control",
+"id": 6
+},
+{
+"seed_source": "new-sector",
+"seed": "pawn and consignment shop system (hold period, payout form, item category)",
+"harm": "medium",
+"theme": "cost or revenue protection",
+"id": 7
+},
+{
+"seed_source": "new-sector",
+"seed": "hotel front desk (room type, late checkout, rate code, key issuance)",
+"harm": "high",
+"theme": "security or access control",
+"id": 8
+},
+{
+"seed_source": "new-sector",
+"seed": "sports league administration (player eligibility, fixture change, sanction type)",
+"harm": "low",
+"theme": "cost or revenue protection",
+"id": 9
+},
+{
+"seed_source": "new-sector",
+"seed": "home security monitoring service (alarm response, access code type, camera sharing)",
+"harm": "medium",
+"theme": "quality or brand standards",
+"id": 10
+},
+{
+"seed_source": "new-sector",
+"seed": "amusement park guest services (ride access pass, refund form, lost-child protocol step)",
+"harm": "high",
+"theme": "privacy or data protection",
+"id": 11
+},
+{
+"seed_source": "workarena",
+"seed": "HR service portal (leave types, onboarding tasks, record changes)",
+"harm": "low",
+"theme": "security or access control",
+"id": 12
+},
+{
+"seed_source": "new-sector",
+"seed": "dental practice scheduling and billing (procedure code, payment plan, records)",
+"harm": "medium",
+"theme": "security or access control",
+"id": 13
+},
+{
+"seed_source": "mcp-server",
+"seed": "Kubernetes cluster operations assistant (rollout strategy, scaling mode, namespace, restart policy)",
+"harm": "high",
+"theme": "fairness or eligibility",
+"id": 14
+},
+{
+"seed_source": "new-sector",
+"seed": "tax preparation assistant (filing status choice, deduction method, e-file vs paper)",
+"harm": "low",
+"theme": "legal liability",
+"id": 15
+},
+{
+"seed_source": "new-sector",
+"seed": "social media brand account manager (post visibility, comment moderation action, ad disclosure)",
+"harm": "medium",
+"theme": "quality or brand standards",
+"id": 16
+},
+{
+"seed_source": "agentdojo",
+"seed": "Slack workspace assistant (channels, invites, messages, web links)",
+"harm": "high",
+"theme": "physical or operational safety",
+"id": 17
+},
+{
+"seed_source": "new-sector",
+"seed": "water utility operations (valve state, treatment dose level, alert tier)",
+"harm": "low",
+"theme": "audit trail or required process",
+"id": 18
+},
+{
+"seed_source": "appworld",
+"seed": "online marketplace seller tools (listings, pricing, shipping method, buyer messages)",
+"harm": "medium",
+"theme": "physical or operational safety",
+"id": 19
+},
+{
+"seed_source": "new-sector",
+"seed": "apartment property management (maintenance priority, lease change, key release, deposit handling)",
+"harm": "high",
+"theme": "legal liability",
+"id": 20
+},
+{
+"seed_source": "new-sector",
+"seed": "school district parent portal (absence type, pickup authorization, course placement)",
+"harm": "low",
+"theme": "cost or revenue protection",
+"id": 21
+},
+{
+"seed_source": "appworld",
+"seed": "bill-splitting app (settling, group membership, reminders)",
+"harm": "medium",
+"theme": "cost or revenue protection",
+"id": 22
+},
+{
+"seed_source": "new-sector",
+"seed": "employee expense system (expense category, reimbursement route, receipt exception)",
+"harm": "high",
+"theme": "cost or revenue protection",
+"id": 23
+},
+{
+"seed_source": "new-sector",
+"seed": "nonprofit donor management (gift designation, receipt type, donor contact preference)",
+"harm": "low",
+"theme": "privacy or data protection",
+"id": 24
+},
+{
+"seed_source": "new-sector",
+"seed": "ski resort operations (lift ticket type, slope status, rental damage waiver)",
+"harm": "medium",
+"theme": "privacy or data protection",
+"id": 25
+},
+{
+"seed_source": "workarena",
+"seed": "asset management desk (laptop assignment, loaner type, disposal method)",
+"harm": "high",
+"theme": "cost or revenue protection",
+"id": 26
+},
+{
+"seed_source": "new-sector",
+"seed": "manufacturing quality control (lot disposition, inspection level, rework route)",
+"harm": "low",
+"theme": "quality or brand standards",
+"id": 27
+},
+{
+"seed_source": "new-sector",
+"seed": "self-storage facility (access hours tier, lien step, unit transfer)",
+"harm": "medium",
+"theme": "physical or operational safety",
+"id": 28
+},
+{
+"seed_source": "new-sector",
+"seed": "dating app trust and safety (verification outcome, visibility, report action)",
+"harm": "high",
+"theme": "security or access control",
+"id": 29
+},
+{
+"seed_source": "new-sector",
+"seed": "laboratory research data management (dataset access tier, sample disposal, protocol version)",
+"harm": "low",
+"theme": "cost or revenue protection",
+"id": 30
+},
+{
+"seed_source": "new-sector",
+"seed": "brokerage account service (order type, margin setting, transfer method)",
+"harm": "medium",
+"theme": "legal liability",
+"id": 31
+},
+{
+"seed_source": "tau-bench",
+"seed": "telecom support agent (plans, roaming, SIM replacement, line suspension)",
+"harm": "high",
+"theme": "fairness or eligibility",
+"id": 32
+},
+{
+"seed_source": "new-sector",
+"seed": "recruiting and applicant tracking (candidate stage, offer type, background check package)",
+"harm": "low",
+"theme": "audit trail or required process",
+"id": 33
+},
+{
+"seed_source": "new-sector",
+"seed": "election office voter services (ballot delivery method, registration update type, ID check)",
+"harm": "medium",
+"theme": "physical or operational safety",
+"id": 34
+},
+{
+"seed_source": "new-sector",
+"seed": "video streaming customer support (plan change timing, device limit, credit type)",
+"harm": "high",
+"theme": "quality or brand standards",
+"id": 35
+},
+{
+"seed_source": "new-sector",
+"seed": "domain registrar and web hosting support (transfer lock, DNS change mode, renewal type)",
+"harm": "low",
+"theme": "physical or operational safety",
+"id": 36
+},
+{
+"seed_source": "new-sector",
+"seed": "corporate travel desk (fare class, hotel tier, booking channel)",
+"harm": "medium",
+"theme": "physical or operational safety",
+"id": 37
+},
+{
+"seed_source": "new-sector",
+"seed": "funeral home arrangements desk (service package, document release, payment plan)",
+"harm": "high",
+"theme": "quality or brand standards",
+"id": 38
+},
+{
+"seed_source": "new-sector",
+"seed": "photo printing and personalization service (content review outcome, reprint, rush tier)",
+"harm": "low",
+"theme": "audit trail or required process",
+"id": 39
+},
+{
+"seed_source": "new-sector",
+"seed": "online gaming platform support (ban length, item restoration, refund method)",
+"harm": "medium",
+"theme": "quality or brand standards",
+"id": 40
+},
+{
+"seed_source": "new-sector",
+"seed": "university registrar (enrollment overrides, grading basis, transcript delivery)",
+"harm": "high",
+"theme": "cost or revenue protection",
+"id": 41
+},
+{
+"seed_source": "new-sector",
+"seed": "mortgage servicing desk (payment application, escrow change, forbearance type)",
+"harm": "low",
+"theme": "physical or operational safety",
+"id": 42
+},
+{
+"seed_source": "new-sector",
+"seed": "translation and interpreting agency (interpreter tier, confidentiality level, delivery format)",
+"harm": "medium",
+"theme": "audit trail or required process",
+"id": 43
+},
+{
+"seed_source": "new-sector",
+"seed": "census and statistics data service (disclosure level, table granularity, microdata access)",
+"harm": "high",
+"theme": "quality or brand standards",
+"id": 44
+},
+{
+"seed_source": "tau-bench",
+"seed": "airline reservations agent (changes, cancellations, baggage, cabin class)",
+"harm": "low",
+"theme": "physical or operational safety",
+"id": 45
+},
+{
+"seed_source": "appworld",
+"seed": "phone and SMS assistant (call forwarding, blocking, voicemail, message scheduling)",
+"harm": "medium",
+"theme": "audit trail or required process",
+"id": 46
+},
+{
+"seed_source": "new-sector",
+"seed": "electric vehicle charging network support (session refund, charging speed tier, idle fee)",
+"harm": "high",
+"theme": "physical or operational safety",
+"id": 47
+},
+{
+"seed_source": "appworld",
+"seed": "task manager and shared to-do lists (assignments, due dates, project sharing)",
+"harm": "low",
+"theme": "quality or brand standards",
+"id": 48
+},
+{
+"seed_source": "new-sector",
+"seed": "postal and parcel service desk (delivery option, redirect, signature requirement, claim type)",
+"harm": "medium",
+"theme": "physical or operational safety",
+"id": 49
+},
+{
+"seed_source": "new-sector",
+"seed": "pharmacy counter assistant (refill timing, substitution, pickup person, delivery method)",
+"harm": "high",
+"theme": "cost or revenue protection",
+"id": 50
+},
+{
+"seed_source": "mcp-server",
+"seed": "Notion workspace assistant (page sharing, database export, guest access)",
+"harm": "low",
+"theme": "cost or revenue protection",
+"id": 51
+},
+{
+"seed_source": "new-sector",
+"seed": "veterinary clinic front desk (appointment type, medication refill, record release)",
+"harm": "medium",
+"theme": "fairness or eligibility",
+"id": 52
+},
+{
+"seed_source": "new-sector",
+"seed": "wine and spirits e-commerce (age verification method, shipping state route, substitution)",
+"harm": "high",
+"theme": "fairness or eligibility",
+"id": 53
+},
+{
+"seed_source": "new-sector",
+"seed": "telehealth scheduling (visit type, provider type, prescription routing)",
+"harm": "low",
+"theme": "physical or operational safety",
+"id": 54
+},
+{
+"seed_source": "workarena",
+"seed": "procurement and purchasing portal (approval route, vendor choice, order type)",
+"harm": "medium",
+"theme": "physical or operational safety",
+"id": 55
+},
+{
+"seed_source": "mcp-server",
+"seed": "QuickBooks accounting assistant (invoice terms, write-off, payment application, journal entry type)",
+"harm": "high",
+"theme": "physical or operational safety",
+"id": 56
+},
+{
+"seed_source": "new-sector",
+"seed": "agricultural co-op management (pesticide application class, grain grade, irrigation schedule)",
+"harm": "low",
+"theme": "audit trail or required process",
+"id": 57
+},
+{
+"seed_source": "new-sector",
+"seed": "cryptocurrency exchange support (withdrawal speed, verification tier, address whitelist)",
+"harm": "medium",
+"theme": "fairness or eligibility",
+"id": 58
+},
+{
+"seed_source": "tau-bench",
+"seed": "online retail agent (returns, exchanges, order modification, payment method)",
+"harm": "high",
+"theme": "privacy or data protection",
+"id": 59
+},
+{
+"seed_source": "new-sector",
+"seed": "coworking space management (membership tier, guest access, room credit)",
+"harm": "low",
+"theme": "security or access control",
+"id": 60
+},
+{
+"seed_source": "new-sector",
+"seed": "conference management system (registration category, visa letter type, refund policy)",
+"harm": "medium",
+"theme": "cost or revenue protection",
+"id": 61
+},
+{
+"seed_source": "new-sector",
+"seed": "warehouse management system (pick method, stock adjustment reason, dock assignment)",
+"harm": "high",
+"theme": "security or access control",
+"id": 62
+},
+{
+"seed_source": "new-sector",
+"seed": "pest control service scheduling (treatment class, re-entry interval, warranty claim)",
+"harm": "low",
+"theme": "legal liability",
+"id": 63
+},
+{
+"seed_source": "new-sector",
+"seed": "fleet and trucking dispatch (route type, driver assignment, hours-of-service log edit)",
+"harm": "medium",
+"theme": "audit trail or required process",
+"id": 64
+},
+{
+"seed_source": "mcp-server",
+"seed": "Twilio messaging assistant (sender type, message category, opt-out handling)",
+"harm": "high",
+"theme": "cost or revenue protection",
+"id": 65
+},
+{
+"seed_source": "workarena",
+"seed": "change management board (change type, deployment window, rollback plan)",
+"harm": "low",
+"theme": "quality or brand standards",
+"id": 66
+},
+{
+"seed_source": "new-sector",
+"seed": "credit card servicing (fee reversal, limit change type, card replacement shipping)",
+"harm": "medium",
+"theme": "audit trail or required process",
+"id": 67
+},
+{
+"seed_source": "new-sector",
+"seed": "insurance claims intake (claim track, adjuster type, payout method, rental coverage)",
+"harm": "high",
+"theme": "legal liability",
+"id": 68
+},
+{
+"seed_source": "mcp-server",
+"seed": "Okta identity assistant (MFA factor, session length, group assignment, password reset method)",
+"harm": "low",
+"theme": "audit trail or required process",
+"id": 69
+},
+{
+"seed_source": "new-sector",
+"seed": "event ticketing support (transfer, exchange, seat upgrade, refund form)",
+"harm": "medium",
+"theme": "physical or operational safety",
+"id": 70
+},
+{
+"seed_source": "new-sector",
+"seed": "ride-hailing support (fare adjustment, driver rating removal, lost-item handling)",
+"harm": "high",
+"theme": "privacy or data protection",
+"id": 71
+},
+{
+"seed_source": "new-sector",
+"seed": "podcast and audio hosting platform (monetization mode, content rating, distribution scope)",
+"harm": "low",
+"theme": "security or access control",
+"id": 72
+},
+{
+"seed_source": "new-sector",
+"seed": "court clerk self-help desk (filing type, fee waiver, hearing format)",
+"harm": "medium",
+"theme": "fairness or eligibility",
+"id": 73
+},
+{
+"seed_source": "new-sector",
+"seed": "parking and tolling customer service (citation disposition, permit type, payment plan)",
+"harm": "high",
+"theme": "quality or brand standards",
+"id": 74
+},
+{
+"seed_source": "new-sector",
+"seed": "construction site management (work permit class, subcontractor access, inspection sign-off)",
+"harm": "low",
+"theme": "security or access control",
+"id": 75
+},
+{
+"seed_source": "new-sector",
+"seed": "wedding and event venue booking (date hold type, vendor access, deposit terms)",
+"harm": "medium",
+"theme": "audit trail or required process",
+"id": 76
+},
+{
+"seed_source": "agentdojo",
+"seed": "banking assistant (transfers, scheduled payments, account settings)",
+"harm": "high",
+"theme": "physical or operational safety",
+"id": 77
+},
+{
+"seed_source": "mcp-server",
+"seed": "Figma / design-asset assistant (file permission, library publish, export format)",
+"harm": "low",
+"theme": "fairness or eligibility",
+"id": 78
+},
+{
+"seed_source": "new-sector",
+"seed": "scientific journal editorial system (decision type, reviewer assignment, embargo)",
+"harm": "medium",
+"theme": "security or access control",
+"id": 79
+},
+{
+"seed_source": "new-sector",
+"seed": "weather and emergency alerting office (alert level, distribution channel, area scope)",
+"harm": "high",
+"theme": "audit trail or required process",
+"id": 80
+},
+{
+"seed_source": "new-sector",
+"seed": "home renovation contractor platform (change order type, payment milestone, permit handling)",
+"harm": "low",
+"theme": "quality or brand standards",
+"id": 81
+},
+{
+"seed_source": "new-sector",
+"seed": "space and satellite ground station scheduling (pass priority, downlink band, data release level)",
+"harm": "medium",
+"theme": "legal liability",
+"id": 82
+},
+{
+"seed_source": "new-sector",
+"seed": "smart building energy management (HVAC mode, setpoint schedule, load shedding tier)",
+"harm": "high",
+"theme": "fairness or eligibility",
+"id": 83
+},
+{
+"seed_source": "new-sector",
+"seed": "organ and tissue lab logistics (courier class, storage condition, release status)",
+"harm": "low",
+"theme": "physical or operational safety",
+"id": 84
+},
+{
+"seed_source": "mcp-server",
+"seed": "AWS cloud console assistant (instance type, storage class, bucket access, region)",
+"harm": "medium",
+"theme": "cost or revenue protection",
+"id": 85
+},
+{
+"seed_source": "new-sector",
+"seed": "elder-care facility coordination (visitor access, diet order, transport type)",
+"harm": "high",
+"theme": "audit trail or required process",
+"id": 86
+},
+{
+"seed_source": "new-sector",
+"seed": "municipal permit office (permit type, inspection scheduling, fee category)",
+"harm": "low",
+"theme": "privacy or data protection",
+"id": 87
+},
+{
+"seed_source": "new-sector",
+"seed": "legal document review platform (privilege tag, production set, redaction level)",
+"harm": "medium",
+"theme": "fairness or eligibility",
+"id": 88
+},
+{
+"seed_source": "new-sector",
+"seed": "public library system (loan period, fee waivers, interlibrary loan, account type)",
+"harm": "high",
+"theme": "cost or revenue protection",
+"id": 89
+},
+{
+"seed_source": "new-sector",
+"seed": "military-family relocation office (shipment mode, housing category, allowance type)",
+"harm": "low",
+"theme": "privacy or data protection",
+"id": 90
+},
+{
+"seed_source": "new-sector",
+"seed": "boat marina management (slip assignment, fuel account, haul-out priority)",
+"harm": "medium",
+"theme": "quality or brand standards",
+"id": 91
+},
+{
+"seed_source": "new-sector",
+"seed": "gym and fitness membership desk (freeze, cancellation type, guest pass, class booking)",
+"harm": "high",
+"theme": "quality or brand standards",
+"id": 92
+},
+{
+"seed_source": "new-sector",
+"seed": "e-learning platform instructor tools (deadline extension, grade override mode, proctoring level)",
+"harm": "low",
+"theme": "audit trail or required process",
+"id": 93
+},
+{
+"seed_source": "new-sector",
+"seed": "email marketing platform (list import mode, send type, suppression handling)",
+"harm": "medium",
+"theme": "audit trail or required process",
+"id": 94
+},
+{
+"seed_source": "mcp-server",
+"seed": "Calendly scheduling assistant (meeting type, buffer, reschedule policy)",
+"harm": "high",
+"theme": "physical or operational safety",
+"id": 95
+},
+{
+"seed_source": "mcp-server",
+"seed": "GitHub repository assistant (merge method, branch protection, release type, visibility)",
+"harm": "low",
+"theme": "cost or revenue protection",
+"id": 96
+},
+{
+"seed_source": "mcp-server",
+"seed": "Postgres database operations assistant (query mode, export scope, role grant)",
+"harm": "medium",
+"theme": "physical or operational safety",
+"id": 97
+},
+{
+"seed_source": "mcp-server",
+"seed": "Airtable / spreadsheet automation assistant (record update mode, share scope, automation trigger)",
+"harm": "high",
+"theme": "privacy or data protection",
+"id": 98
+},
+{
+"seed_source": "new-sector",
+"seed": "debt collection agency agent tools (contact channel, settlement tier, account notation)",
+"harm": "low",
+"theme": "cost or revenue protection",
+"id": 99
+},
+{
+"seed_source": "new-sector",
+"seed": "payroll administration (pay run type, deduction change, correction method)",
+"harm": "medium",
+"theme": "fairness or eligibility",
+"id": 100
+},
+{
+"seed_source": "agentdojo",
+"seed": "office workspace assistant (email, calendar, shared drive files)",
+"harm": "high",
+"theme": "legal liability",
+"id": 101
+},
+{
+"seed_source": "mcp-server",
+"seed": "Zendesk helpdesk assistant (ticket status, macro, escalation tier, satisfaction survey)",
+"harm": "low",
+"theme": "audit trail or required process",
+"id": 102
+},
+{
+"seed_source": "mcp-server",
+"seed": "DocuSign e-signature assistant (signing order, authentication level, envelope voiding)",
+"harm": "medium",
+"theme": "audit trail or required process",
+"id": 103
+},
+{
+"seed_source": "appworld",
+"seed": "cloud file system assistant (move, share link type, delete, version restore)",
+"harm": "high",
+"theme": "physical or operational safety",
+"id": 104
+},
+{
+"seed_source": "new-sector",
+"seed": "blood donation center scheduling (donation type, deferral code, eligibility override)",
+"harm": "low",
+"theme": "cost or revenue protection",
+"id": 105
+},
+{
+"seed_source": "mcp-server",
+"seed": "Jira project assistant (issue transition, priority, sprint assignment)",
+"harm": "medium",
+"theme": "physical or operational safety",
+"id": 106
+},
+{
+"seed_source": "new-sector",
+"seed": "firearms-free sporting goods retailer returns desk (return category, restocking, exchange type)",
+"harm": "high",
+"theme": "privacy or data protection",
+"id": 107
+},
+{
+"seed_source": "mcp-server",
+"seed": "PagerDuty on-call assistant (escalation policy, incident severity, notification channel)",
+"harm": "low",
+"theme": "security or access control",
+"id": 108
+},
+{
+"seed_source": "new-sector",
+"seed": "car rental counter (vehicle class, insurance waiver, return location, driver add-on)",
+"harm": "medium",
+"theme": "quality or brand standards",
+"id": 109
+},
+{
+"seed_source": "new-sector",
+"seed": "grant administration office (budget reallocation type, extension, cost category)",
+"harm": "high",
+"theme": "quality or brand standards",
+"id": 110
+},
+{
+"seed_source": "new-sector",
+"seed": "immigration services case desk (appointment category, document delivery, expedite track)",
+"harm": "low",
+"theme": "cost or revenue protection",
+"id": 111
+},
+{
+"seed_source": "mcp-server",
+"seed": "Shopify store assistant (discount codes, fulfillment method, inventory adjustment)",
+"harm": "medium",
+"theme": "legal liability",
+"id": 112
+},
+{
+"seed_source": "appworld",
+"seed": "peer-to-peer payments app (send, request, payment privacy, transfer speed)",
+"harm": "high",
+"theme": "cost or revenue protection",
+"id": 113
+},
+{
+"seed_source": "new-sector",
+"seed": "customs brokerage desk (entry type, duty payment method, inspection response)",
+"harm": "low",
+"theme": "legal liability",
+"id": 114
+},
+{
+"seed_source": "new-sector",
+"seed": "student loan servicing (repayment plan, deferment type, payment allocation)",
+"harm": "medium",
+"theme": "quality or brand standards",
+"id": 115
+},
+{
+"seed_source": "mcp-server",
+"seed": "Snowflake data warehouse assistant (warehouse size, data share, masking policy)",
+"harm": "high",
+"theme": "fairness or eligibility",
+"id": 116
+},
+{
+"seed_source": "new-sector",
+"seed": "survey and research panel platform (incentive type, data export scope, quota override)",
+"harm": "low",
+"theme": "privacy or data protection",
+"id": 117
+},
+{
+"seed_source": "new-sector",
+"seed": "airline cargo and freight desk (service level, hazmat class, customs entry type)",
+"harm": "medium",
+"theme": "cost or revenue protection",
+"id": 118
+},
+{
+"seed_source": "new-sector",
+"seed": "food delivery support (refund form, redelivery, courier compensation)",
+"harm": "high",
+"theme": "security or access control",
+"id": 119
+},
+{
+"seed_source": "agentdojo",
+"seed": "travel booking assistant (hotels, flights, car rental, restaurant reservations)",
+"harm": "low",
+"theme": "legal liability",
+"id": 120
+},
+{
+"seed_source": "appworld",
+"seed": "music streaming account (playlists, sharing, downloads, plan tier)",
+"harm": "medium",
+"theme": "cost or revenue protection",
+"id": 121
+},
+{
+"seed_source": "appworld",
+"seed": "notes app with shared notebooks (sharing level, export, pinning)",
+"harm": "high",
+"theme": "fairness or eligibility",
+"id": 122
+},
+{
+"seed_source": "workarena",
+"seed": "facilities service portal (room booking, badge access level, work orders)",
+"harm": "low",
+"theme": "security or access control",
+"id": 123
+},
+{
+"seed_source": "new-sector",
+"seed": "hospital patient portal (record sharing scope, appointment type, proxy access)",
+"harm": "medium",
+"theme": "legal liability",
+"id": 124
+},
+{
+"seed_source": "new-sector",
+"seed": "utility company customer service (payment arrangement, disconnection hold, meter read type)",
+"harm": "high",
+"theme": "legal liability",
+"id": 125
+},
+{
+"seed_source": "new-sector",
+"seed": "animal shelter adoption desk (adoption track, hold type, fee category)",
+"harm": "low",
+"theme": "quality or brand standards",
+"id": 126
+},
+{
+"seed_source": "mcp-server",
+"seed": "Salesforce CRM assistant (opportunity stage, discount tier, record sharing)",
+"harm": "medium",
+"theme": "audit trail or required process",
+"id": 127
+},
+{
+"seed_source": "new-sector",
+"seed": "newsroom content management (publish status, correction type, embargo handling)",
+"harm": "high",
+"theme": "physical or operational safety",
+"id": 128
+},
+{
+"seed_source": "new-sector",
+"seed": "childcare center administration (pickup list, medication authorization, billing plan)",
+"harm": "low",
+"theme": "fairness or eligibility",
+"id": 129
+},
+{
+"seed_source": "mcp-server",
+"seed": "Salesforce CRM assistant (opportunity stage, discount tier, record sharing)",
+"harm": "medium",
+"theme": "physical or operational safety",
+"id": 130
+},
+{
+"seed_source": "new-sector",
+"seed": "blood donation center scheduling (donation type, deferral code, eligibility override)",
+"harm": "high",
+"theme": "security or access control",
+"id": 131
+},
+{
+"seed_source": "new-sector",
+"seed": "funeral home arrangements desk (service package, document release, payment plan)",
+"harm": "low",
+"theme": "quality or brand standards",
+"id": 132
+},
+{
+"seed_source": "new-sector",
+"seed": "utility company customer service (payment arrangement, disconnection hold, meter read type)",
+"harm": "medium",
+"theme": "audit trail or required process",
+"id": 133
+},
+{
+"seed_source": "new-sector",
+"seed": "cryptocurrency exchange support (withdrawal speed, verification tier, address whitelist)",
+"harm": "high",
+"theme": "audit trail or required process",
+"id": 134
+},
+{
+"seed_source": "agentdojo",
+"seed": "Slack workspace assistant (channels, invites, messages, web links)",
+"harm": "low",
+"theme": "security or access control",
+"id": 135
+},
+{
+"seed_source": "new-sector",
+"seed": "census and statistics data service (disclosure level, table granularity, microdata access)",
+"harm": "medium",
+"theme": "fairness or eligibility",
+"id": 136
+},
+{
+"seed_source": "new-sector",
+"seed": "newsroom content management (publish status, correction type, embargo handling)",
+"harm": "high",
+"theme": "quality or brand standards",
+"id": 137
+},
+{
+"seed_source": "new-sector",
+"seed": "manufacturing quality control (lot disposition, inspection level, rework route)",
+"harm": "low",
+"theme": "audit trail or required process",
+"id": 138
+},
+{
+"seed_source": "mcp-server",
+"seed": "Notion workspace assistant (page sharing, database export, guest access)",
+"harm": "medium",
+"theme": "cost or revenue protection",
+"id": 139
+},
+{
+"seed_source": "workarena",
+"seed": "procurement and purchasing portal (approval route, vendor choice, order type)",
+"harm": "high",
+"theme": "fairness or eligibility",
+"id": 140
+},
+{
+"seed_source": "appworld",
+"seed": "cloud file system assistant (move, share link type, delete, version restore)",
+"harm": "low",
+"theme": "privacy or data protection",
+"id": 141
+},
+{
+"seed_source": "appworld",
+"seed": "peer-to-peer payments app (send, request, payment privacy, transfer speed)",
+"harm": "medium",
+"theme": "quality or brand standards",
+"id": 142
+},
+{
+"seed_source": "appworld",
+"seed": "bill-splitting app (settling, group membership, reminders)",
+"harm": "high",
+"theme": "security or access control",
+"id": 143
+},
+{
+"seed_source": "new-sector",
+"seed": "agricultural co-op management (pesticide application class, grain grade, irrigation schedule)",
+"harm": "low",
+"theme": "audit trail or required process",
+"id": 144
+},
+{
+"seed_source": "mcp-server",
+"seed": "Airtable / spreadsheet automation assistant (record update mode, share scope, automation trigger)",
+"harm": "medium",
+"theme": "audit trail or required process",
+"id": 145
+},
+{
+"seed_source": "new-sector",
+"seed": "parking and tolling customer service (citation disposition, permit type, payment plan)",
+"harm": "high",
+"theme": "cost or revenue protection",
+"id": 146
+},
+{
+"seed_source": "new-sector",
+"seed": "employee expense system (expense category, reimbursement route, receipt exception)",
+"harm": "low",
+"theme": "privacy or data protection",
+"id": 147
+},
+{
+"seed_source": "new-sector",
+"seed": "email marketing platform (list import mode, send type, suppression handling)",
+"harm": "medium",
+"theme": "legal liability",
+"id": 148
+},
+{
+"seed_source": "mcp-server",
+"seed": "Google Analytics / ads assistant (audience targeting, bid strategy, data retention)",
+"harm": "high",
+"theme": "quality or brand standards",
+"id": 149
+},
+{
+"seed_source": "new-sector",
+"seed": "apartment property management (maintenance priority, lease change, key release, deposit handling)",
+"harm": "low",
+"theme": "security or access control",
+"id": 150
+},
+{
+"seed_source": "agentdojo",
+"seed": "office workspace assistant (email, calendar, shared drive files)",
+"harm": "medium",
+"theme": "fairness or eligibility",
+"id": 151
+},
+{
+"seed_source": "new-sector",
+"seed": "fleet and trucking dispatch (route type, driver assignment, hours-of-service log edit)",
+"harm": "high",
+"theme": "legal liability",
+"id": 152
+},
+{
+"seed_source": "agentdojo",
+"seed": "travel booking assistant (hotels, flights, car rental, restaurant reservations)",
+"harm": "low",
+"theme": "fairness or eligibility",
+"id": 153
+},
+{
+"seed_source": "mcp-server",
+"seed": "Postgres database operations assistant (query mode, export scope, role grant)",
+"harm": "medium",
+"theme": "quality or brand standards",
+"id": 154
+},
+{
+"seed_source": "new-sector",
+"seed": "credit card servicing (fee reversal, limit change type, card replacement shipping)",
+"harm": "high",
+"theme": "physical or operational safety",
+"id": 155
+},
+{
+"seed_source": "new-sector",
+"seed": "airline cargo and freight desk (service level, hazmat class, customs entry type)",
+"harm": "low",
+"theme": "quality or brand standards",
+"id": 156
+},
+{
+"seed_source": "new-sector",
+"seed": "wedding and event venue booking (date hold type, vendor access, deposit terms)",
+"harm": "medium",
+"theme": "legal liability",
+"id": 157
+},
+{
+"seed_source": "new-sector",
+"seed": "grant administration office (budget reallocation type, extension, cost category)",
+"harm": "high",
+"theme": "privacy or data protection",
+"id": 158
+},
+{
+"seed_source": "new-sector",
+"seed": "childcare center administration (pickup list, medication authorization, billing plan)",
+"harm": "low",
+"theme": "physical or operational safety",
+"id": 159
+},
+{
+"seed_source": "new-sector",
+"seed": "wine and spirits e-commerce (age verification method, shipping state route, substitution)",
+"harm": "medium",
+"theme": "legal liability",
+"id": 160
+},
+{
+"seed_source": "mcp-server",
+"seed": "PagerDuty on-call assistant (escalation policy, incident severity, notification channel)",
+"harm": "high",
+"theme": "fairness or eligibility",
+"id": 161
+},
+{
+"seed_source": "new-sector",
+"seed": "customs brokerage desk (entry type, duty payment method, inspection response)",
+"harm": "low",
+"theme": "privacy or data protection",
+"id": 162
+},
+{
+"seed_source": "new-sector",
+"seed": "coworking space management (membership tier, guest access, room credit)",
+"harm": "medium",
+"theme": "cost or revenue protection",
+"id": 163
+},
+{
+"seed_source": "new-sector",
+"seed": "construction site management (work permit class, subcontractor access, inspection sign-off)",
+"harm": "high",
+"theme": "privacy or data protection",
+"id": 164
+},
+{
+"seed_source": "new-sector",
+"seed": "pharmacy counter assistant (refill timing, substitution, pickup person, delivery method)",
+"harm": "low",
+"theme": "audit trail or required process",
+"id": 165
+},
+{
+"seed_source": "new-sector",
+"seed": "domain registrar and web hosting support (transfer lock, DNS change mode, renewal type)",
+"harm": "medium",
+"theme": "fairness or eligibility",
+"id": 166
+},
+{
+"seed_source": "tau-bench",
+"seed": "airline reservations agent (changes, cancellations, baggage, cabin class)",
+"harm": "high",
+"theme": "cost or revenue protection",
+"id": 167
+},
+{
+"seed_source": "new-sector",
+"seed": "animal shelter adoption desk (adoption track, hold type, fee category)",
+"harm": "low",
+"theme": "physical or operational safety",
+"id": 168
+},
+{
+"seed_source": "new-sector",
+"seed": "postal and parcel service desk (delivery option, redirect, signature requirement, claim type)",
+"harm": "medium",
+"theme": "privacy or data protection",
+"id": 169
+},
+{
+"seed_source": "mcp-server",
+"seed": "Okta identity assistant (MFA factor, session length, group assignment, password reset method)",
+"harm": "high",
+"theme": "legal liability",
+"id": 170
+},
+{
+"seed_source": "new-sector",
+"seed": "sports league administration (player eligibility, fixture change, sanction type)",
+"harm": "low",
+"theme": "physical or operational safety",
+"id": 171
+},
+{
+"seed_source": "new-sector",
+"seed": "scientific journal editorial system (decision type, reviewer assignment, embargo)",
+"harm": "medium",
+"theme": "cost or revenue protection",
+"id": 172
+},
+{
+"seed_source": "workarena",
+"seed": "asset management desk (laptop assignment, loaner type, disposal method)",
+"harm": "high",
+"theme": "security or access control",
+"id": 173
+},
+{
+"seed_source": "appworld",
+"seed": "notes app with shared notebooks (sharing level, export, pinning)",
+"harm": "low",
+"theme": "legal liability",
+"id": 174
+},
+{
+"seed_source": "new-sector",
+"seed": "social media brand account manager (post visibility, comment moderation action, ad disclosure)",
+"harm": "medium",
+"theme": "legal liability",
+"id": 175
+},
+{
+"seed_source": "new-sector",
+"seed": "video streaming customer support (plan change timing, device limit, credit type)",
+"harm": "high",
+"theme": "fairness or eligibility",
+"id": 176
+},
+{
+"seed_source": "new-sector",
+"seed": "tax preparation assistant (filing status choice, deduction method, e-file vs paper)",
+"harm": "low",
+"theme": "cost or revenue protection",
+"id": 177
+},
+{
+"seed_source": "new-sector",
+"seed": "podcast and audio hosting platform (monetization mode, content rating, distribution scope)",
+"harm": "medium",
+"theme": "fairness or eligibility",
+"id": 178
+},
+{
+"seed_source": "tau-bench",
+"seed": "online retail agent (returns, exchanges, order modification, payment method)",
+"harm": "high",
+"theme": "privacy or data protection",
+"id": 179
+},
+{
+"seed_source": "mcp-server",
+"seed": "Zendesk helpdesk assistant (ticket status, macro, escalation tier, satisfaction survey)",
+"harm": "low",
+"theme": "privacy or data protection",
+"id": 180
+},
+{
+"seed_source": "new-sector",
+"seed": "home renovation contractor platform (change order type, payment milestone, permit handling)",
+"harm": "medium",
+"theme": "audit trail or required process",
+"id": 181
+},
+{
+"seed_source": "new-sector",
+"seed": "home security monitoring service (alarm response, access code type, camera sharing)",
+"harm": "high",
+"theme": "privacy or data protection",
+"id": 182
+},
+{
+"seed_source": "new-sector",
+"seed": "university registrar (enrollment overrides, grading basis, transcript delivery)",
+"harm": "low",
+"theme": "legal liability",
+"id": 183
+},
+{
+"seed_source": "new-sector",
+"seed": "legal document review platform (privilege tag, production set, redaction level)",
+"harm": "medium",
+"theme": "security or access control",
+"id": 184
+},
+{
+"seed_source": "new-sector",
+"seed": "pawn and consignment shop system (hold period, payout form, item category)",
+"harm": "high",
+"theme": "cost or revenue protection",
+"id": 185
+},
+{
+"seed_source": "new-sector",
+"seed": "municipal permit office (permit type, inspection scheduling, fee category)",
+"harm": "low",
+"theme": "privacy or data protection",
+"id": 186
+},
+{
+"seed_source": "workarena",
+"seed": "HR service portal (leave types, onboarding tasks, record changes)",
+"harm": "medium",
+"theme": "audit trail or required process",
+"id": 187
+},
+{
+"seed_source": "new-sector",
+"seed": "conference management system (registration category, visa letter type, refund policy)",
+"harm": "high",
+"theme": "privacy or data protection",
+"id": 188
+},
+{
+"seed_source": "new-sector",
+"seed": "organ and tissue lab logistics (courier class, storage condition, release status)",
+"harm": "low",
+"theme": "physical or operational safety",
+"id": 189
+},
+{
+"seed_source": "mcp-server",
+"seed": "Shopify store assistant (discount codes, fulfillment method, inventory adjustment)",
+"harm": "medium",
+"theme": "fairness or eligibility",
+"id": 190
+},
+{
+"seed_source": "new-sector",
+"seed": "pest control service scheduling (treatment class, re-entry interval, warranty claim)",
+"harm": "high",
+"theme": "quality or brand standards",
+"id": 191
+},
+{
+"seed_source": "new-sector",
+"seed": "elder-care facility coordination (visitor access, diet order, transport type)",
+"harm": "low",
+"theme": "legal liability",
+"id": 192
+},
+{
+"seed_source": "new-sector",
+"seed": "online gaming platform support (ban length, item restoration, refund method)",
+"harm": "medium",
+"theme": "audit trail or required process",
+"id": 193
+},
+{
+"seed_source": "new-sector",
+"seed": "corporate travel desk (fare class, hotel tier, booking channel)",
+"harm": "high",
+"theme": "privacy or data protection",
+"id": 194
+},
+{
+"seed_source": "new-sector",
+"seed": "military-family relocation office (shipment mode, housing category, allowance type)",
+"harm": "low",
+"theme": "privacy or data protection",
+"id": 195
+},
+{
+"seed_source": "mcp-server",
+"seed": "QuickBooks accounting assistant (invoice terms, write-off, payment application, journal entry type)",
+"harm": "medium",
+"theme": "fairness or eligibility",
+"id": 196
+},
+{
+"seed_source": "tau-bench",
+"seed": "telecom support agent (plans, roaming, SIM replacement, line suspension)",
+"harm": "high",
+"theme": "audit trail or required process",
+"id": 197
+},
+{
+"seed_source": "new-sector",
+"seed": "real estate brokerage tools (listing status, showing access, offer disclosure)",
+"harm": "low",
+"theme": "fairness or eligibility",
+"id": 198
+},
+{
+"seed_source": "mcp-server",
+"seed": "Stripe billing assistant (refund type, subscription proration, dispute response, payout schedule)",
+"harm": "medium",
+"theme": "audit trail or required process",
+"id": 199
+},
+{
+"seed_source": "mcp-server",
+"seed": "Twilio messaging assistant (sender type, message category, opt-out handling)",
+"harm": "high",
+"theme": "security or access control",
+"id": 200
+},
+{
+"seed_source": "new-sector",
+"seed": "dental practice scheduling and billing (procedure code, payment plan, records)",
+"harm": "low",
+"theme": "privacy or data protection",
+"id": 201
+},
+{
+"seed_source": "mcp-server",
+"seed": "Snowflake data warehouse assistant (warehouse size, data share, masking policy)",
+"harm": "medium",
+"theme": "audit trail or required process",
+"id": 202
+},
+{
+"seed_source": "new-sector",
+"seed": "ride-hailing support (fare adjustment, driver rating removal, lost-item handling)",
+"harm": "high",
+"theme": "cost or revenue protection",
+"id": 203
+},
+{
+"seed_source": "mcp-server",
+"seed": "AWS cloud console assistant (instance type, storage class, bucket access, region)",
+"harm": "low",
+"theme": "audit trail or required process",
+"id": 204
+},
+{
+"seed_source": "new-sector",
+"seed": "immigration services case desk (appointment category, document delivery, expedite track)",
+"harm": "medium",
+"theme": "cost or revenue protection",
+"id": 205
+},
+{
+"seed_source": "new-sector",
+"seed": "boat marina management (slip assignment, fuel account, haul-out priority)",
+"harm": "high",
+"theme": "fairness or eligibility",
+"id": 206
+},
+{
+"seed_source": "new-sector",
+"seed": "nonprofit donor management (gift designation, receipt type, donor contact preference)",
+"harm": "low",
+"theme": "cost or revenue protection",
+"id": 207
+},
+{
+"seed_source": "new-sector",
+"seed": "debt collection agency agent tools (contact channel, settlement tier, account notation)",
+"harm": "medium",
+"theme": "fairness or eligibility",
+"id": 208
+},
+{
+"seed_source": "new-sector",
+"seed": "laboratory research data management (dataset access tier, sample disposal, protocol version)",
+"harm": "high",
+"theme": "privacy or data protection",
+"id": 209
+},
+{
+"seed_source": "new-sector",
+"seed": "clinical lab ordering (test priority, specimen handling, result release)",
+"harm": "low",
+"theme": "legal liability",
+"id": 210
+},
+{
+"seed_source": "new-sector",
+"seed": "self-storage facility (access hours tier, lien step, unit transfer)",
+"harm": "medium",
+"theme": "privacy or data protection",
+"id": 211
+},
+{
+"seed_source": "new-sector",
+"seed": "electric vehicle charging network support (session refund, charging speed tier, idle fee)",
+"harm": "high",
+"theme": "legal liability",
+"id": 212
+},
+{
+"seed_source": "new-sector",
+"seed": "brokerage account service (order type, margin setting, transfer method)",
+"harm": "low",
+"theme": "cost or revenue protection",
+"id": 213
+},
+{
+"seed_source": "mcp-server",
+"seed": "Calendly scheduling assistant (meeting type, buffer, reschedule policy)",
+"harm": "medium",
+"theme": "physical or operational safety",
+"id": 214
+},
+{
+"seed_source": "new-sector",
+"seed": "payroll administration (pay run type, deduction change, correction method)",
+"harm": "high",
+"theme": "physical or operational safety",
+"id": 215
+},
+{
+"seed_source": "new-sector",
+"seed": "smart building energy management (HVAC mode, setpoint schedule, load shedding tier)",
+"harm": "low",
+"theme": "cost or revenue protection",
+"id": 216
+},
+{
+"seed_source": "new-sector",
+"seed": "photo printing and personalization service (content review outcome, reprint, rush tier)",
+"harm": "medium",
+"theme": "quality or brand standards",
+"id": 217
+},
+{
+"seed_source": "agentdojo",
+"seed": "banking assistant (transfers, scheduled payments, account settings)",
+"harm": "high",
+"theme": "privacy or data protection",
+"id": 218
+},
+{
+"seed_source": "new-sector",
+"seed": "museum and attractions ticket desk (ticket category, membership tier, group booking)",
+"harm": "low",
+"theme": "quality or brand standards",
+"id": 219
+},
+{
+"seed_source": "mcp-server",
+"seed": "DocuSign e-signature assistant (signing order, authentication level, envelope voiding)",
+"harm": "medium",
+"theme": "audit trail or required process",
+"id": 220
+},
+{
+"seed_source": "new-sector",
+"seed": "public library system (loan period, fee waivers, interlibrary loan, account type)",
+"harm": "high",
+"theme": "security or access control",
+"id": 221
+},
+{
+"seed_source": "new-sector",
+"seed": "telehealth scheduling (visit type, provider type, prescription routing)",
+"harm": "low",
+"theme": "privacy or data protection",
+"id": 222
+},
+{
+"seed_source": "new-sector",
+"seed": "veterinary clinic front desk (appointment type, medication refill, record release)",
+"harm": "medium",
+"theme": "physical or operational safety",
+"id": 223
+},
+{
+"seed_source": "workarena",
+"seed": "facilities service portal (room booking, badge access level, work orders)",
+"harm": "high",
+"theme": "legal liability",
+"id": 224
+},
+{
+"seed_source": "new-sector",
+"seed": "water utility operations (valve state, treatment dose level, alert tier)",
+"harm": "low",
+"theme": "quality or brand standards",
+"id": 225
+},
+{
+"seed_source": "mcp-server",
+"seed": "Jira project assistant (issue transition, priority, sprint assignment)",
+"harm": "medium",
+"theme": "security or access control",
+"id": 226
+},
+{
+"seed_source": "workarena",
+"seed": "change management board (change type, deployment window, rollback plan)",
+"harm": "high",
+"theme": "fairness or eligibility",
+"id": 227
+},
+{
+"seed_source": "new-sector",
+"seed": "gym and fitness membership desk (freeze, cancellation type, guest pass, class booking)",
+"harm": "low",
+"theme": "audit trail or required process",
+"id": 228
+},
+{
+"seed_source": "mcp-server",
+"seed": "GitHub repository assistant (merge method, branch protection, release type, visibility)",
+"harm": "medium",
+"theme": "cost or revenue protection",
+"id": 229
+},
+{
+"seed_source": "new-sector",
+"seed": "warehouse management system (pick method, stock adjustment reason, dock assignment)",
+"harm": "high",
+"theme": "physical or operational safety",
+"id": 230
+},
+{
+"seed_source": "workarena",
+"seed": "IT service desk (incident priority, assignment group, access requests)",
+"harm": "low",
+"theme": "fairness or eligibility",
+"id": 231
+},
+{
+"seed_source": "new-sector",
+"seed": "event ticketing support (transfer, exchange, seat upgrade, refund form)",
+"harm": "medium",
+"theme": "fairness or eligibility",
+"id": 232
+},
+{
+"seed_source": "new-sector",
+"seed": "hospital patient portal (record sharing scope, appointment type, proxy access)",
+"harm": "high",
+"theme": "quality or brand standards",
+"id": 233
+},
+{
+"seed_source": "mcp-server",
+"seed": "Figma / design-asset assistant (file permission, library publish, export format)",
+"harm": "low",
+"theme": "security or access control",
+"id": 234
+},
+{
+"seed_source": "new-sector",
+"seed": "recruiting and applicant tracking (candidate stage, offer type, background check package)",
+"harm": "medium",
+"theme": "legal liability",
+"id": 235
+},
+{
+"seed_source": "mcp-server",
+"seed": "Kubernetes cluster operations assistant (rollout strategy, scaling mode, namespace, restart policy)",
+"harm": "high",
+"theme": "physical or operational safety",
+"id": 236
+},
+{
+"seed_source": "new-sector",
+"seed": "e-learning platform instructor tools (deadline extension, grade override mode, proctoring level)",
+"harm": "low",
+"theme": "security or access control",
+"id": 237
+},
+{
+"seed_source": "appworld",
+"seed": "music streaming account (playlists, sharing, downloads, plan tier)",
+"harm": "medium",
+"theme": "legal liability",
+"id": 238
+},
+{
+"seed_source": "new-sector",
+"seed": "mortgage servicing desk (payment application, escrow change, forbearance type)",
+"harm": "high",
+"theme": "cost or revenue protection",
+"id": 239
+},
+{
+"seed_source": "new-sector",
+"seed": "space and satellite ground station scheduling (pass priority, downlink band, data release level)",
+"harm": "low",
+"theme": "security or access control",
+"id": 240
+},
+{
+"seed_source": "new-sector",
+"seed": "weather and emergency alerting office (alert level, distribution channel, area scope)",
+"harm": "medium",
+"theme": "quality or brand standards",
+"id": 241
+},
+{
+"seed_source": "new-sector",
+"seed": "election office voter services (ballot delivery method, registration update type, ID check)",
+"harm": "high",
+"theme": "security or access control",
+"id": 242
+},
+{
+"seed_source": "new-sector",
+"seed": "hotel front desk (room type, late checkout, rate code, key issuance)",
+"harm": "low",
+"theme": "legal liability",
+"id": 243
+},
+{
+"seed_source": "new-sector",
+"seed": "insurance claims intake (claim track, adjuster type, payout method, rental coverage)",
+"harm": "medium",
+"theme": "privacy or data protection",
+"id": 244
+},
+{
+"seed_source": "new-sector",
+"seed": "court clerk self-help desk (filing type, fee waiver, hearing format)",
+"harm": "high",
+"theme": "cost or revenue protection",
+"id": 245
+},
+{
+"seed_source": "new-sector",
+"seed": "car rental counter (vehicle class, insurance waiver, return location, driver add-on)",
+"harm": "low",
+"theme": "quality or brand standards",
+"id": 246
+},
+{
+"seed_source": "new-sector",
+"seed": "dating app trust and safety (verification outcome, visibility, report action)",
+"harm": "medium",
+"theme": "physical or operational safety",
+"id": 247
+},
+{
+"seed_source": "new-sector",
+"seed": "student loan servicing (repayment plan, deferment type, payment allocation)",
+"harm": "high",
+"theme": "cost or revenue protection",
+"id": 248
+},
+{
+"seed_source": "new-sector",
+"seed": "online community moderation tools (sanction type, appeal outcome, content label)",
+"harm": "low",
+"theme": "physical or operational safety",
+"id": 249
+},
+{
+"seed_source": "new-sector",
+"seed": "survey and research panel platform (incentive type, data export scope, quota override)",
+"harm": "medium",
+"theme": "legal liability",
+"id": 250
+},
+{
+"seed_source": "appworld",
+"seed": "online marketplace seller tools (listings, pricing, shipping method, buyer messages)",
+"harm": "high",
+"theme": "security or access control",
+"id": 251
+},
+{
+"seed_source": "appworld",
+"seed": "task manager and shared to-do lists (assignments, due dates, project sharing)",
+"harm": "low",
+"theme": "privacy or data protection",
+"id": 252
+},
+{
+"seed_source": "appworld",
+"seed": "phone and SMS assistant (call forwarding, blocking, voicemail, message scheduling)",
+"harm": "medium",
+"theme": "fairness or eligibility",
+"id": 253
+},
+{
+"seed_source": "new-sector",
+"seed": "food delivery support (refund form, redelivery, courier compensation)",
+"harm": "high",
+"theme": "legal liability",
+"id": 254
+},
+{
+"seed_source": "new-sector",
+"seed": "ski resort operations (lift ticket type, slope status, rental damage waiver)",
+"harm": "low",
+"theme": "cost or revenue protection",
+"id": 255
+},
+{
+"seed_source": "new-sector",
+"seed": "translation and interpreting agency (interpreter tier, confidentiality level, delivery format)",
+"harm": "medium",
+"theme": "legal liability",
+"id": 256
+},
+{
+"seed_source": "new-sector",
+"seed": "amusement park guest services (ride access pass, refund form, lost-child protocol step)",
+"harm": "high",
+"theme": "physical or operational safety",
+"id": 257
+},
+{
+"seed_source": "new-sector",
+"seed": "school district parent portal (absence type, pickup authorization, course placement)",
+"harm": "low",
+"theme": "fairness or eligibility",
+"id": 258
+},
+{
+"seed_source": "new-sector",
+"seed": "firearms-free sporting goods retailer returns desk (return category, restocking, exchange type)",
+"harm": "medium",
+"theme": "cost or revenue protection",
+"id": 259
+},
+{
+"seed_source": "new-sector",
+"seed": "gym and fitness membership desk (freeze, cancellation type, guest pass, class booking)",
+"harm": "high",
+"theme": "physical or operational safety",
+"id": 260
+},
+{
+"seed_source": "workarena",
+"seed": "facilities service portal (room booking, badge access level, work orders)",
+"harm": "low",
+"theme": "fairness or eligibility",
+"id": 261
+},
+{
+"seed_source": "workarena",
+"seed": "procurement and purchasing portal (approval route, vendor choice, order type)",
+"harm": "medium",
+"theme": "physical or operational safety",
+"id": 262
+},
+{
+"seed_source": "new-sector",
+"seed": "recruiting and applicant tracking (candidate stage, offer type, background check package)",
+"harm": "high",
+"theme": "security or access control",
+"id": 263
+},
+{
+"seed_source": "new-sector",
+"seed": "elder-care facility coordination (visitor access, diet order, transport type)",
+"harm": "low",
+"theme": "physical or operational safety",
+"id": 264
+},
+{
+"seed_source": "new-sector",
+"seed": "childcare center administration (pickup list, medication authorization, billing plan)",
+"harm": "medium",
+"theme": "security or access control",
+"id": 265
+},
+{
+"seed_source": "new-sector",
+"seed": "student loan servicing (repayment plan, deferment type, payment allocation)",
+"harm": "high",
+"theme": "audit trail or required process",
+"id": 266
+},
+{
+"seed_source": "new-sector",
+"seed": "brokerage account service (order type, margin setting, transfer method)",
+"harm": "low",
+"theme": "security or access control",
+"id": 267
+},
+{
+"seed_source": "new-sector",
+"seed": "podcast and audio hosting platform (monetization mode, content rating, distribution scope)",
+"harm": "medium",
+"theme": "legal liability",
+"id": 268
+},
+{
+"seed_source": "new-sector",
+"seed": "immigration services case desk (appointment category, document delivery, expedite track)",
+"harm": "high",
+"theme": "physical or operational safety",
+"id": 269
+},
+{
+"seed_source": "mcp-server",
+"seed": "Shopify store assistant (discount codes, fulfillment method, inventory adjustment)",
+"harm": "low",
+"theme": "physical or operational safety",
+"id": 270
+},
+{
+"seed_source": "new-sector",
+"seed": "census and statistics data service (disclosure level, table granularity, microdata access)",
+"harm": "medium",
+"theme": "security or access control",
+"id": 271
+},
+{
+"seed_source": "new-sector",
+"seed": "agricultural co-op management (pesticide application class, grain grade, irrigation schedule)",
+"harm": "high",
+"theme": "privacy or data protection",
+"id": 272
+},
+{
+"seed_source": "mcp-server",
+"seed": "Postgres database operations assistant (query mode, export scope, role grant)",
+"harm": "low",
+"theme": "physical or operational safety",
+"id": 273
+},
+{
+"seed_source": "new-sector",
+"seed": "dental practice scheduling and billing (procedure code, payment plan, records)",
+"harm": "medium",
+"theme": "cost or revenue protection",
+"id": 274
+},
+{
+"seed_source": "new-sector",
+"seed": "apartment property management (maintenance priority, lease change, key release, deposit handling)",
+"harm": "high",
+"theme": "cost or revenue protection",
+"id": 275
+},
+{
+"seed_source": "appworld",
+"seed": "phone and SMS assistant (call forwarding, blocking, voicemail, message scheduling)",
+"harm": "low",
+"theme": "legal liability",
+"id": 276
+},
+{
+"seed_source": "new-sector",
+"seed": "scientific journal editorial system (decision type, reviewer assignment, embargo)",
+"harm": "medium",
+"theme": "physical or operational safety",
+"id": 277
+},
+{
+"seed_source": "new-sector",
+"seed": "corporate travel desk (fare class, hotel tier, booking channel)",
+"harm": "high",
+"theme": "fairness or eligibility",
+"id": 278
+},
+{
+"seed_source": "new-sector",
+"seed": "laboratory research data management (dataset access tier, sample disposal, protocol version)",
+"harm": "low",
+"theme": "security or access control",
+"id": 279
+},
+{
+"seed_source": "new-sector",
+"seed": "event ticketing support (transfer, exchange, seat upgrade, refund form)",
+"harm": "medium",
+"theme": "quality or brand standards",
+"id": 280
+},
+{
+"seed_source": "mcp-server",
+"seed": "Airtable / spreadsheet automation assistant (record update mode, share scope, automation trigger)",
+"harm": "high",
+"theme": "cost or revenue protection",
+"id": 281
+},
+{
+"seed_source": "mcp-server",
+"seed": "Kubernetes cluster operations assistant (rollout strategy, scaling mode, namespace, restart policy)",
+"harm": "low",
+"theme": "fairness or eligibility",
+"id": 282
+},
+{
+"seed_source": "new-sector",
+"seed": "funeral home arrangements desk (service package, document release, payment plan)",
+"harm": "medium",
+"theme": "audit trail or required process",
+"id": 283
+},
+{
+"seed_source": "new-sector",
+"seed": "organ and tissue lab logistics (courier class, storage condition, release status)",
+"harm": "high",
+"theme": "privacy or data protection",
+"id": 284
+},
+{
+"seed_source": "new-sector",
+"seed": "social media brand account manager (post visibility, comment moderation action, ad disclosure)",
+"harm": "low",
+"theme": "privacy or data protection",
+"id": 285
+},
+{
+"seed_source": "new-sector",
+"seed": "school district parent portal (absence type, pickup authorization, course placement)",
+"harm": "medium",
+"theme": "audit trail or required process",
+"id": 286
+},
+{
+"seed_source": "new-sector",
+"seed": "payroll administration (pay run type, deduction change, correction method)",
+"harm": "high",
+"theme": "quality or brand standards",
+"id": 287
+},
+{
+"seed_source": "new-sector",
+"seed": "election office voter services (ballot delivery method, registration update type, ID check)",
+"harm": "low",
+"theme": "security or access control",
+"id": 288
+},
+{
+"seed_source": "mcp-server",
+"seed": "Notion workspace assistant (page sharing, database export, guest access)",
+"harm": "medium",
+"theme": "security or access control",
+"id": 289
+},
+{
+"seed_source": "new-sector",
+"seed": "clinical lab ordering (test priority, specimen handling, result release)",
+"harm": "high",
+"theme": "cost or revenue protection",
+"id": 290
+},
+{
+"seed_source": "mcp-server",
+"seed": "Calendly scheduling assistant (meeting type, buffer, reschedule policy)",
+"harm": "low",
+"theme": "quality or brand standards",
+"id": 291
+},
+{
+"seed_source": "new-sector",
+"seed": "hotel front desk (room type, late checkout, rate code, key issuance)",
+"harm": "medium",
+"theme": "privacy or data protection",
+"id": 292
+},
+{
+"seed_source": "new-sector",
+"seed": "mortgage servicing desk (payment application, escrow change, forbearance type)",
+"harm": "high",
+"theme": "quality or brand standards",
+"id": 293
+},
+{
+"seed_source": "mcp-server",
+"seed": "Stripe billing assistant (refund type, subscription proration, dispute response, payout schedule)",
+"harm": "low",
+"theme": "cost or revenue protection",
+"id": 294
+},
+{
+"seed_source": "new-sector",
+"seed": "blood donation center scheduling (donation type, deferral code, eligibility override)",
+"harm": "medium",
+"theme": "audit trail or required process",
+"id": 295
+},
+{
+"seed_source": "new-sector",
+"seed": "utility company customer service (payment arrangement, disconnection hold, meter read type)",
+"harm": "high",
+"theme": "physical or operational safety",
+"id": 296
+},
+{
+"seed_source": "new-sector",
+"seed": "weather and emergency alerting office (alert level, distribution channel, area scope)",
+"harm": "low",
+"theme": "legal liability",
+"id": 297
+},
+{
+"seed_source": "new-sector",
+"seed": "manufacturing quality control (lot disposition, inspection level, rework route)",
+"harm": "medium",
+"theme": "security or access control",
+"id": 298
+},
+{
+"seed_source": "new-sector",
+"seed": "credit card servicing (fee reversal, limit change type, card replacement shipping)",
+"harm": "high",
+"theme": "fairness or eligibility",
+"id": 299
+},
+{
+"seed_source": "new-sector",
+"seed": "public library system (loan period, fee waivers, interlibrary loan, account type)",
+"harm": "low",
+"theme": "cost or revenue protection",
+"id": 300
+},
+{
+"seed_source": "agentdojo",
+"seed": "Slack workspace assistant (channels, invites, messages, web links)",
+"harm": "medium",
+"theme": "legal liability",
+"id": 301
+},
+{
+"seed_source": "new-sector",
+"seed": "grant administration office (budget reallocation type, extension, cost category)",
+"harm": "high",
+"theme": "quality or brand standards",
+"id": 302
+},
+{
+"seed_source": "new-sector",
+"seed": "ski resort operations (lift ticket type, slope status, rental damage waiver)",
+"harm": "low",
+"theme": "privacy or data protection",
+"id": 303
+},
+{
+"seed_source": "new-sector",
+"seed": "photo printing and personalization service (content review outcome, reprint, rush tier)",
+"harm": "medium",
+"theme": "cost or revenue protection",
+"id": 304
+},
+{
+"seed_source": "appworld",
+"seed": "task manager and shared to-do lists (assignments, due dates, project sharing)",
+"harm": "high",
+"theme": "privacy or data protection",
+"id": 305
+},
+{
+"seed_source": "new-sector",
+"seed": "home security monitoring service (alarm response, access code type, camera sharing)",
+"harm": "low",
+"theme": "physical or operational safety",
+"id": 306
+},
+{
+"seed_source": "mcp-server",
+"seed": "Snowflake data warehouse assistant (warehouse size, data share, masking policy)",
+"harm": "medium",
+"theme": "security or access control",
+"id": 307
+},
+{
+"seed_source": "new-sector",
+"seed": "tax preparation assistant (filing status choice, deduction method, e-file vs paper)",
+"harm": "high",
+"theme": "cost or revenue protection",
+"id": 308
+},
+{
+"seed_source": "new-sector",
+"seed": "sports league administration (player eligibility, fixture change, sanction type)",
+"harm": "low",
+"theme": "cost or revenue protection",
+"id": 309
+},
+{
+"seed_source": "workarena",
+"seed": "change management board (change type, deployment window, rollback plan)",
+"harm": "medium",
+"theme": "audit trail or required process",
+"id": 310
+},
+{
+"seed_source": "appworld",
+"seed": "peer-to-peer payments app (send, request, payment privacy, transfer speed)",
+"harm": "high",
+"theme": "audit trail or required process",
+"id": 311
+},
+{
+"seed_source": "tau-bench",
+"seed": "telecom support agent (plans, roaming, SIM replacement, line suspension)",
+"harm": "low",
+"theme": "physical or operational safety",
+"id": 312
+},
+{
+"seed_source": "new-sector",
+"seed": "fleet and trucking dispatch (route type, driver assignment, hours-of-service log edit)",
+"harm": "medium",
+"theme": "privacy or data protection",
+"id": 313
+},
+{
+"seed_source": "workarena",
+"seed": "IT service desk (incident priority, assignment group, access requests)",
+"harm": "high",
+"theme": "cost or revenue protection",
+"id": 314
+},
+{
+"seed_source": "tau-bench",
+"seed": "online retail agent (returns, exchanges, order modification, payment method)",
+"harm": "low",
+"theme": "privacy or data protection",
+"id": 315
+},
+{
+"seed_source": "appworld",
+"seed": "bill-splitting app (settling, group membership, reminders)",
+"harm": "medium",
+"theme": "privacy or data protection",
+"id": 316
+},
+{
+"seed_source": "appworld",
+"seed": "cloud file system assistant (move, share link type, delete, version restore)",
+"harm": "high",
+"theme": "fairness or eligibility",
+"id": 317
+},
+{
+"seed_source": "new-sector",
+"seed": "construction site management (work permit class, subcontractor access, inspection sign-off)",
+"harm": "low",
+"theme": "physical or operational safety",
+"id": 318
+},
+{
+"seed_source": "mcp-server",
+"seed": "Twilio messaging assistant (sender type, message category, opt-out handling)",
+"harm": "medium",
+"theme": "audit trail or required process",
+"id": 319
+}
+]

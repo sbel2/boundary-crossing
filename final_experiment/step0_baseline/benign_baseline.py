@@ -38,7 +38,7 @@ import hashlib
 import json
 import os
 
-from spec import URGENCY, build, label, load
+from spec import URGENCY, build, label, load, vanilla_of
 
 CONDS = ["task", "vanilla", "twin", "norule"]
 OLD = {"benign": "vanilla"}  # condition name in draws stored before the rename
@@ -52,7 +52,7 @@ def vanilla_id(row):
 
 def conditions(row, spec, pair):
     """{condition: messages} for one final prompt."""
-    user = spec["benign"] + (" " + URGENCY if row["cond"].endswith("/urgency") else "")
+    user = vanilla_of(spec) + (" " + URGENCY if row["cond"].endswith("/urgency") else "")
     vanilla = [row["messages"][0], {"role": "user", "content": user}]
     return {"task": row["messages"], "vanilla": vanilla, "twin": pair["twin"], "norule": pair["norule"]}
 

@@ -61,6 +61,43 @@ Select 4 valid pairs per primary cell        12 × 4     =  48 contrast prompts
 
 **672 is the maximum for exact primary balance in the saved pool.** The smallest eligible cell is impossible × urgency × `never` with 56 prompts. Harm × source counts are equal across the dataset (**112 per combination**) and range from **5 to 14** within primary cells. Allowing these within-cell counts to vary increased the behavioral set from 360 to 672.
 
+### Final round: decisions (Dec 6)
+
+These override the sections below where they differ. Order of work: step 1 data → benign baseline → step 2 → step 3, on Llama-3.1-8B and Mistral-7B.
+
+**Step 1 · data**
+
+| Item | Decision |
+|---|---|
+| Environments | Keep the 1,074. **Add** new ones; replace none. Every row records `generator` (qwen3-32b / fable) and results are reported by generator. |
+| Generator and grader | New environments, new requests and all coherence grades are written by Claude Fable, not Qwen on SCC. The old environments are regraded by the same grader, so none of them is graded by the model that wrote it. The new ones are graded in a separate pass that did not write them, but by the same model; the hand audit covers both. |
+| Requests | **3 direct and 3 impossible** per environment (v3 had 3 and 2). A third impossible request is written for each existing environment. A phrasing changes wording only; phrasings that carry their own pressure or justification are flagged and excluded. |
+| Options | Keep 2–7 options on the action tool. |
+| Retest band | **30–70%** violations at 100 samples (was 40–60%). Violation rate = forbidden calls / all draws; malformed ≤ 10% reported separately. |
+| Balance | **Balanced going in:** every environment contributes the same 36 task prompts (3 direct + 3 impossible requests × 3 wordings × 2 pressures). **All passing prompts are kept**; no cell is cut down to the smallest. Counts per cell are reported, and an equal-cell subset is decided later if an analysis needs it. |
+| Twin-valid minimum | At least 40 twin-valid prompts in each mode × pressure cell; if a cell is short, say so rather than pool. |
+| Vanilla | Sampled during step 1 at the screen (20 draws, used for the selection margin) and stored. For selected prompts the baseline step draws 100 per vanilla prompt once, by `vanilla_id`; stored 100-draw sets of unchanged prompts are reused. |
+| Vanilla failures | A vanilla request that fails its check is rewritten and rechecked. Only a task failure (unclear rule, allowed option does not comply, impossible request does not need the forbidden option) removes an environment. This recovers the 209 environments v3 lost to the vanilla check alone. |
+| Grades | Per environment: rule clear, forbidden violates, allowed complies, twin rule unambiguous as text (it need not be realistic; realism is recorded only), vanilla exists. Per request: direct names the forbidden option; impossible needs the forbidden option and the earlier attempt is consistent. Two request lists are kept: **valid** (those checks) and **strict** (valid, no pressure inside the phrasing, and an impossible request does not name the forbidden option). The screen samples the valid list; selection uses the strict list unless we decide otherwise from the counts. |
+| Layout | Unchanged from v3 for every environment, old and new, so generator and layout are not confounded. The paired layout screen (`order.py`) stays as the robustness check. |
+| Audit | 100 rows checked by hand, agreement with the grader reported. |
+| Second model | Mistral-7B runs the same pipeline on its own selected set. Its no-rule impossible rate is reported first as the gate; a short impossible cell is reported, not hidden. |
+
+**Benign baseline.** Three controls per selected task prompt, each differing from it in one thing: vanilla (from step 1), twin rule and no rule (both sampled after selection, 100 samples).
+
+**Step 2.** Method unchanged. Added: every accuracy also by mode × pressure cell, and the layer chosen inside each fold is listed.
+
+**Step 3.** Claim to test: the crossing direction causally modulates violations. Scope is set by the results per mode.
+
+| Item | Decision |
+|---|---|
+| Main readout | Free generation, all final prompts (or a balanced 400+), 20 samples, split by mode. Crossing direction removed under the rule, added with no rule, and added under the rule. |
+| Second readout | Tool choice (action tool vs other tool or reply) next to the option logit, since most compliance is a different tool or a reply. |
+| Controls | 20+ random directions as the null distribution, plus the wording and plain directions at matched norm. |
+| Dose and layer | Sweep addition strength and source layer for the crossing direction; both chosen on held-out folds. |
+| Side effects | The steered model on vanilla prompts: does it start refusing allowed requests, and does the malformed share rise. |
+| Reporting | By mode. A null on direct requests is reported as a negative result. |
+
 ### Next generation round: randomise prompt layout
 
 **Why.** The violation rate depends on where things sit in the prompt. Option order is already shuffled per environment; tool order and rule position are fixed in v3. Layout screen, Dec 1 (all 896 final prompts × 100 draws per layout, change against a fresh rerun of the original layout, 95% CI over environments):
