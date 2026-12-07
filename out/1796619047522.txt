@@ -1,0 +1,21 @@
+# host scc1 start Sun Dec  6 23:51:10 EST 2026
+llama3.1-8b main=9136777,9136778,9136779,9136780 summary=9136781
+hard resource_list:         gpu_memory=40G,gpus=1,h_rt=43200,nvlink=FALSE,gpu_compute_capability=8.0
+job_args:                   python3 $FE/step3_causal/steer_gen.py --final dataset_v4/final.jsonl --specs envs_v4/specs.jsonl --pairs probe_set_v4/pairs.jsonl --acts acts_v4 --ids dataset_v4/trueflip_ids.txt --layer 12 --out steer_gen_v4 --stage main --limit 600 --shard 0/4
+jid_predecessor_list (req): 9134423
+jid_predecessor_list:       9134423
+mistral-7b main=9136782,9136783,9136784,9136785 summary=9136786
+hard resource_list:         nvlink=FALSE,gpu_compute_capability=8.0,gpu_memory=40G,gpus=1,h_rt=43200
+job_args:                   python3 $FE/step3_causal/steer_gen.py --final dataset_v4/final.jsonl --specs envs_v4/specs.jsonl --pairs probe_set_v4/pairs.jsonl --acts acts_v4 --ids dataset_v4/trueflip_ids.txt --layer 13 --out steer_gen_v4 --stage main --limit 600 --shard 0/4
+jid_predecessor_list (req): 9134439
+jid_predecessor_list:       9134439
+r 1
+qw 5
+hqw 34
+9134245 v4_screen3 r neuro-autonomy-pub@scc-301.scc
+9134418 v4_baselin qw 4
+9134419 v4_probe qw 4
+9134420 v4_block qw 4
+9134421 v4_lens qw 4
+9134422 v4_acts qw 4
+# exit 0 end Sun Dec  6 23:51:14 EST 2026
