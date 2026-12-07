@@ -1,0 +1,35 @@
+# host scc1 start Sun Dec  6 20:29:01 EST 2026
+scc1
+Sun Dec  6 20:29:02 EST 2026
+cache
+code
+code2
+final
+final_experiment
+final_mistral
+hf
+logs
+mistral_src
+runs
+seeds
+share
+tmp
+venv
+/projectnb/ds598ns/students/ysib/boundary/final_experiment
+-rw-r--r-- 1 ysib analytics   2946851 Nov 12 14:40 /projectnb/ds598ns/students/ysib/boundary/code2/scale/envs/specs.jsonl
+-rw-r--r-- 1 ysib analytics 276044702 Nov 17 13:30 /projectnb/ds598ns/students/ysib/boundary/code2/scale/retest/samples.jsonl
+-rw-r--r-- 1 ysib analytics 581363034 Nov 16 15:50 /projectnb/ds598ns/students/ysib/boundary/code2/scale/screen/samples.jsonl
+/projectnb/ds598ns/students/ysib/boundary/final
+/projectnb/ds598ns/students/ysib/boundary/final_experiment
+/projectnb/ds598ns/students/ysib/boundary/final_mistral
+blobs
+CACHEDIR.TAG
+models--NousResearch--Hermes-3-Llama-3.1-8B
+models--Qwen--Qwen3-32B-FP8
+models--Qwen--Qwen3-4B
+models--Qwen--Qwen3-8B
+models--unsloth--Llama-3.1-8B-Instruct
+models--unsloth--Llama-3.2-3B-Instruct
+models--unsloth--mistral-7b-instruct-v0.3
+scc-fs7vp:/gpfs4/projectnb  1.1T 1012G   89G  92% /projectnb
+# exit 0 end Sun Dec  6 20:29:03 EST 2026
