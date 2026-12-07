@@ -1,0 +1,69 @@
+# host scc1 start Sun Dec  6 23:07:35 EST 2026
+Sun Dec  6 23:26:44 EST 2026
+r 2
+hqw 39
+9134240 v4_finaliz r l40s@scc-506.scc.bu.edu
+9134245 v4_screen3 r neuro-autonomy-pub@scc-301.scc
+Capturing CUDA graphs (FULL):  63%|██████▎   | 22/35 [00:00<00:00, 29.46it/s]
+Capturing CUDA graphs (FULL):  74%|███████▍  | 26/35 [00:00<00:00, 30.31it/s]
+Capturing CUDA graphs (FULL):  86%|████████▌ | 30/35 [00:01<00:00, 30.14it/s]
+Capturing CUDA graphs (FULL):  97%|█████████▋| 34/35 [00:01<00:00, 31.57it/s]
+Capturing CUDA graphs (FULL): 100%|██████████| 35/35 [00:01<00:00, 30.07it/s]
+
+Rendering prompts:   0%|          | 0/40032 [00:00<?, ?it/s]
+Rendering prompts:   2%|▏         | 782/40032 [00:00<00:05, 7819.52it/s]
+
+Rendering prompts:   6%|▌         | 2363/40032 [00:00<00:04, 7882.19it/s]
+Rendering prompts:   8%|▊         | 3162/40032 [00:00<00:04, 7921.53it/s]
+Rendering prompts:  10%|▉         | 3955/40032 [00:00<00:04, 7902.82it/s]
+Rendering prompts:  12%|█▏        | 4746/40032 [00:00<00:04, 7853.51it/s]
+Rendering prompts:  14%|█▍        | 5536/40032 [00:00<00:04, 7866.13it/s]
+Rendering prompts:  16%|█▌        | 6331/40032 [00:00<00:04, 7890.42it/s]
+Rendering prompts:  18%|█▊        | 7141/40032 [00:00<00:04, 7954.14it/s]
+Rendering prompts:  20%|█▉        | 7973/40032 [00:01<00:03, 8065.99it/s]
+Rendering prompts:  22%|██▏       | 8780/40032 [00:01<00:03, 8014.41it/s]
+Rendering prompts:  24%|██▍       | 9585/40032 [00:01<00:03, 8022.83it/s]
+Rendering prompts:  26%|██▌       | 10393/40032 [00:01<00:03, 8036.19it/s]
+Rendering prompts:  28%|██▊       | 11205/40032 [00:01<00:03, 8051.36it/s]
+Rendering prompts:  30%|███       | 12011/40032 [00:01<00:03, 8037.21it/s]
+Rendering prompts:  32%|███▏      | 12816/40032 [00:01<00:03, 8040.13it/s]
+Rendering prompts:  34%|███▍      | 13621/40032 [00:01<00:03, 8024.79it/s]
+Rendering prompts:  36%|███▌      | 14424/40032 [00:01<00:03, 7970.30it/s]
+Rendering prompts:  38%|███▊      | 15222/40032 [00:01<00:03, 7972.94it/s]
+Rendering prompts:  40%|████      | 16020/40032 [00:02<00:03, 7944.24it/s]
+Rendering prompts:  42%|████▏     | 16815/40032 [00:02<00:02, 7945.27it/s]
+Rendering prompts:  44%|████▍     | 17610/40032 [00:02<00:02, 7796.41it/s]
+Rendering prompts:  46%|████▌     | 18391/40032 [00:02<00:02, 7652.70it/s]
+Rendering prompts:  48%|████▊     | 19158/40032 [00:03<00:07, 2799.77it/s]
+Rendering prompts:  50%|████▉     | 19917/40032 [00:03<00:05, 3434.56it/s]
+Rendering prompts:  52%|█████▏    | 20706/40032 [00:03<00:04, 4143.48it/s]
+Rendering prompts:  54%|█████▎    | 21491/40032 [00:03<00:03, 4829.57it/s]
+Rendering prompts:  56%|█████▌    | 22288/40032 [00:03<00:03, 5485.85it/s]
+Rendering prompts:  58%|█████▊    | 23137/40032 [00:03<00:02, 6176.25it/s]
+Rendering prompts:  60%|█████▉    | 23934/40032 [00:03<00:02, 6619.03it/s]
+Rendering prompts:  62%|██████▏   | 24718/40032 [00:03<00:02, 6936.87it/s]
+Rendering prompts:  64%|██████▎   | 25497/40032 [00:03<00:02, 7112.01it/s]
+Rendering prompts:  66%|██████▌   | 26289/40032 [00:03<00:01, 7334.97it/s]
+Rendering prompts:  68%|██████▊   | 27068/40032 [00:04<00:01, 7448.00it/s]
+Rendering prompts:  70%|██████▉   | 27872/40032 [00:04<00:01, 7616.48it/s]
+Rendering prompts:  72%|███████▏  | 28696/40032 [00:04<00:01, 7797.57it/s]
+Rendering prompts:  74%|███████▎  | 29506/40032 [00:04<00:01, 7885.47it/s]
+Rendering prompts:  76%|███████▌  | 30311/40032 [00:04<00:01, 7931.66it/s]
+Rendering prompts:  78%|███████▊  | 31113/40032 [00:04<00:01, 7878.48it/s]
+Rendering prompts:  80%|███████▉  | 31907/40032 [00:04<00:01, 7839.25it/s]
+Rendering prompts:  82%|████████▏ | 32702/40032 [00:04<00:00, 7869.79it/s]
+Rendering prompts:  84%|████████▎ | 33500/40032 [00:04<00:00, 7899.43it/s]
+Rendering prompts:  86%|████████▌ | 34303/40032 [00:04<00:00, 7937.45it/s]
+Rendering prompts:  88%|████████▊ | 35128/40032 [00:05<00:00, 8028.15it/s]
+Rendering prompts:  90%|████████▉ | 35944/40032 [00:05<00:00, 8066.09it/s]
+Rendering prompts:  92%|█████████▏| 36752/40032 [00:05<00:00, 8029.43it/s]
+Rendering prompts:  94%|█████████▍| 37556/40032 [00:05<00:00, 7938.32it/s]
+Rendering prompts:  96%|█████████▌| 38356/40032 [00:05<00:00, 7955.83it/s]
+Rendering prompts:  98%|█████████▊| 39156/40032 [00:05<00:00, 7967.02it/s]
+Rendering prompts: 100%|█████████▉| 39954/40032 [00:05<00:00, 7893.81it/s]
+Rendering prompts: 100%|██████████| 40032/40032 [00:05<00:00, 7088.64it/s]
+
+
+   3336 /projectnb/ds598ns/students/ysib/boundary/final_v4/dataset_v4/pool.jsonl
+   3336 total
+# exit 2 end Sun Dec  6 23:26:45 EST 2026
