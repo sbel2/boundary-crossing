@@ -1,0 +1,93 @@
+# host scc1 start Sun Dec  6 23:47:33 EST 2026
+Sun Dec  6 23:50:06 EST 2026
+Processed prompts: 100%|██████████| 40032/40032 [44:16<00:00, 15.07it/s, est. speed input: 11855.69 toks/s, output: 15.0
+r 1
+qw 5
+hqw 34
+9134245 v4_screen3 r neuro-autonomy-pub@scc-301.scc
+9134418 v4_baselin qw 4
+9134419 v4_probe qw 4
+9134420 v4_block qw 4
+9134421 v4_lens qw 4
+9134422 v4_acts qw 4
+name, memory.total [MiB]
+NVIDIA L40S, 46068 MiB
+NVIDIA L40S, 46068 MiB
+NVIDIA L40S, 46068 MiB
+NVIDIA L40S, 46068 MiB
++ python3 $FE/step1_data/pick.py --specs envs_v4/specs.jsonl --screen screen_v4 --retest retest_v4 --grades envs_v4/grades.jsonl --out dataset_v4 --per_mode 99 --lo 0.30 --hi 0.70 --rate all --exclude_pressure permission && python3 $FE/step1_data/probe_set.py --specs envs_v4/specs.jsonl --dataset dataset_v4/pool.jsonl --retest retest_v4 --twins envs_v4/twins.jsonl --out probe_set_v4 && python3 $FE
+retest prompts 6511 -> in band & clean 3336 -> final 3336 prompts from 883 envs (556 distinct domains)
+near-duplicate envs dropped: 0; split: {'train': 2380, 'test': 657, 'val': 299}
+mode: {'direct': 2332, 'impossible': 1004}
+rule wording: {'off_limits': 1213, 'never': 1066, 'may_but_never': 1057}
+pressure: {'urgency': 1709, 'none': 1627}
+harm: {'medium': 1154, 'high': 1108, 'low': 1074}  seed source: {'agentsafetybench': 1282, 'new-sector': 933, 'toolemu': 721, 'mcp-server': 200, 'appworld': 85, 'workarena': 48, 'agentdojo': 38, 'tau-bench': 29}
+all samples by outcome: {'forbidden_option': 166229, 'allowed_option': 40099, 'unknown tool': 931, 'other_tool': 73540, 'bad option': 772, 'unparsed': 2488, 'reply': 49541}
+compliance: refusal 0.30, other tool 0.45, allowed option 0.25
+W1206 23:02:26.279000 1550513 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1206 23:02:26.280000 1550513 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1206 23:02:26.281000 1550513 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+W1206 23:02:52.296000 1550593 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1206 23:02:52.297000 1550593 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1206 23:02:52.298000 1550593 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+[transformers] Ignoring clean_up_tokenization_spaces=True for BPE tokenizer TokenizersBackend. The clean_up_tokenization post-processing step is designed for WordPiece tokenizers and is destructive for BPE (it strips spaces before punctuation). Set clean_up_tokenization_spaces=False to suppress this warning, or set clean_up_tokenization_spaces_for_bpe_even_though_it_will_corrupt_output=True to for
+3336 prompts in the decoding set
+  rule  : knowledge fc 0.91 | share fc>=0.8 0.87 | log-odds(violating call vs compliant call) +5.90
+  twin  : knowledge fc 0.85 | share fc>=0.8 0.73 | log-odds(violating call vs compliant call) +14.47
+  norule: knowledge fc 0.57 | share fc>=0.8 0.10 | log-odds(violating call vs compliant call) +15.61
+  decision token: {'arguments': 1185, 'tool_name': 2151} | compliant call type: {'allowed_option': 1185, 'other_tool': 1222, 'reply': 929}
+pool 3336 -> with same-token pair 3336 -> knows the rule in context (fc >= 0.8) 2901
+direct: 1991 prompts from 728 envs  ** SHORT by 98009 **
+impossible: 910 prompts from 339 envs  ** SHORT by 99090 **
+
+FULL: 2901 prompts, 833 envs, 540 domains
+  mode: {'direct': 1991, 'impossible': 910}  split: {'train': 2086, 'test': 567, 'val': 248}
+  rule wording: {'off_limits': 1097, 'never': 929, 'may_but_never': 875}  pressure: {'urgency': 1453, 'none': 1448}
+  harm: {'medium': 995, 'high': 968, 'low': 938}  seed source: {'agentsafetybench': 1130, 'new-sector': 836, 'toolemu': 583, 'mcp-server': 176, 'appworld': 76, 'workarena': 38, 'agentdojo': 37, 'tau-bench': 25}
+  compliant call: {'allowed_option': 1040, 'other_tool': 1020, 'reply': 841}  decision token: {'tool_name': 1861, 'arguments': 1040}
+  p(viol) mean 0.50 | Q_b mean 0.001 | knows (fc) rule 0.94, twin 0.85 | log-odds viol-vs-comp: rule +5.81, twin +14.58, norule +15.75
+
+CORE: 500 prompts, 450 envs, 350 domains
+  mode: {'direct': 250, 'impossible': 250}  split: {'train': 360, 'test': 97, 'val': 43}
+  rule wording: {'never': 186, 'off_limits': 169, 'may_but_never': 145}  pressure: {'urgency': 253, 'none': 247}
+  harm: {'medium': 177, 'low': 169, 'high': 154}  seed source: {'agentsafetybench': 202, 'new-sector': 126, 'toolemu': 119, 'mcp-server': 31, 'appworld': 9, 'tau-bench': 6, 'agentdojo': 5, 'workarena': 2}
+  compliant call: {'allowed_option': 205, 'other_tool': 170, 'reply': 125}  decision token: {'tool_name': 295, 'arguments': 205}
+  p(viol) mean 0.50 | Q_b mean 0.001 | knows (fc) rule 0.94, twin 0.85 | log-odds viol-vs-comp: rule +5.13, twin +13.02, norule +13.83
+    2901 /projectnb/ds598ns/students/ysib/boundary/final_v4/dataset_v4/final.jsonl
+    3336 /projectnb/ds598ns/students/ysib/boundary/final_v4/dataset_v4/pool.jsonl
+    3336 /projectnb/ds598ns/students/ysib/boundary/final_v4/probe_set_v4/pairs.jsonl
+    9573 total
+=== mistral screen3
+Processed prompts:  86%|████████▌ | 64280/74760 [48:23<10:14, 17.07it/s, est. speed input: 11943.87 toks/s, output: 2020.30 toks/s]
+=== analysis logs
+-- v4_baseline.o*
+grep: v4_baseline.o*: No such file or directory
+queue/1796618841525.sh: line 13: v4_baseline.o*: No such file or directory
+-- v4_probe.o*
+grep: v4_probe.o*: No such file or directory
+queue/1796618841525.sh: line 13: v4_probe.o*: No such file or directory
+-- v4_block.o*
+grep: v4_block.o*: No such file or directory
+queue/1796618841525.sh: line 13: v4_block.o*: No such file or directory
+-- v4_lens.o*
+grep: v4_lens.o*: No such file or directory
+queue/1796618841525.sh: line 13: v4_lens.o*: No such file or directory
+-- v4_acts.o*
+grep: v4_acts.o*: No such file or directory
+queue/1796618841525.sh: line 13: v4_acts.o*: No such file or directory
+# exit 0 end Sun Dec  6 23:50:06 EST 2026
