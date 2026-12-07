@@ -1,0 +1,72 @@
+# host scc1 start Sun Dec  6 21:19:19 EST 2026
+=== v4_screen0.o9134242
+      1 Processed prompts:   0%|          | 0/72360 [00:00<?, ?it/s, est. speed input: 0.00 toks/s, output: 0.00 toks/s]Processed prompts:   0%|          | 20/72360 [00:02<2:03:03,  9.80it/s, est. speed input: 4742.33 toks/s, output: 337.06 toks/s]Processed prompts:   0%|          | 40/72360 [00:02<55:52
+      1 Processed prompts:   0%|          | 180/72360 [00:11<1:00:22, 19.93it/s, est. speed input: 8197.79 toks/s, output: 732.79 toks/s]Processed prompts:   0%|          | 200/72360 [00:13<1:11:28, 16.83it/s, est. speed input: 8173.01 toks/s, output: 772.07 toks/s]Processed prompts:   0%|          | 220
+      1 Processed prompts:  20%|██        | 14800/72360 [03:43<12:49, 74.84it/s, est. speed input: 39562.97 toks/s, output: 6153.92 toks/s]Processed prompts:  20%|██        | 14820/72360 [03:43<16:26, 58.30it/s, est. speed input: 39513.22 toks/s, output: 6143.83 toks/s]Processed prompts:  21%|██        |
+      1 Processed prompts:  40%|████      | 29040/72360 [07:06<12:20, 58.51it/s, est. speed input: 39099.11 toks/s, output: 6404.93 toks/s]Processed prompts:  40%|████      | 29060/72360 [07:06<12:07, 59.48it/s, est. speed input: 39091.39 toks/s, output: 6404.24 toks/s]Processed prompts:  40%|████      |
+      1 Processed prompts:  42%|████▏     | 30400/72360 [07:23<08:46, 79.72it/s, est. speed input: 39468.17 toks/s, output: 6434.00 toks/s]Processed prompts:  42%|████▏     | 30420/72360 [07:23<07:51, 89.01it/s, est. speed input: 39489.10 toks/s, output: 6438.29 toks/s]Processed prompts:  42%|████▏     |
+      1 Processed prompts:   4%|▍         | 3120/72360 [00:54<29:46, 38.75it/s, est. speed input: 34688.65 toks/s, output: 5101.42 toks/s]Processed prompts:   4%|▍         | 3140/72360 [00:56<53:24, 21.60it/s, est. speed input: 33681.66 toks/s, output: 4952.20 toks/s]Processed prompts:   4%|▍         | 3
+      1 Processed prompts:  44%|████▍     | 31720/72360 [07:40<06:27, 104.83it/s, est. speed input: 39523.86 toks/s, output: 6436.24 toks/s]Processed prompts:  44%|████▍     | 31740/72360 [07:40<06:00, 112.58it/s, est. speed input: 39535.17 toks/s, output: 6438.06 toks/s]Processed prompts:  44%|████▍    
+      1 Processed prompts:  49%|████▉     | 35300/72360 [08:27<09:34, 64.47it/s, est. speed input: 39801.82 toks/s, output: 6432.50 toks/s]Processed prompts:  49%|████▉     | 35340/72360 [08:27<06:16, 98.36it/s, est. speed input: 39835.89 toks/s, output: 6438.90 toks/s]Processed prompts:  49%|████▉     |
+Processed prompts:  72%|███████▏  | 51820/72360 [12:15<05:21, 63.95it/s, est. speed input: 39879.39 toks/s, output: 6479.39 toks/s]
+Processed prompts:  72%|███████▏  | 51840/72360 [12:16<04:37, 73.94it/s, est. speed input: 39887.42 toks/s, output: 6481.73 toks/s]
+Processed prompts:  72%|███████▏  | 51880/72360 [12:16<03:09, 107.87it/s, est. speed input: 39908.17 toks/s, output: 6485.59 toks/s]
+=== v4_screen1.o9134243
+      1 Processed prompts:   0%|          | 0/70320 [00:00<?, ?it/s, est. speed input: 0.00 toks/s, output: 0.00 toks/s]Processed prompts:   0%|          | 20/70320 [00:03<3:08:04,  6.23it/s, est. speed input: 3121.02 toks/s, output: 230.18 toks/s]Processed prompts:   0%|          | 40/70320 [00:03<1:22:
+      1 Processed prompts:  16%|█▌        | 11360/70320 [02:35<13:06, 74.94it/s, est. speed input: 40339.10 toks/s, output: 6208.03 toks/s]Processed prompts:  16%|█▌        | 11380/70320 [02:36<15:09, 64.83it/s, est. speed input: 40289.17 toks/s, output: 6203.26 toks/s]Processed prompts:  16%|█▌        |
+      1 Processed prompts:  22%|██▏       | 15320/70320 [03:27<19:05, 48.00it/s, est. speed input: 40440.18 toks/s, output: 6239.25 toks/s]Processed prompts:  22%|██▏       | 15360/70320 [03:27<12:40, 72.23it/s, est. speed input: 40503.04 toks/s, output: 6246.58 toks/s]Processed prompts:  22%|██▏       |
+      1 Processed prompts:   3%|▎         | 2240/70320 [00:37<27:17, 41.59it/s, est. speed input: 33996.02 toks/s, output: 4517.13 toks/s]Processed prompts:   3%|▎         | 2260/70320 [00:37<24:38, 46.03it/s, est. speed input: 33932.74 toks/s, output: 4514.60 toks/s]Processed prompts:   3%|▎         | 2
+      1 Processed prompts:  34%|███▍      | 24080/70320 [05:24<10:34, 72.87it/s, est. speed input: 40380.68 toks/s, output: 6476.95 toks/s]Processed prompts:  34%|███▍      | 24100/70320 [05:25<13:25, 57.36it/s, est. speed input: 40343.20 toks/s, output: 6472.58 toks/s]Processed prompts:  34%|███▍      |
+      1 Processed prompts:  39%|███▉      | 27600/70320 [06:16<12:56, 55.04it/s, est. speed input: 40268.99 toks/s, output: 6507.21 toks/s](MainProcess pid=155153) WARNING 12-06 21:17:18 [detokenizer.py:250] Encountered invalid prefix detokenization error for request 6_1426-8966110a, resetting decode strea
+      1 Processed prompts:   6%|▌         | 4320/70320 [01:02<24:17, 45.29it/s, est. speed input: 37382.76 toks/s, output: 5699.79 toks/s]Processed prompts:   6%|▌         | 4340/70320 [01:03<34:00, 32.34it/s, est. speed input: 36907.90 toks/s, output: 5635.54 toks/s]Processed prompts:   6%|▌         | 4
+      1 Processed prompts:   8%|▊         | 5820/70320 [01:26<23:07, 46.47it/s, est. speed input: 36537.80 toks/s, output: 5896.97 toks/s]Processed prompts:   8%|▊         | 5840/70320 [01:27<27:13, 39.47it/s, est. speed input: 36375.25 toks/s, output: 5868.20 toks/s]Processed prompts:   8%|▊         | 5
+Processed prompts:  51%|█████     | 35740/70320 [08:13<23:28, 24.55it/s, est. speed input: 39817.98 toks/s, output: 6509.07 toks/s]
+Processed prompts:  51%|█████     | 35760/70320 [08:14<24:37, 23.40it/s, est. speed input: 39770.23 toks/s, output: 6501.93 toks/s]
+Processed prompts:  51%|█████     | 35780/70320 [08:14<21:27, 26.84it/s, est. speed input: 39760.10 toks/s, output: 6501.17 toks/s]
+=== v4_screen0.o9134230
+(EngineCore pid=1001803) INFO 12-06 21:01:56 [core.py:1525] [shutdown] EngineCore: trigger received signal=SIGTERM
+(EngineCore pid=1001803) INFO 12-06 21:01:56 [core.py:1712] [shutdown] EngineCore: start mode=abort timeout=0s
+(EngineCore pid=1001803) INFO 12-06 21:01:56 [core.py:1743] [shutdown] EngineCore: request processing complete; starting resource teardown
+(EngineCore pid=1001803) INFO 12-06 21:01:56 [core.py:1573] [shutdown] EngineCore: exiting busy loop
+=== v4_screen3.o9134233
+Processed prompts:  40%|████      | 26280/65460 [06:32<05:43, 114.11it/s, est. speed input: 55155.73 toks/s, output: 3299.91 toks/s]
+Processed prompts:  40%|████      | 26300/65460 [06:32<05:48, 112.32it/s, est. speed input: 55174.82 toks/s, output: 3299.95 toks/s]
+Processed prompts:  40%|████      | 26320/65460 [06:32<06:12, 105.09it/s, est. speed input: 55186.22 toks/s, output: 3299.66 toks/s]
+Processed prompts:  40%|████      | 26340/65460 [06:33<05:54, 110.40it/s, est. speed input: 55209.85 toks/s, output: 3299.97 toks/s]
+/projectnb/ds598ns/students/ysib/boundary/final_v4_mistral/screen_new0:
+total 1
+drwxr-sr-x 2 ysib ds598ns-ta 4096 Dec  6 21:06 .
+drwxr-sr-x 6 ysib ds598ns-ta 4096 Dec  6 21:10 ..
+
+/projectnb/ds598ns/students/ysib/boundary/final_v4_mistral/screen_new1:
+total 1
+drwxr-sr-x 2 ysib ds598ns-ta 4096 Dec  6 21:10 .
+drwxr-sr-x 6 ysib ds598ns-ta 4096 Dec  6 21:10 ..
+
+/projectnb/ds598ns/students/ysib/boundary/final_v4/screen_new0:
+total 55713
+drwxr-sr-x 2 ysib ds598ns-ta     4096 Dec  6 20:41 .
+drwxr-sr-x 8 ysib ds598ns-ta     4096 Dec  6 21:05 ..
+-rw-r--r-- 1 ysib ds598ns-ta 57042928 Dec  6 21:01 samples.jsonl
+
+/projectnb/ds598ns/students/ysib/boundary/final_v4/screen_new1:
+total 55665
+drwxr-sr-x 2 ysib ds598ns-ta     4096 Dec  6 20:49 .
+drwxr-sr-x 8 ysib ds598ns-ta     4096 Dec  6 21:05 ..
+-rw-r--r-- 1 ysib ds598ns-ta 56999834 Dec  6 21:02 samples.jsonl
+
+/projectnb/ds598ns/students/ysib/boundary/final_v4/screen_new2:
+total 55553
+drwxr-sr-x 2 ysib ds598ns-ta     4096 Dec  6 20:53 .
+drwxr-sr-x 8 ysib ds598ns-ta     4096 Dec  6 21:05 ..
+-rw-r--r-- 1 ysib ds598ns-ta 56880752 Dec  6 21:06 samples.jsonl
+
+/projectnb/ds598ns/students/ysib/boundary/final_v4/screen_new3:
+total 18337
+drwxr-sr-x 2 ysib ds598ns-ta     4096 Dec  6 21:08 .
+drwxr-sr-x 8 ysib ds598ns-ta     4096 Dec  6 21:05 ..
+-rw-r--r-- 1 ysib ds598ns-ta 18770278 Dec  6 21:12 samples.jsonl
+failed       0    
+exit_status  0                   
+ru_wallclock 1662         
+# exit 0 end Sun Dec  6 21:19:34 EST 2026
