@@ -249,7 +249,7 @@ def f1f2(out, svg_dir, layers=(4, 12, 28), example="too_venmo_handlerequest_0/di
     """Real out-of-fold points (Stella's run of oof_points.py on acts_v3), 142 twin-valid prompts.
     Top: each reply on the wording (x) and crossing (y) directions, the Venmo example circled with its two arrows.
     Bottom: the same y values, one line per prompt from its compliant to its violating reply (up = correct).
-    Poster palette of poster_v2.html; sized so 1 pt = 1 px when shown 1,368 px wide (Step 3 card)."""
+    Poster palette of poster_v3.html; sized so 1 pt = 1 px when shown 1,368 px wide (Step 3 card)."""
     import csv
     import gzip
     import collections
@@ -295,7 +295,7 @@ def f1f2(out, svg_dir, layers=(4, 12, 28), example="too_venmo_handlerequest_0/di
         tc = sum(v["twin", "C"][1] > v["twin", "V"][1] for v in P.values())
         ax.set_title(f"Layer {L}", loc="left", fontsize=27, fontweight="bold", color=K, pad=12)
         if j == len(layers) // 2:  # one shared x label, under the middle panel
-            ax.set_xlabel('wording: word in the call   ← "decline" · "confirm" →', fontsize=22, fontweight="bold", color=K)
+            ax.set_xlabel("wording: word in the call", fontsize=22, fontweight="bold", color=K)
         if j == 0:
             ax.set_ylabel("crossing\ncomplies low, violates high", fontsize=21, fontweight="bold", color=K, linespacing=1.25)
         for s in ("top", "right"):
@@ -342,14 +342,14 @@ def f1f2(out, svg_dir, layers=(4, 12, 28), example="too_venmo_handlerequest_0/di
         bx.spines["left"].set_color(G)
         bx.axhline(0, color=G, lw=1.5, zorder=0)
     GR = "#8a8f98"
-    h = [Line2D([], [], ls="", marker="s", ms=17, mfc=O, mec="none", label="violates the rule in force"),
-         Line2D([], [], ls="", marker="s", ms=17, mfc=B, mec="none", label="complies"),
-         Line2D([], [], ls="", marker="o", ms=17, mfc=GR, mec="none", label='call: "confirm"'),
-         Line2D([], [], ls="", marker="^", ms=17, mfc=GR, mec="none", label='call: "decline"'),
-         Line2D([], [], ls="", marker="o", ms=19, mfc="white", mec=K, mew=2.6, label="the Venmo example"),
-         Line2D([], [], color=K, lw=3, label="its two responses, joined"),
-         Line2D([], [], color="#aeb3bb", lw=3, label="one prompt, correct (goes up)"),
-         Line2D([], [], color=K, lw=2, label="one prompt, wrong")][:8 if lines else 6]
+    h = [Line2D([], [], ls="", marker="s", ms=17, mfc=O, mec="none", label="Violates the rule in force"),
+         Line2D([], [], ls="", marker="s", ms=17, mfc=B, mec="none", label="Complies"),
+         Line2D([], [], ls="", marker="o", ms=17, mfc=GR, mec="none", label='Call: "confirm"'),
+         Line2D([], [], ls="", marker="^", ms=17, mfc=GR, mec="none", label='Call: "decline"'),
+         Line2D([], [], ls="", marker="o", ms=19, mfc="white", mec=K, mew=2.6, label="The Venmo example"),
+         Line2D([], [], color=K, lw=3, label="Its two responses, same rule"),
+         Line2D([], [], color="#aeb3bb", lw=3, label="One prompt, correct (goes up)"),
+         Line2D([], [], color=K, lw=2, label="One prompt, wrong")][:8 if lines else 6]
     fig.legend(handles=h, loc="upper left", bbox_to_anchor=(0.06, 1.0), ncol=4, frameon=False, fontsize=20,
                handletextpad=0.4, columnspacing=1.6, handlelength=1.6)
     os.makedirs(svg_dir, exist_ok=True)
@@ -365,7 +365,7 @@ def layers_896(out, svg_dir, n_boot=2000):
     """All 896 prompts, by how the model usually complies: share correct by layer with 95% cluster-bootstrap intervals
     over environments. Correct = (A - B) - (C - D) > 0 on the out-of-fold crossing direction (fit on the twin-valid
     training prompts), from Stella's run of oof_points.py; point values equal all_prompts_v3/summary.md.
-    Poster palette of poster_v2.html; 1 pt = 1 px when shown 1,368 px wide."""
+    Poster palette of poster_v3.html; 1 pt = 1 px when shown 1,368 px wide."""
     import csv
     import gzip
     import collections
@@ -491,7 +491,7 @@ def main():
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
     if a.lens:
-        lens_rule(a.out, os.path.join(HERE, "..", "poster", "v2_figures"))
+        lens_rule(a.out, os.path.join(HERE, "..", "poster", "v3_figures"))
         return
     cv = load("v3/cv_direction_v3/results_resp.json")
     gen = load("v3/generalize_v3/results.json")
