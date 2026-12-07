@@ -1,0 +1,24 @@
+# host scc1 start Sun Dec  6 22:28:23 EST 2026
+Sun Dec  6 22:47:25 EST 2026
+r 5
+hqw 41
+9134235 v4_retest0 r
+9134237 v4_retest2 r
+9134238 v4_retest3 r
+9134244 v4_screen2 r
+9134245 v4_screen3 r
+=== v4_retest0.o9134235
+Processed prompts:  74%|███████▎  | 48600/65900 [23:21<07:31, 38.29it/s, est. speed input: 28735.79 toks/s, output: 1633.32 toks/s]
+=== v4_retest1.o9134236
+(EngineCore pid=335181) INFO 12-06 22:20:56 [core.py:1573] [shutdown] EngineCore: exiting busy loop
+=== v4_retest2.o9134237
+Processed prompts:  82%|████████▏ | 51100/62400 [25:04<04:54, 38.41it/s, est. speed input: 28434.39 toks/s, output: 1636.66 toks/s]
+=== v4_retest3.o9134238
+Processed prompts:  86%|████████▌ | 49600/57900 [24:04<03:39, 37.80it/s, est. speed input: 28601.08 toks/s, output: 1647.88 toks/s]
+=== v4_retest_merge.o*
+tail: cannot open 'v4_retest_merge.o*' for reading: No such file or directory
+=== v4_finalize.o*
+tail: cannot open 'v4_finalize.o*' for reading: No such file or directory
+=== v4_screen_merge.o9134246
+tail: cannot open 'v4_screen_merge.o9134246' for reading: No such file or directory
+# exit 1 end Sun Dec  6 22:47:26 EST 2026
