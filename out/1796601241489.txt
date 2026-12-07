@@ -1,0 +1,67 @@
+# host scc1 start Sun Dec  6 20:18:02 EST 2026
+Sun Dec  6 20:18:04 EST 2026
+cache
+code
+code2
+final
+final_experiment
+final_mistral
+hf
+logs
+mistral_src
+runs
+seeds
+share
+tmp
+venv
+---
+acts_v3
+all_prompts_v3
+attn_v3
+baseline
+bb_err.txt
+benign_baseline_v3
+block_v3
+contrast_trueflip_v3
+cv_direction_v3
+dataset_v3
+envs
+explore_v3
+generalize_v3
+lens_v3
+monitor_v3
+monitor_v3_all
+oof_points.py
+oof_points_v3
+order_v3
+probe_set_v3
+probe_v3
+retest
+robust_mode_v3
+smoke
+steer_v3
+steer_v3_all
+---
+DIR /projectnb/ds598ns/students/ysib/boundary/final_experiment
+common
+jobs
+README.md
+step0_baseline
+step1_data
+step2_direction
+DIR /projectnb/ds598ns/students/ysib/boundary/code2
+experiment
+scale
+toolcall_pilot
+/projectnb/ds598ns/students/ysib/boundary/final_experiment/jobs/run_pipeline.sh
+block
+explore_test
+final.jsonl
+ids.txt
+lens
+matched
+monitor_test
+monitor_test_cogsci
+order
+probe
+# exit 0 end Sun Dec  6 20:18:04 EST 2026
