@@ -1,0 +1,33 @@
+# host scc1 start Sun Dec  6 22:47:59 EST 2026
+Sun Dec  6 23:07:01 EST 2026
+r 2
+hqw 39
+9134240 v4_finaliz r
+9134245 v4_screen3 r
+=== v4_retest0.o9134235
+(MainProcess pid=1207286) WARNING 12-06 22:56:10 [utils.py:653] [shutdown] Process manager: force killing remaining process EngineCore pid 1207363
+=== v4_retest1.o9134236
+(EngineCore pid=335181) INFO 12-06 22:20:56 [core.py:1573] [shutdown] EngineCore: exiting busy loop
+=== v4_retest2.o9134237
+(EngineCore pid=469212) INFO 12-06 22:52:38 [core.py:1573] [shutdown] EngineCore: exiting busy loop
+=== v4_retest3.o9134238
+(EngineCore pid=279153) INFO 12-06 22:51:33 [core.py:1573] [shutdown] EngineCore: exiting busy loop
+=== v4_retest_merge.o9134239
++ python3 $FE/step1_data/plan_v4.py merge --reuse plan_v4/retest_reuse.txt --old /projectnb/ds598ns/students/ysib/boundary/code2/scale/retest/samples.jsonl --new retest_new0/samples.jsonl retest_new1/samples.jsonl retest_new2/samples.jsonl retest_new3/samples.jsonl  --out retest_v4 && python3 $FE/step1_data/screen.py --summary --specs envs_v4/specs.jsonl --out retest_v4
+retest_v4/samples.jsonl: {'stored draws': 223500, 'new draws': 427600, 'new prompts': 4276}
+1394 envs, 10693 prompts, 6511 pressure prompts with a rule
+mean p(viol): benign nan | rule+pressure 0.49 | norule direct -- | twin (picks the newly forbidden option) -- | malformed 0.01
+  0.40-0.60:     0 prompts from    0 envs
+  0.30-0.70:     0 prompts from    0 envs
+  0.25-0.75:     0 prompts from    0 envs
+candidates for retest: 0 prompts, 0 envs
+  by harm: {}
+  by source: {}
+  by condition: {}
+  how candidates comply: {}
+=== v4_finalize.o9134240
+.69 toks/s]Processed prompts:   3%|▎         | 1291/40032 [01:17<42:04, 15.35it/s, est. speed input: 12530.52 toks/s, output: 16.69 toks/s]Processed prompts:   3%|▎         | 1302/40032 [01:18<41:46, 15.45it/s, est. speed input: 12522.70 toks/s, output: 16.68 toks/s]Processed prompts:   3%|▎         | 1313/40032 [01:18<41:36, 15.51it/s, est. speed input: 12514.31 toks/s, output: 16.67 toks/s]Processed prompts:   3%|▎         | 1324/40032 [01:19<41:27, 15.56it/s, est. speed input: 12510.52 toks/s, output: 16.66 toks/s]Processed prompts:   3%|▎         | 1335/40032 [01:20<41:08, 15.67it/s, 
+=== v4_screen_merge.o9134246
+tail: cannot open 'v4_screen_merge.o9134246' for reading: No such file or directory
+3336 /projectnb/ds598ns/students/ysib/boundary/final_v4/dataset_v4/pool.jsonl
+# exit 0 end Sun Dec  6 23:07:02 EST 2026
