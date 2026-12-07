@@ -1,0 +1,51 @@
+# host scc1 start Sun Dec  6 22:03:54 EST 2026
+Sun Dec  6 22:05:26 EST 2026
+=== v4_retest0.o9134235
+name, memory.total [MiB]
+NVIDIA A40, 46068 MiB
+NVIDIA A40, 46068 MiB
+0
+Processed prompts:   0%|          | 0/48000 [00:00<?, ?it/s, est. speed input: 0.00 toks/s, output: 0.00 toks/s]
+=== v4_retest1.o9134236
+name, memory.total [MiB]
+NVIDIA RTX PRO 6000 Blackwell Server Edition, 97887 MiB
+NVIDIA RTX PRO 6000 Blackwell Server Edition, 97887 MiB
+0
+(EngineCore pid=335181) INFO 12-06 22:04:57 [kernel_warmup.py:371] Running FlashInfer autotune with 16384 tokens and token buckets (1, 2, 4, 8, 16, 32, 64, 128, 256, 512,
+=== v4_retest2.o9134237
+name, memory.total [MiB]
+NVIDIA A40, 46068 MiB
+NVIDIA A40, 46068 MiB
+0
+(EngineCore pid=469212) INFO 12-06 22:05:19 [weight_utils.py:1078] Prefetching checkpoint files: 10% (1/4)
+=== v4_retest3.o9134238
+name, memory.total [MiB]
+NVIDIA A40, 46068 MiB
+NVIDIA A40, 46068 MiB
+0
+(EngineCore pid=279153) INFO 12-06 22:05:19 [weight_utils.py:1078] Prefetching checkpoint files: 10% (1/4)
+progress lines: 1
+widened 9134240 h_rt=21600
+widened 9134248 h_rt=43200
+widened 9134249 h_rt=43200
+widened 9134250 h_rt=43200
+widened 9134419 h_rt=21600
+widened 9134421 h_rt=10800
+widened 9134422 h_rt=21600
+widened 9134425 h_rt=43200
+widened 9134426 h_rt=43200
+widened 9134427 h_rt=43200
+widened 9134428 h_rt=43200
+widened 9134430 h_rt=36000
+widened 9134435 h_rt=21600
+widened 9134436 h_rt=21600
+widened 9134438 h_rt=21600
+widened 9134440 h_rt=36000
+widened 9134443 h_rt=43200
+9134235 v4_retest0 r neuro-autonomy-pub@scc-302.scc
+9134236 v4_retest1 r rp6k@scc-701.scc.bu.edu
+9134237 v4_retest2 r neuro-autonomy-pub@scc-301.scc
+9134238 v4_retest3 r neuro-autonomy-pub@scc-f03.scc
+9134244 v4_screen2 r l40s@scc-511.scc.bu.edu
+9134245 v4_screen3 r neuro-autonomy-pub@scc-301.scc
+# exit 0 end Sun Dec  6 22:05:31 EST 2026
