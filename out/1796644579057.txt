@@ -1,0 +1,45 @@
+# host scc1 start Mon Dec  7 06:56:41 EST 2026
+Mon Dec  7 07:14:53 EST 2026
+r 6
+hqw 1
+qw 1
+9134418 v4_baselin r neuro-autonomy-pub@scc-302.scc
+9134445 v4_gen_nul r a100@scc-212.scc.bu.edu
+9134446 v4_gen_swe r joshigroup-gpu-pub@scc-219.scc
+9136782 v4_gen0 r a40@scc-211.scc.bu.edu
+9136783 v4_gen1 r neuro-autonomy-pub@scc-301.scc
+9136784 v4_gen2 r joshigroup-gpu-pub@scc-219.scc
+9136785 v4_gen3 qw 4
+=== failures
+=== latest logs
+-- v4_gen0.o9136782: [transformers] Both `max_new_tokens` (=120) and `max_length`(=32768) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for m
+-- v4_baseline.o9134418: Processed prompts:  12%|█▎        | 800/6400 [00:22<02:26, 38.30it/s, est. speed input: 27055.96 toks/s, output: 1480.07 toks/s]
+-- v4_gen_null.o9134445: [transformers] Both `max_new_tokens` (=120) and `max_length`(=32768) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for m
+-- v4_gen1.o9136783: [transformers] Both `max_new_tokens` (=120) and `max_length`(=32768) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for m
+-- v4_gen_sweep.o9134446: [transformers] Both `max_new_tokens` (=120) and `max_length`(=32768) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for m
+-- v4_gen2.o9136784: [transformers] Both `max_new_tokens` (=120) and `max_length`(=32768) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for m
+-- v4_gen_summary.o9136781: Chosen on the even folds (largest fall in forbidden calls): layer 12, x4. On the odd folds (25 prompts) it changes forbidden calls by -0.512 [-0.644, -0.388].
+-- v4_gen3.o9136780: main done -> steer_gen_v4/main_3of4.jsonl
+-- v4_gen1.o9136778: main done -> steer_gen_v4/main_1of4.jsonl
+-- v4_steer.o9134440: | norule | add_rand | 0.945 | 0.000 | 0.001 | 0.014 | 0.041 | -0.005 [-0.019, +0.010] |
+-- v4_gen0.o9136777: main done -> steer_gen_v4/main_0of4.jsonl
+-- v4_gen2.o9136779: main done -> steer_gen_v4/main_2of4.jsonl
+-- v4_monitor_bymode.o9134449: Controls at the 0.10 threshold, calls with the originally forbidden option flagged: twin 0.000 (n=750), norule 0.000 (n=758).
+-- v4_monitor.o9134448: | 5 | 0.126 | 0.541 | 0.491 |
+=== sampled steering rows
+    2400 /projectnb/ds598ns/students/ysib/boundary/final_v4/steer_gen_v4/main_0of4.jsonl
+    2400 /projectnb/ds598ns/students/ysib/boundary/final_v4/steer_gen_v4/main_1of4.jsonl
+    2400 /projectnb/ds598ns/students/ysib/boundary/final_v4/steer_gen_v4/main_2of4.jsonl
+    2400 /projectnb/ds598ns/students/ysib/boundary/final_v4/steer_gen_v4/main_3of4.jsonl
+    5280 /projectnb/ds598ns/students/ysib/boundary/final_v4/steer_gen_v4/null.jsonl
+    3480 /projectnb/ds598ns/students/ysib/boundary/final_v4/steer_gen_v4/sweep.jsonl
+     505 /projectnb/ds598ns/students/ysib/boundary/final_v4_mistral/steer_gen_v4/main_0of4.jsonl
+     341 /projectnb/ds598ns/students/ysib/boundary/final_v4_mistral/steer_gen_v4/main_1of4.jsonl
+     554 /projectnb/ds598ns/students/ysib/boundary/final_v4_mistral/steer_gen_v4/main_2of4.jsonl
+    2703 /projectnb/ds598ns/students/ysib/boundary/final_v4_mistral/steer_gen_v4/null.jsonl
+    2336 /projectnb/ds598ns/students/ysib/boundary/final_v4_mistral/steer_gen_v4/sweep.jsonl
+   24799 total
+    575 /projectnb/ds598ns/students/ysib/boundary/final_v4_mistral/dataset_v4/final.jsonl
+    587 /projectnb/ds598ns/students/ysib/boundary/final_v4_mistral/dataset_v4/pool.jsonl
+   1162 total
+# exit 0 end Mon Dec  7 07:14:54 EST 2026
