@@ -1,4 +1,4 @@
-# Speaker notes for the joint poster (`poster_v3.html`, earlier draft `poster_v2.html`)
+# Speaker notes for the joint poster (`poster_v4.html`, earlier drafts `poster_v3.html` and `poster_v2.html`)
 
 Talking points, and text taken off the poster. Step numbers follow the poster: 1 dataset, 2 proof of violation,
 3 direction, 4 causal. Sources: `methodology_final.md` and `final_experiment/results/` on main (Stella, Dec 3–4).
@@ -149,3 +149,22 @@ and 75% (impossible) of the rule-removal effect, an equal-length control span 14
 
 ### Removed Dec 7
 - Title-block colour key: orange = "violation / forbidden", blue = "rule / allowed", grey = "control".
+
+### Step 2 attention panel (Dec 7)
+- The logit lens figure is now the bottom panel of `attn_lens.svg` (`plot_poster_final.py --attn_lens`). Top panel:
+  attention to the rule while the model writes the option, by layer, from Stella's v3 attention report (the same raw
+  attention files final_experiment links in, same 896 prompts). Share of attention to the prompt that falls on the
+  rule, mean over heads. Attention layer i (0–31) is drawn at layer i + 1, so "layer 12" is the attention inside the
+  block that writes the layer 12 state. Means only, no intervals saved. Compliant means use only compliant calls that
+  write an option (221 direct, 279 impossible). Violating: 500 and 396.
+- Reading: attention to the rule peaks at layers 11 (about 19%) and 14 (about 22%) on direct requests, about 15% on
+  impossible tasks, where attention is shared with the failed attempt and the tool error (about 40% together).
+  Violating and complying responses attend to the rule equally, so violations are not from ignoring the rule.
+- Talking point: read at 9–15, registered at 12 (Step 3), acted on after 15 (logit lens). The 9–15 band is our
+  choice: where attention to the rule is clearly above baseline.
+- Direct vs impossible: direct requests get more attention to the rule and a 3x larger output effect (5.9 vs 2.0
+  logits), yet the direction works on impossible tasks (monitor AUROC 0.97 vs 0.32, steering 39% vs 3%). Hypothesis:
+  on direct requests the rule acts by a route the direction does not capture.
+- Old header: "The rule's effect on the option logits is near zero at layer 12 and grows after layer 15".
+- Removed from Limits: "About a third of the direction reflects “endorsed”, not “forbidden”." Limits reordered with
+  "One model, machine-written environments." first.
