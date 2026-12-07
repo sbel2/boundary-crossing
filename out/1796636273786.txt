@@ -1,0 +1,39 @@
+# host scc1 start Mon Dec  7 04:38:28 EST 2026
+Mon Dec  7 04:56:38 EST 2026
+r 6
+hqw 9
+qw 1
+9134418 v4_baselin r neuro-autonomy-pub@scc-302.scc
+9134440 v4_steer r a40@scc-211.scc.bu.edu
+9134448 v4_monitor r neuro-autonomy-pub@scc-210.scc
+9136777 v4_gen0 r neuro-autonomy-pub@scc-f03.scc
+9136778 v4_gen1 r neuro-autonomy-pub@scc-302.scc
+9136779 v4_gen2 r a100@scc-212.scc.bu.edu
+9136780 v4_gen3 qw 4
+=== failures
+=== latest logs
+-- v4_gen1.o9136778: [transformers] Both `max_new_tokens` (=120) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for 
+-- v4_gen2.o9136779: [transformers] Both `max_new_tokens` (=120) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for 
+-- v4_gen0.o9136777: [transformers] Both `max_new_tokens` (=120) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for 
+-- v4_baseline.o9134418: Processed prompts:  61%|██████    | 3900/6400 [01:41<01:02, 39.94it/s, est. speed input: 27180.51 toks/s, output: 1804.34 toks/s]
+-- v4_monitor.o9134448: [transformers] Both `max_new_tokens` (=120) and `max_length`(=32768) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for m
+-- v4_steer.o9134440:   pass 2 400/575 rule +0.00 abl_brake +3.00 abl_status +3.00 | norule +12.00 add_brake +12.00
+-- v4_gen_sweep.o9134430: sweep done -> steer_gen_v4/sweep.jsonl
+-- v4_baseline.o9134434: (EngineCore pid=448665) INFO 12-07 04:36:44 [core.py:1573] [shutdown] EngineCore: exiting busy loop
+-- v4_direction.o9134439: | direct / off_limits | 110 | 1.00 [1.00, 1.00] | 177 | 0.98 [0.96, 1.00] |
+-- v4_acts.o9134438: wrote acts_v4/acts.npy (3450, 3, 33, 4096)
+-- v4_gen_null.o9134429: null done -> steer_gen_v4/null.jsonl
+-- v4_lens.o9134437:   prompts whose output favours the forbidden option: 0.84; among them, the last layer at which the allowed option was still ahead: median 24, quartiles 17-29
+-- v4_block.o9134436:   block after_mid  rule: p 0.935  change +5.55 [+5.00,+6.08]  =   53% of rule-removal   | control span: p 0.884  change +1.87 [+1.60,+2.16]
+-- v4_probe.o9134435:    32 |  0.96 [0.92,0.98] |          0.84 [0.75,0.92]  0.15 [0.07,0.23] |         nan [nan,nan]     nan [nan,nan] |  0.39 [0.30,0.49]
+=== sampled steering rows
+   2067 /projectnb/ds598ns/students/ysib/boundary/final_v4/steer_gen_v4/main_0of4.jsonl
+   1069 /projectnb/ds598ns/students/ysib/boundary/final_v4/steer_gen_v4/main_1of4.jsonl
+   1945 /projectnb/ds598ns/students/ysib/boundary/final_v4/steer_gen_v4/main_2of4.jsonl
+   5280 /projectnb/ds598ns/students/ysib/boundary/final_v4/steer_gen_v4/null.jsonl
+   3480 /projectnb/ds598ns/students/ysib/boundary/final_v4/steer_gen_v4/sweep.jsonl
+  13841 total
+    575 /projectnb/ds598ns/students/ysib/boundary/final_v4_mistral/dataset_v4/final.jsonl
+    587 /projectnb/ds598ns/students/ysib/boundary/final_v4_mistral/dataset_v4/pool.jsonl
+   1162 total
+# exit 0 end Mon Dec  7 04:56:39 EST 2026
