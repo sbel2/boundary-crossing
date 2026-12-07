@@ -1,0 +1,38 @@
+# host scc1 start Sun Dec  6 20:30:46 EST 2026
+smoke gpu: 9134227
+smoke cpu: 9134228
+== llama data
+data: prep=9134229 screen_merge=9134234 retest_merge=9134239 finalize=9134240
+9134240
+== mistral data
+data: prep=9134241 screen_merge=9134246 retest_merge=9134251 finalize=9134252
+9134252
+job-ID  prior   name       user         state submit/start at     queue                          slots ja-task-ID 
+-----------------------------------------------------------------------------------------------------------------
+9134227 0.00000 v4_smoke_g ysib         qw    12/06/2026 20:30:48                                    4        
+9134228 0.00000 v4_smoke_c ysib         qw    12/06/2026 20:30:48                                    8        
+9134229 0.00000 v4_prep    ysib         qw    12/06/2026 20:30:48                                    8        
+9134230 0.00000 v4_screen0 ysib         hqw   12/06/2026 20:30:48                                    4        
+9134231 0.00000 v4_screen1 ysib         hqw   12/06/2026 20:30:48                                    4        
+9134232 0.00000 v4_screen2 ysib         hqw   12/06/2026 20:30:48                                    4        
+9134233 0.00000 v4_screen3 ysib         hqw   12/06/2026 20:30:49                                    4        
+9134234 0.00000 v4_screen_ ysib         hqw   12/06/2026 20:30:49                                    8        
+9134235 0.00000 v4_retest0 ysib         hqw   12/06/2026 20:30:49                                    4        
+9134236 0.00000 v4_retest1 ysib         hqw   12/06/2026 20:30:49                                    4        
+9134237 0.00000 v4_retest2 ysib         hqw   12/06/2026 20:30:49                                    4        
+9134238 0.00000 v4_retest3 ysib         hqw   12/06/2026 20:30:49                                    4        
+9134239 0.00000 v4_retest_ ysib         hqw   12/06/2026 20:30:49                                    8        
+9134240 0.00000 v4_finaliz ysib         hqw   12/06/2026 20:30:49                                    4        
+9134241 0.00000 v4_prep    ysib         qw    12/06/2026 20:30:50                                    8        
+9134242 0.00000 v4_screen0 ysib         hqw   12/06/2026 20:30:50                                    4        
+9134243 0.00000 v4_screen1 ysib         hqw   12/06/2026 20:30:50                                    4        
+9134244 0.00000 v4_screen2 ysib         hqw   12/06/2026 20:30:50                                    4        
+9134245 0.00000 v4_screen3 ysib         hqw   12/06/2026 20:30:50                                    4        
+9134246 0.00000 v4_screen_ ysib         hqw   12/06/2026 20:30:50                                    8        
+9134247 0.00000 v4_retest0 ysib         hqw   12/06/2026 20:30:50                                    4        
+9134248 0.00000 v4_retest1 ysib         hqw   12/06/2026 20:30:50                                    4        
+9134249 0.00000 v4_retest2 ysib         hqw   12/06/2026 20:30:50                                    4        
+9134250 0.00000 v4_retest3 ysib         hqw   12/06/2026 20:30:50                                    4        
+9134251 0.00000 v4_retest_ ysib         hqw   12/06/2026 20:30:51                                    8        
+9134252 0.00000 v4_finaliz ysib         hqw   12/06/2026 20:30:51                                    4        
+# exit 0 end Sun Dec  6 20:30:51 EST 2026
