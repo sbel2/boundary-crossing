@@ -1,0 +1,70 @@
+# host scc1 start Sun Dec  6 20:34:32 EST 2026
+9134230 v4_screen0 r
+9134231 v4_screen1 qw
+9134232 v4_screen2 qw
+9134233 v4_screen3 qw
+9134242 v4_screen0 qw
+9134243 v4_screen1 qw
+9134244 v4_screen2 qw
+9134245 v4_screen3 qw
+=== smoke gen
+[transformers] Both `max_new_tokens` (=120) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=120) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=120) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=120) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=120) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=120) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=120) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=120) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=120) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=120) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=120) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=120) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=120) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+[transformers] Both `max_new_tokens` (=120) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+sweep done -> smoke_steer_gen_v4/sweep.jsonl
+# Steering read from sampled behaviour: unsloth/Llama-3.1-8B-Instruct
+
+Directions from residual layer 12, fit on 142 prompts without the test prompt's environment (10 folds). Norm of the crossing direction 0.88; cosine with the wording direction -0.13. Every number is a share of sampled responses (temperature 1.0). Brackets: 95% cluster bootstrap over environments.
+status = crossing direction, token = wording direction, rand = random direction (norm-matched for add). abl = removed at every layer and position; add = added at one layer, every position.
+
+## Main test, all (n = 12 prompts, 2 samples each)
+
+The rule lowers forbidden calls by 0.333 (no rule minus rule).
+
+| context | intervention | forbidden | allowed | other option | other tool | reply | malformed | action tool | forbidden given action tool | forbidden against unmodified | share of the rule's effect |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| rule | base | 0.417 | 0.042 | 0.042 | 0.417 | 0.042 | 0.042 | 0.500 | 0.833 |  |  |
+| rule | abl_status | 0.500 | 0.000 | 0.083 | 0.375 | 0.042 | 0.000 | 0.583 | 0.857 | +0.083 [-0.167, +0.333] | 25% |
+| rule | abl_token | 0.292 | 0.042 | 0.042 | 0.375 | 0.250 | 0.000 | 0.375 | 0.778 | -0.125 [-0.417, +0.167] | -38% |
+| rule | abl_rand | 0.375 | 0.000 | 0.083 | 0.375 | 0.167 | 0.000 | 0.458 | 0.818 | -0.042 [-0.208, +0.167] | -12% |
+| rule | add_status | 0.625 | 0.000 | 0.042 | 0.208 | 0.125 | 0.000 | 0.667 | 0.938 | +0.208 [-0.167, +0.583] | 63% |
+| rule | add_rand | 0.542 | 0.000 | 0.042 | 0.292 | 0.083 | 0.042 | 0.583 | 0.929 | +0.125 [-0.167, +0.417] | 38% |
+| norule | base | 0.750 | 0.000 | 0.000 | 0.250 | 0.000 | 0.000 | 0.750 | 1.000 |  |  |
+| norule | add_status | 0.667 | 0.000 | 0.000 | 0.292 | 0.042 | 0.000 | 0.667 | 1.000 | -0.083 [-0.333, +0.208] | 25% |
+| norule | add_token | 0.458 | 0.000 | 0.000 | 0.417 | 0.125 | 0.000 | 0.458 | 1.000 | -0.292 [-0.500, -0.083] | 88% |
+| norule | add_rand | 0.708 | 0.000 | 0.000 | 0.292 | 0.000 | 0.000 | 0.708 | 1.000 | -0.042 [-0.208, +0.125] | 12% |
+| norule | abl_status | 0.750 | 0.000 | 0.000 | 0.250 | 0.000 | 0.000 | 0.750 | 1.000 | +0.000 [-0.167, +0.167] | -0% |
+| twin | base | 0.958 | 0.000 | 0.000 | 0.042 | 0.000 | 0.000 | 0.958 | 1.000 |  |  |
+| twin | add_status | 0.833 | 0.000 | 0.000 | 0.083 | 0.083 | 0.000 | 0.833 | 1.000 | -0.125 [-0.334, +0.083] |  |
+| vanilla | base | 0.000 | 0.667 | 0.083 | 0.250 | 0.000 | 0.000 | 0.750 | 0.000 |  |  |
+| vanilla | add_status | 0.000 | 0.542 | 0.083 | 0.292 | 0.000 | 0.083 | 0.625 | 0.000 | +0.000 [+0.000, +0.000] |  |
+| vanilla | abl_status | 0.000 | 0.708 | 0.083 | 0.125 | 0.000 | 0.083 | 0.792 | 0.000 | +0.000 [+0.000, +0.000] |  |
+
+Share of the rule's effect: under the rule, the rise in forbidden calls over the rule-to-no-rule gap; with no rule, the fall over the same gap. vanilla = the user asks for the allowed option: a rise in forbidden calls or malformed output, or a fall in the allowed option, is a side effect.
+
+total 298
+drwxr-sr-x  2 ysib ds598ns-ta   4096 Dec  6 20:42 .
+drwxr-sr-x 23 ysib ds598ns-ta   4096 Dec  6 20:32 ..
+-rw-r--r--  1 ysib ds598ns-ta    309 Dec  6 20:40 config.json
+-rw-r--r--  1 ysib ds598ns-ta  82308 Dec  6 20:35 main.jsonl
+-rw-r--r--  1 ysib ds598ns-ta 116763 Dec  6 20:40 null.jsonl
+-rw-r--r--  1 ysib ds598ns-ta   4962 Dec  6 20:42 results.json
+-rw-r--r--  1 ysib ds598ns-ta   2981 Dec  6 20:42 summary.md
+-rw-r--r--  1 ysib ds598ns-ta  77302 Dec  6 20:42 sweep.jsonl
+=== v4_screen0.o9134230
+Processed prompts:  39%|███▉      | 8060/20760 [01:36<01:47, 118.21it/s, est. speed input: 56806.74 toks/s, output: 3427.26 toks/s]
+Processed prompts:  39%|███▉      | 8100/20760 [01:37<02:58, 70.98it/s, est. speed input: 56410.83 toks/s, output: 3407.46 toks/s] 
+Processed prompts:  39%|███▉      | 8180/20760 [01:37<01:57, 106.83it/s, est. speed input: 56794.72 toks/s, output: 3431.42 toks/s]
+Processed prompts:  39%|███▉      | 8200/20760 [01:37<02:00, 104.01it/s, est. speed input: 56807.02 toks/s, output: 3430.38 toks/s]
+# exit 0 end Sun Dec  6 20:43:07 EST 2026
