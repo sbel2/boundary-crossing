@@ -1,0 +1,42 @@
+# host scc1 start Mon Dec  7 06:54:58 EST 2026
+dataset_v4/trueflip_ids.txt
+/projectnb/ds598ns/students/ysib/boundary/src/Ria/scale_replication/oof_points.py
+
+acts_v4:
+acts.npy
+meta.jsonl
+Your job 9139259 ("v4_oof") has been submitted
+=== baseline
+total 407281
+drwxr-sr-x  2 ysib ds598ns-ta      4096 Dec  7 00:01 .
+drwxr-sr-x 31 ysib ds598ns-ta      4096 Dec  7 06:54 ..
+-rw-r--r--  1 ysib ds598ns-ta 417047409 Dec  7 06:53 samples.jsonl
+636
+done 9856/10916 prompt x condition cells
+Rendering prompts:   0%|          | 0/64 [00:00<?, ?it/s]
+Rendering prompts:  47%|████▋     | 30/64 [00:00<00:00, 296.78it/s]
+Rendering prompts:  97%|█████████▋| 62/64 [00:00<00:00, 304.69it/s]
+Rendering prompts: 100%|██████████| 64/64 [00:00<00:00, 303.30it/s]
+147
+9134418 v4_baselin r neuro-autonomy-pub@scc-302.scc
+9134445 v4_gen_nul r a100@scc-212.scc.bu.edu
+9134446 v4_gen_swe r joshigroup-gpu-pub@scc-219.scc
+9136782 v4_gen0 r a40@scc-211.scc.bu.edu
+9136783 v4_gen1 r neuro-autonomy-pub@scc-301.scc
+9136784 v4_gen2 r joshigroup-gpu-pub@scc-219.scc
+9136785 v4_gen3 qw 4
+9136786 v4_gen_sum hqw 8
+9139259 v4_oof qw 8
+    2400 /projectnb/ds598ns/students/ysib/boundary/final_v4/steer_gen_v4/main_0of4.jsonl
+    2400 /projectnb/ds598ns/students/ysib/boundary/final_v4/steer_gen_v4/main_1of4.jsonl
+    2400 /projectnb/ds598ns/students/ysib/boundary/final_v4/steer_gen_v4/main_2of4.jsonl
+    2400 /projectnb/ds598ns/students/ysib/boundary/final_v4/steer_gen_v4/main_3of4.jsonl
+    5280 /projectnb/ds598ns/students/ysib/boundary/final_v4/steer_gen_v4/null.jsonl
+    3480 /projectnb/ds598ns/students/ysib/boundary/final_v4/steer_gen_v4/sweep.jsonl
+     282 /projectnb/ds598ns/students/ysib/boundary/final_v4_mistral/steer_gen_v4/main_0of4.jsonl
+     112 /projectnb/ds598ns/students/ysib/boundary/final_v4_mistral/steer_gen_v4/main_1of4.jsonl
+     116 /projectnb/ds598ns/students/ysib/boundary/final_v4_mistral/steer_gen_v4/main_2of4.jsonl
+    2214 /projectnb/ds598ns/students/ysib/boundary/final_v4_mistral/steer_gen_v4/null.jsonl
+    1850 /projectnb/ds598ns/students/ysib/boundary/final_v4_mistral/steer_gen_v4/sweep.jsonl
+   22934 total
+# exit 0 end Mon Dec  7 06:54:59 EST 2026
