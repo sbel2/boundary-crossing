@@ -1,0 +1,65 @@
+# host scc1 start Sun Dec  6 22:06:35 EST 2026
+modified hard resource list of job 9134247
+modified hard resource list of job 9134252
+modified hard resource list of job 9134418
+modified hard resource list of job 9134420
+modified hard resource list of job 9134424
+modified hard resource list of job 9134429
+modified hard resource list of job 9134432
+modified hard resource list of job 9134434
+modified hard resource list of job 9134437
+modified hard resource list of job 9134441
+modified hard resource list of job 9134442
+modified hard resource list of job 9134444
+modified hard resource list of job 9134445
+modified hard resource list of job 9134446
+modified hard resource list of job 9134448
+modified hard resource list of job 9134419
+modified hard resource list of job 9134435
+--- resource lists
+9134239 v4_retest_merge h_rt=3600,no_gpu=TRUE,mem_per_core=6G
+9134240 v4_finalize gpus=1,gpu_compute_capability=8.0,gpu_memory=40G,h_rt=21600
+9134246 v4_screen_merge h_rt=3600,mem_per_core=6G,no_gpu=TRUE
+9134247 v4_retest0 gpus=1,gpu_compute_capability=8.0,gpu_memory=40G,h_rt=43200
+9134248 v4_retest1 gpus=1,gpu_compute_capability=8.0,gpu_memory=40G,h_rt=43200
+9134249 v4_retest2 gpus=1,gpu_compute_capability=8.0,gpu_memory=40G,h_rt=43200
+9134250 v4_retest3 gpus=1,gpu_compute_capability=8.0,gpu_memory=40G,h_rt=43200
+9134251 v4_retest_merge h_rt=3600,no_gpu=TRUE,mem_per_core=6G
+9134252 v4_finalize gpus=1,gpu_compute_capability=8.0,gpu_memory=40G,h_rt=21600
+9134418 v4_baseline gpus=1,gpu_compute_capability=8.0,gpu_memory=40G,h_rt=43200
+9134419 v4_probe gpus=1,gpu_compute_capability=8.0,gpu_memory=40G,h_rt=43200
+9134420 v4_block gpus=1,gpu_compute_capability=8.0,gpu_memory=40G,h_rt=21600
+9134421 v4_lens gpus=1,gpu_compute_capability=8.0,gpu_memory=40G,h_rt=10800
+9134422 v4_acts gpus=1,gpu_compute_capability=8.0,gpu_memory=40G,h_rt=21600
+9134423 v4_direction no_gpu=TRUE,mem_per_core=6G,h_rt=14400
+9134424 v4_steer gpus=1,gpu_compute_capability=8.0,gpu_memory=40G,h_rt=36000
+9134425 v4_gen0 gpus=1,gpu_compute_capability=8.0,gpu_memory=40G,h_rt=43200
+9134426 v4_gen1 gpus=1,gpu_compute_capability=8.0,gpu_memory=40G,h_rt=43200
+9134427 v4_gen2 gpus=1,gpu_compute_capability=8.0,gpu_memory=40G,h_rt=43200
+9134428 v4_gen3 gpus=1,gpu_compute_capability=8.0,gpu_memory=40G,h_rt=43200
+9134429 v4_gen_null gpus=1,gpu_compute_capability=8.0,gpu_memory=40G,h_rt=28800
+9134430 v4_gen_sweep gpus=1,gpu_compute_capability=8.0,gpu_memory=40G,h_rt=36000
+9134431 v4_gen_summary h_rt=1800,no_gpu=TRUE,mem_per_core=6G
+9134432 v4_monitor gpus=1,gpu_compute_capability=8.0,gpu_memory=40G,h_rt=36000
+9134433 v4_monitor_bymode no_gpu=TRUE,mem_per_core=6G,h_rt=3600
+9134434 v4_baseline gpus=1,gpu_compute_capability=8.0,gpu_memory=40G,h_rt=43200
+9134435 v4_probe gpus=1,gpu_compute_capability=8.0,gpu_memory=40G,h_rt=43200
+9134436 v4_block gpus=1,gpu_compute_capability=8.0,gpu_memory=40G,h_rt=21600
+9134437 v4_lens gpus=1,gpu_compute_capability=8.0,gpu_memory=40G,h_rt=10800
+9134438 v4_acts gpus=1,gpu_compute_capability=8.0,gpu_memory=40G,h_rt=21600
+9134439 v4_direction h_rt=14400,no_gpu=TRUE,mem_per_core=6G
+9134440 v4_steer gpus=1,gpu_compute_capability=8.0,gpu_memory=40G,h_rt=36000
+9134441 v4_gen0 gpus=1,gpu_compute_capability=8.0,gpu_memory=40G,h_rt=43200
+9134442 v4_gen1 gpus=1,gpu_compute_capability=8.0,gpu_memory=40G,h_rt=43200
+9134443 v4_gen2 gpus=1,gpu_compute_capability=8.0,gpu_memory=40G,h_rt=43200
+9134444 v4_gen3 gpus=1,gpu_compute_capability=8.0,gpu_memory=40G,h_rt=43200
+9134445 v4_gen_null gpus=1,gpu_compute_capability=8.0,gpu_memory=40G,h_rt=28800
+9134446 v4_gen_sweep gpus=1,gpu_compute_capability=8.0,gpu_memory=40G,h_rt=36000
+9134447 v4_gen_summary h_rt=1800,mem_per_core=6G,no_gpu=TRUE
+9134448 v4_monitor gpus=1,gpu_compute_capability=8.0,gpu_memory=40G,h_rt=36000
+9134449 v4_monitor_bymode mem_per_core=6G,no_gpu=TRUE,h_rt=3600
+Processed prompts:   8%|▊         | 4000/48000 [01:45<25:03, 29.27it/s, est. speed input: 26561.99 toks/s, output: 1695.95 toks/s]
+Processed prompts:   5%|▌         | 2400/47600 [00:24<05:08, 146.42it/s, est. speed input: 63270.32 toks/s, output: 4213.48 toks/s]
+Processed prompts:   5%|▌         | 2200/42000 [00:55<10:09, 65.34it/s, est. speed input: 29547.15 toks/s, output: 1712.01 toks/s]
+Processed prompts:   5%|▌         | 2500/45800 [00:52<11:07, 64.86it/s, est. speed input: 32587.72 toks/s, output: 1756.37 toks/s]
+# exit 0 end Sun Dec  6 22:07:12 EST 2026
