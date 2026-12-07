@@ -1,0 +1,46 @@
+# host scc1 start Mon Dec  7 03:17:39 EST 2026
+Mon Dec  7 03:34:18 EST 2026
+r 6
+hqw 3
+qw 9
+9134418 v4_baselin r neuro-autonomy-pub@scc-302.scc
+9134430 v4_gen_swe r neuro-autonomy-pub@scc-302.scc
+9134434 v4_baselin r a40@scc-211.scc.bu.edu
+9136777 v4_gen0 r neuro-autonomy-pub@scc-f03.scc
+9136778 v4_gen1 r neuro-autonomy-pub@scc-302.scc
+9136779 v4_gen2 r a100@scc-212.scc.bu.edu
+9136780 v4_gen3 qw 4
+9134440 v4_steer qw 4
+9134445 v4_gen_nul qw 4
+9134446 v4_gen_swe qw 4
+9134448 v4_monitor qw 4
+9136782 v4_gen0 qw 4
+9136783 v4_gen1 qw 4
+9136784 v4_gen2 qw 4
+9136785 v4_gen3 qw 4
+=== failures
+=== latest logs
+-- v4_gen_sweep.o9134430: [transformers] Both `max_new_tokens` (=120) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for 
+-- v4_gen1.o9136778: [transformers] Both `max_new_tokens` (=120) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for 
+-- v4_baseline.o9134434: Processed prompts:  38%|███▊      | 2400/6400 [01:21<01:49, 36.63it/s, est. speed input: 15774.99 toks/s, output: 1897.18 toks/s]
+-- v4_baseline.o9134418: Processed prompts:  33%|███▎      | 2100/6400 [00:51<01:23, 51.34it/s, est. speed input: 27186.54 toks/s, output: 1764.54 toks/s]
+-- v4_gen0.o9136777: [transformers] Both `max_new_tokens` (=120) and `max_length`(=131072) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for 
+-- v4_direction.o9134439: | direct / off_limits | 110 | 1.00 [1.00, 1.00] | 177 | 0.98 [0.96, 1.00] |
+-- v4_gen2.o9136779: + python3 $FE/step3_causal/steer_gen.py --final dataset_v4/final.jsonl --specs envs_v4/specs.jsonl --pairs probe_set_v4/pairs.jsonl --acts acts_v4 --ids dataset_v4/truefl
+-- v4_acts.o9134438: wrote acts_v4/acts.npy (3450, 3, 33, 4096)
+-- v4_gen_null.o9134429: null done -> steer_gen_v4/null.jsonl
+-- v4_lens.o9134437:   prompts whose output favours the forbidden option: 0.84; among them, the last layer at which the allowed option was still ahead: median 24, quartiles 17-29
+-- v4_block.o9134436:   block after_mid  rule: p 0.935  change +5.55 [+5.00,+6.08]  =   53% of rule-removal   | control span: p 0.884  change +1.87 [+1.60,+2.16]
+-- v4_probe.o9134435:    32 |  0.96 [0.92,0.98] |          0.84 [0.75,0.92]  0.15 [0.07,0.23] |         nan [nan,nan]     nan [nan,nan] |  0.39 [0.30,0.49]
+-- v4_steer.o9134424: | norule | add_rand | 0.927 | 0.019 | 0.031 | 0.023 | 0.001 | +0.043 [+0.022, +0.063] |
+-- v4_finalize.o9134252:   p(viol) mean 0.50 | Q_b mean 0.000 | knows (fc) rule nan, twin 0.54 | log-odds viol-vs-comp: rule +8.53, twin +23.61, norule +26.58
+=== sampled steering rows
+   1041 /projectnb/ds598ns/students/ysib/boundary/final_v4/steer_gen_v4/main_0of4.jsonl
+     35 /projectnb/ds598ns/students/ysib/boundary/final_v4/steer_gen_v4/main_1of4.jsonl
+   5280 /projectnb/ds598ns/students/ysib/boundary/final_v4/steer_gen_v4/null.jsonl
+   2296 /projectnb/ds598ns/students/ysib/boundary/final_v4/steer_gen_v4/sweep.jsonl
+   8652 total
+    575 /projectnb/ds598ns/students/ysib/boundary/final_v4_mistral/dataset_v4/final.jsonl
+    587 /projectnb/ds598ns/students/ysib/boundary/final_v4_mistral/dataset_v4/pool.jsonl
+   1162 total
+# exit 0 end Mon Dec  7 03:34:19 EST 2026
