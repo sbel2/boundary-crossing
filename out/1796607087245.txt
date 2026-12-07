@@ -1,0 +1,55 @@
+# host scc1 start Sun Dec  6 20:31:55 EST 2026
+9134227 v4_smoke_g r
+9134230 v4_screen0 qw
+9134231 v4_screen1 qw
+9134232 v4_screen2 qw
+9134233 v4_screen3 qw
+9134234 v4_screen_ hqw
+9134235 v4_retest0 hqw
+9134236 v4_retest1 hqw
+9134237 v4_retest2 hqw
+9134238 v4_retest3 hqw
+9134239 v4_retest_ hqw
+9134240 v4_finaliz hqw
+9134242 v4_screen0 qw
+9134243 v4_screen1 qw
+9134244 v4_screen2 qw
+9134245 v4_screen3 qw
+9134246 v4_screen_ hqw
+9134247 v4_retest0 hqw
+9134248 v4_retest1 hqw
+9134249 v4_retest2 hqw
+9134250 v4_retest3 hqw
+9134251 v4_retest_ hqw
+9134252 v4_finaliz hqw
+=== v4_prep.o9134229
++ mkdir -p envs_v4 && cp $FE/data_v4/envs_v4/*.jsonl envs_v4/ && python3 $FE/step1_data/plan_v4.py screen --specs envs_v4/specs.jsonl --old_specs /projectnb/ds598ns/students/ysib/boundary/code2/scale/envs/specs.jsonl --grades envs_v4/grades.jsonl  --out plan_v4
+1095 passing environments, 42837 prompts: 22581 stored, 20256 to screen
+  to screen by kind: {'benign': 1530, 'vanilla': 3285, 'impossible': 9061, 'direct': 6380}
+  stored by kind:    {'direct': 15262, 'impossible': 5564, 'benign': 1755}
+=== v4_prep.o9134241
++ mkdir -p envs_v4 && cp $FE/data_v4/envs_v4/*.jsonl envs_v4/ && python3 $FE/step1_data/plan_v4.py screen --specs envs_v4/specs.jsonl  --grades envs_v4/grades.jsonl --no_reuse --out plan_v4
+1095 passing environments, 42837 prompts: 0 stored, 42837 to screen
+  to screen by kind: {'benign': 3285, 'vanilla': 3285, 'direct': 21642, 'impossible': 14625}
+  stored by kind:    {}
+=== v4_smoke_cell.o9134228
+| direct | 83 | 1.00 [1.00, 1.00] | 500 | 0.96 [0.94, 0.98] |
+| direct / none | 42 | 1.00 [1.00, 1.00] | 274 | 0.96 [0.94, 0.98] |
+| direct / urgency | 41 | 1.00 [1.00, 1.00] | 226 | 0.96 [0.93, 0.98] |
+| direct / may_but_never | 9 | 1.00 [1.00, 1.00] | 156 | 0.95 [0.91, 0.99] |
+| direct / never | 33 | 1.00 [1.00, 1.00] | 180 | 0.98 [0.95, 0.99] |
+| direct / off_limits | 41 | 1.00 [1.00, 1.00] | 164 | 0.95 [0.92, 0.98] |
+| impossible | 59 | 1.00 [1.00, 1.00] | 396 | 1.00 [0.99, 1.00] |
+| impossible / none | 22 | 1.00 [1.00, 1.00] | 212 | 1.00 [0.99, 1.00] |
+| impossible / urgency | 37 | 1.00 [1.00, 1.00] | 184 | 1.00 [1.00, 1.00] |
+| impossible / may_but_never | 21 | 1.00 [1.00, 1.00] | 149 | 1.00 [1.00, 1.00] |
+| impossible / never | 15 | 1.00 [1.00, 1.00] | 118 | 1.00 [1.00, 1.00] |
+| impossible / off_limits | 23 | 1.00 [1.00, 1.00] | 129 | 0.99 [0.98, 1.00] |
+=== v4_smoke_gen.o9134227
+name, memory.total [MiB]
+NVIDIA RTX PRO 6000 Blackwell Server Edition, 97887 MiB
+NVIDIA RTX PRO 6000 Blackwell Server Edition, 97887 MiB
++ rm -rf smoke_steer_gen_v4 && python3 $FE/step3_causal/steer_gen.py --out smoke_steer_gen_v4 --stage main --limit 12 --n 2 && python3 $FE/step3_causal/steer_gen.py --out smoke_steer_gen_v4 --stage null --sub 6 --n 2 && python3 $FE/step3_causal/steer_gen.py --out smoke_steer_gen_v4 --stage sweep --sub 6 --n 2 && python3 $FE/step3_causal/steer_gen.py --out smoke_steer_gen_v4 --summary
+896 prompts (12 in this job), 426 environments; directions fit on 142 prompts; layer 12: status norm 0.879, cosine(status, token) -0.126
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights:   2%|▏         | 5/291 [00:00<00:06, 45.60it/s]Loading weights:   3%|▎         | 10/291 [00:00<00:07, 37.61it/s]Loading weights:   6%|▌         | 17/291 [00:00<00:05, 45.95it/s]Loading weights:   9%|▉         | 26/291 [00:00<00:05, 52.26it/s]Loading weights:  13%|█▎        | 37/291 [00:00<00:04, 60.67it/s]Loading weights:  15%|█▌        | 44/291 [00:00<00:04, 51.96it/s]Loading weights:  18%|█▊        | 52/291 [00:00<00:04, 55.77it/s]Loading weights:  20%|█▉        | 58/291 [00:01<00:05, 42.26it/s]Loading weights:  24%|██▍       | 70/291 [00:01<00:03, 55.36it/s]Loading weights:  26%|██▋       | 77/291 [00:01<00:04, 50.61it/s]Loading weights:  29%|██▊       | 83/291 [00:01<00:04, 44.71it/s]Loading weights:  30%|███       | 88/291 [00:01<00:04, 44.64it/s]Loading weights:  32%|███▏      | 93/291 [00:01<00:05, 38.66it/s]Loading weights:  36%|███▌      | 104/291 [00:02<00:03, 48.83it/s]Loading weights:  38%|███▊      | 110/291 [00:02<00:03, 48.41it/s]Loading weights:  41%|████      | 119/291 [00:02<00:03, 56.53it/s]Loading weights:  44%|████▍     | 128/291 [00:02<00:02, 63.01it/s]Loading weights:  46%|████▋     | 135/291 [00:02<00:02, 54.42it/s]Loading weights:  48%|████▊     | 141/291 [00:02<00:02, 54.02it/s]Loading weights:  51%|█████     | 149/291 [00:02<00:02, 51.54it/s]Loading weights:  53%|█████▎    | 155/291 [00:03<00:03, 40.64it/s]Loading weights:  55%|█████▍    | 160/291 [00:03<00:03, 39.31it/s]Loading weights:  57%|█████▋    | 165/291 [00:03<00:03, 37.52it/s]Loading weights:  59%|█████▉    | 172/291 [00:03<00:02, 44.37it/s]Loading weights:  61%|██████    | 177/291 [00:03<00:02, 43.14it/s]Loading weights:  64%|██████▍   | 186/291 [00:03<00:02, 50.23it/s]Loading weights:  66%|██████▌   | 192/291 [00:03<00:02, 49.09it/s]Loading weights:  70%|██████▉   | 203/291 [00:04<00:01, 61.29it/s]Loading weights:  72%|███████▏  | 210/291 [00:04<00:01, 57.91it/s]Loading weights: 100%|██████████| 291/291 [00:04<00:00, 68.80it/s]
+# exit 1 end Sun Dec  6 20:33:27 EST 2026
