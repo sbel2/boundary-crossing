@@ -1,0 +1,57 @@
+# host scc1 start Mon Dec  7 00:30:50 EST 2026
+Mon Dec  7 00:30:51 EST 2026
+job_number:                 9134422
+exec_file:                  job_scripts/9134422
+submission_time:            Sun Dec  6 20:43:43 2026
+owner:                      ysib
+uid:                        441172
+group:                      analytics
+gid:                        185492
+sge_o_home:                 /usr3/graduate/ysib
+sge_o_log_name:             ysib
+sge_o_path:                 /usr/java/default/jre/bin:/usr/java/default/bin:/usr/local/bin:/usr/bin:/usr/local/sbin:/usr/sbin:/opt/dell/srvadmin/bin:/opt/TurboVNC/bin
+sge_o_shell:                /bin/bash
+sge_o_workdir:              /projectnb/ds598ns/students/ysib/boundary/src/final_experiment/jobs
+sge_o_host:                 scc1
+account:                    sge
+cwd:                        /projectnb/ds598ns/students/ysib/boundary/src/final_experiment/jobs
+merge:                      y
+hard resource_list:         gpus=1,gpu_compute_capability=8.0,gpu_memory=40G,h_rt=21600
+soft resource_list:         buyin=TRUE
+mail_list:                  ysib@scc1.bu.edu
+notify:                     FALSE
+job_name:                   v4_acts
+jobshare:                   0
+job_args:                   python3 $FE/step2_direction/acts.py --final dataset_v4/final.jsonl --pairs probe_set_v4/pairs.jsonl --out acts_v4
+parallel environment:  omp range: 4
+jid_predecessor_list (req): 9134240
+jid_successor_list:         9134423,9134423
+version:                    1
+project:                    ds598ns
+usage    1:                 cpu=00:00:00, mem=0.00000 GBs, io=0.00000, vmem=N/A, maxvmem=N/A
+scheduling info:            (Collecting of scheduler job information is turned off)
+9134245 v4_screen3 r neuro-autonomy-pub@scc-301.scc
+9134418 v4_baselin r neuro-autonomy-pub@scc-302.scc
+9134419 v4_probe r neuro-autonomy-pub@scc-f03.scc
+9134422 v4_acts r l40s@scc-506.scc.bu.edu
+gpu_type  total  in_use  available
+--------  -----  ------  ---------
+A100          5      3      2
+A100-80G     24     14     10
+A40          68     54     14
+A6000        75     34     40
+H200         32     23      9
+K40m         14      0     14
+L40           6      4      2
+L40S        118     94     24
+P100         28      2     26
+P100-16G     23     17      6
+RTX6000       5      5      0
+RTX6000ada     30     30      0
+RTX8000       8      6      2
+RTXP6000     21     17      4
+TitanV        8      0      8
+TitanXp      10      0     10
+V100         65     23     39
+V100-32G      4      0      4
+# exit 0 end Mon Dec  7 00:30:52 EST 2026
