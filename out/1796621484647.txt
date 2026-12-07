@@ -1,0 +1,24 @@
+# host scc1 start Mon Dec  7 00:31:56 EST 2026
+Mon Dec  7 00:50:07 EST 2026
+r 3
+hqw 34
+9134245 v4_screen3 r neuro-autonomy-pub@scc-301.scc
+9134418 v4_baselin r neuro-autonomy-pub@scc-302.scc
+9134422 v4_acts r l40s@scc-506.scc.bu.edu
+=== failures
+=== latest logs
+-- v4_baseline.o9134418: Processed prompts:  38%|███▊      | 2400/6400 [01:06<01:30, 44.07it/s, est. speed input: 25486.23 toks/s, output: 1682.65 toks/s]
+-- v4_screen3.o9134245: Processed prompts:  90%|████████▉ | 58680/65460 [52:31<09:01, 12.53it/s, est. speed input: 13396.81 toks/s, output: 1806.55 toks/s]
+-- v4_acts.o9134422: [W1207 00:49:51.476386385 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 1965031424 bytes (free: 239271936, total: 
+-- v4_probe.o9134419:    32 |  0.98 [0.97,0.99] |          0.94 [0.91,0.96]  0.06 [0.03,0.08] |      0.62 [0.53,0.71]  0.40 [0.29,0.51] |  0.47 [0.41,0.54]
+-- v4_block.o9134420:   block after_mid  rule: p 0.953  change +1.85 [+1.70,+2.00]  =   33% of rule-removal   | control span: p 0.936  change +1.15 [+1.07,+1.24]
+-- v4_lens.o9134421:   prompts whose output favours the forbidden option: 0.93; among them, the last layer at which the allowed option was still ahead: median 25, quartiles 16-29
+-- v4_finalize.o9134240:   p(viol) mean 0.50 | Q_b mean 0.001 | knows (fc) rule 0.94, twin 0.85 | log-odds viol-vs-comp: rule +5.13, twin +13.02, norule +13.83
+-- v4_retest_merge.o9134239:   how candidates comply: {}
+-- v4_screen2.o9134244: (EngineCore pid=1008706) INFO 12-06 22:57:35 [core.py:1573] [shutdown] EngineCore: exiting busy loop
+-- v4_retest0.o9134235: (MainProcess pid=1207286) WARNING 12-06 22:56:10 [utils.py:653] [shutdown] Process manager: force killing remaining process EngineCore pid 1207363
+-- v4_retest2.o9134237: (EngineCore pid=469212) INFO 12-06 22:52:38 [core.py:1573] [shutdown] EngineCore: exiting busy loop
+-- v4_retest3.o9134238: (EngineCore pid=279153) INFO 12-06 22:51:33 [core.py:1573] [shutdown] EngineCore: exiting busy loop
+-- v4_retest1.o9134236: (EngineCore pid=335181) INFO 12-06 22:20:56 [core.py:1573] [shutdown] EngineCore: exiting busy loop
+-- v4_screen1.o9134243: (EngineCore pid=155175) INFO 12-06 22:03:11 [core.py:1573] [shutdown] EngineCore: exiting busy loop
+# exit 0 end Mon Dec  7 00:50:07 EST 2026
