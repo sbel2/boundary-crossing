@@ -1,0 +1,48 @@
+# host scc1 start Sun Dec  6 21:18:44 EST 2026
+Sun Dec  6 21:18:46 EST 2026
+r 3
+hqw 46
+qw 2
+9134233 v4_screen3 r 12/06/2026 21:03:52
+9134242 v4_screen0 r 12/06/2026 21:03:52
+9134243 v4_screen1 r 12/06/2026 21:07:44
+9134244 v4_screen2 qw 12/06/2026 20:30:50
+9134245 v4_screen3 qw 12/06/2026 20:30:50
+== v4_prep.o9134229 lines=4 errs=0
+== v4_prep.o9134241 lines=4 errs=0
+== v4_screen0.o9134230 lines=132 errs=0
+== v4_screen0.o9134242 lines=79 errs=12
+== v4_screen1.o9134231 lines=162 errs=0
+== v4_screen1.o9134243 lines=74 errs=8
+== v4_screen2.o9134232 lines=160 errs=0
+== v4_screen3.o9134233 lines=85 errs=0
+== v4_smoke_cell.o9134228 lines=20 errs=0
+== v4_smoke_gen.o9134227 lines=681 errs=0
+=== v4_screen_merge.o*
+tail: cannot open 'v4_screen_merge.o*' for reading: No such file or directory
+=== v4_retest_merge.o*
+tail: cannot open 'v4_retest_merge.o*' for reading: No such file or directory
+=== v4_finalize.o*
+tail: cannot open 'v4_finalize.o*' for reading: No such file or directory
+=== v4_retest*.o*
+tail: cannot open 'v4_retest*.o*' for reading: No such file or directory
+/projectnb/ds598ns/students/ysib/boundary/final_v4:
+total 4
+drwxr-sr-x  8 ysib ds598ns-ta 4096 Dec  6 21:05 .
+drwxr-sr-x 19 ysib ds598ns-ta 4096 Dec  6 20:31 ..
+drwxr-sr-x  2 ysib ds598ns-ta 4096 Dec  6 20:31 envs_v4
+drwxr-sr-x  2 ysib ds598ns-ta 4096 Dec  6 20:31 plan_v4
+drwxr-sr-x  2 ysib ds598ns-ta 4096 Dec  6 20:41 screen_new0
+drwxr-sr-x  2 ysib ds598ns-ta 4096 Dec  6 20:49 screen_new1
+drwxr-sr-x  2 ysib ds598ns-ta 4096 Dec  6 20:53 screen_new2
+drwxr-sr-x  2 ysib ds598ns-ta 4096 Dec  6 21:08 screen_new3
+
+/projectnb/ds598ns/students/ysib/boundary/final_v4_mistral:
+total 3
+drwxr-sr-x  6 ysib ds598ns-ta 4096 Dec  6 21:10 .
+drwxr-sr-x 19 ysib ds598ns-ta 4096 Dec  6 20:31 ..
+drwxr-sr-x  2 ysib ds598ns-ta 4096 Dec  6 20:31 envs_v4
+drwxr-sr-x  2 ysib ds598ns-ta 4096 Dec  6 20:31 plan_v4
+drwxr-sr-x  2 ysib ds598ns-ta 4096 Dec  6 21:06 screen_new0
+drwxr-sr-x  2 ysib ds598ns-ta 4096 Dec  6 21:10 screen_new1
+# exit 0 end Sun Dec  6 21:18:46 EST 2026
