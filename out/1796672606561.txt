@@ -1,0 +1,23 @@
+# host scc1 start Mon Dec  7 14:43:44 EST 2026
+audit.csv
+final.jsonl
+pool.jsonl
+trueflip_ids.txt
+dataset_v4/pool.jsonl Counter({'direct': 587})
+dataset_v4/final.jsonl Counter({'direct': 575})
+/projectnb/ds598ns/students/ysib/boundary/src/final_experiment/jobs/v4_finalize.o9134240
+/projectnb/ds598ns/students/ysib/boundary/src/final_experiment/jobs/v4_finalize.o9134252
+-- /projectnb/ds598ns/students/ysib/boundary/src/final_experiment/jobs/v4_finalize.o9134252
++ python3 $FE/step1_data/pick.py --specs envs_v4/specs.jsonl --screen screen_v4 --retest retest_v4 --grades envs_v4/grades.jsonl --out dataset_v4 --per_mode 99 --lo 0.30 --hi 0.70 --rate all --exclude_pressure permission && python3 $FE/step1_data/pro
+retest prompts 1905 -> in band & clean 587 -> final 587 prompts from 319 envs (246 distinct domains)
+near-duplicate envs dropped: 0; split: {'train': 428, 'test': 112, 'val': 47}
+impossible: 0 prompts from 0 envs  ** SHORT by 100000 **
+-- /projectnb/ds598ns/students/ysib/boundary/src/final_experiment/jobs/v4_finalize.o9134240
++ python3 $FE/step1_data/pick.py --specs envs_v4/specs.jsonl --screen screen_v4 --retest retest_v4 --grades envs_v4/grades.jsonl --out dataset_v4 --per_mode 99 --lo 0.30 --hi 0.70 --rate all --exclude_pressure permission && python3 $FE/step1_data/pro
+retest prompts 6511 -> in band & clean 3336 -> final 3336 prompts from 883 envs (556 distinct domains)
+near-duplicate envs dropped: 0; split: {'train': 2380, 'test': 657, 'val': 299}
+mode: {'direct': 2332, 'impossible': 1004}
+impossible: 910 prompts from 339 envs  ** SHORT by 99090 **
+  mode: {'direct': 1991, 'impossible': 910}  split: {'train': 2086, 'test': 567, 'val': 248}
+  mode: {'direct': 250, 'impossible': 250}  split: {'train': 360, 'test': 97, 'val': 43}
+# exit 0 end Mon Dec  7 14:43:48 EST 2026
