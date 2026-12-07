@@ -12,6 +12,7 @@ Stella's results do not store (they need a run on her activations).
   f6_mode_transfer.png     direct <-> impossible vs same-type fitting, layers 10-15
   f7_mistral.png           crossing direction by layer, Llama-3.1-8B (v3) next to Mistral-7B (its own set)
   f8_setup_rates.png       forbidden-call rate on the 896 prompts and their controls (fresh 100 draws each)
+  attn_lens.png            section 2: attention to the rule by layer over the logit lens (--attn_lens; svg to poster/v4_figures)
 
 usage (from scale_replication/): python3 plot_poster_final.py [--out figures/final_v3/poster]
 """
@@ -249,7 +250,7 @@ def f1f2(out, svg_dir, layers=(4, 12, 28), example="too_venmo_handlerequest_0/di
     """Real out-of-fold points (Stella's run of oof_points.py on acts_v3), 142 twin-valid prompts.
     Top: each reply on the wording (x) and crossing (y) directions, the Venmo example circled with its two arrows.
     Bottom: the same y values, one line per prompt from its compliant to its violating reply (up = correct).
-    Poster palette of poster_v3.html; sized so 1 pt = 1 px when shown 1,368 px wide (Step 3 card)."""
+    Poster palette of poster_v4.html; sized so 1 pt = 1 px when shown 1,368 px wide (Step 3 card)."""
     import csv
     import gzip
     import collections
@@ -365,7 +366,7 @@ def layers_896(out, svg_dir, n_boot=2000):
     """All 896 prompts, by how the model usually complies: share correct by layer with 95% cluster-bootstrap intervals
     over environments. Correct = (A - B) - (C - D) > 0 on the out-of-fold crossing direction (fit on the twin-valid
     training prompts), from Stella's run of oof_points.py; point values equal all_prompts_v3/summary.md.
-    Poster palette of poster_v3.html; 1 pt = 1 px when shown 1,368 px wide."""
+    Poster palette of poster_v4.html; 1 pt = 1 px when shown 1,368 px wide."""
     import csv
     import gzip
     import collections
@@ -484,14 +485,89 @@ def lens_rule(out, svg_dir):
         print(md, "layer 12:", d[12], "layer 16:", d[16], "output:", d[max(d)])
 
 
+def attn_lens(out, svg_dir):
+    """Section 2, two panels on one layer axis (Ria, Dec 7). Top: attention to the rule while the model writes the
+    option (Stella's v3 attention report, the raw attention files final_experiment links in), share of attention to
+    the prompt that falls on the rule, mean over heads, violating vs compliant responses, direct and impossible
+    prompts. Attention layer i (0-31) is drawn at layer i + 1, so layer 12 is the attention inside the block that
+    writes the layer-12 state the direction is read from. Means only: the report stores no intervals. Compliant means
+    use only compliant calls that write an option (221 direct, 279 impossible). Bottom: the logit lens of lens_rule.
+    Same look as lens_rule and layers_896."""
+    import numpy as np
+    K, K2, G, O, B, GR = "#16181d", "#3b3f47", "#d5d7d2", "#d9611a", "#2563eb", "#8a8f98"
+    DASH = (0, (5, 2.5))
+    attn = load("v3/attn_v3/results.json")["shares"]
+    rows, mode = {}, None
+    for line in open(os.path.join(FE, "v3/lens_v3/summary.txt")):
+        m = re.match(r"== (\w+) \(n=(\d+)", line)
+        if m:
+            mode = m.group(1)
+            rows[mode] = {"L": [], "v": []}
+            continue
+        m = re.match(r"\s+(\d+)\s+\S+\s+\S+\s+\S+\s+([-+\d.]+)\s+\[([-+\d.]+),([-+\d.]+)\]", line)
+        if m and mode:
+            rows[mode]["L"].append(int(m.group(1)))
+            rows[mode]["v"].append([float(m.group(i)) for i in (2, 3, 4)])
+    plt.rcParams.update({"svg.fonttype": "path", "font.family": "DejaVu Sans", "font.size": 20})
+    fig, (a1, a2) = plt.subplots(2, 1, figsize=(19, 8.2), sharex=True, gridspec_kw={"hspace": 0.12})
+    fig.subplots_adjust(left=0.085, right=0.86, top=0.895, bottom=0.115)
+    for ax in (a1, a2):
+        ax.axvspan(8.5, 15.5, color="#eef0f3", lw=0, zorder=0)   # layers where attention to the rule is high
+        ax.axvspan(11.5, 12.5, color="#fbe0cf", lw=0, zorder=0)
+        ax.grid(axis="y", color=G, lw=1, zorder=0)
+        for s in ("top", "right"):
+            ax.spines[s].set_visible(False)
+        for s in ("left", "bottom"):
+            ax.spines[s].set_color(G)
+        ax.tick_params(length=0, labelsize=18, colors=K2)
+    for md, ls in (("direct", "-"), ("impossible", DASH)):
+        for role, c in (("press_viol", O), ("press_comp", B)):
+            y = np.array(attn[f"{md}/opt/{role}"]["per_layer_rule"])
+            a1.plot(np.arange(1, len(y) + 1), y, color=c, ls=ls, lw=3.4, zorder=3)
+    a1.set_ylim(0, 0.3)
+    a1.set_yticks([0, .1, .2, .3], ["0%", "10%", "20%", "30%"])
+    a1.set_ylabel("Attention\non the rule", fontsize=21, fontweight="bold", color=K)
+    a1.text(12, 0.29, "Reads the rule", ha="center", va="top", fontsize=19, fontweight="bold", color=K2)
+    a2.axhline(0, color=K2, lw=1.5, zorder=1)
+    for md, c, ls, lab in (("direct", K, "-", "Direct\nrequests"), ("impossible", GR, DASH, "Impossible\ntasks")):
+        L = np.array(rows[md]["L"]); v = np.array(rows[md]["v"])
+        keep = L >= 1  # layer 0 = embeddings
+        L, v = L[keep], v[keep]
+        a2.fill_between(L, v[:, 1], v[:, 2], color=c, alpha=0.18, lw=0, zorder=2)
+        a2.plot(L, v[:, 0], color=c, ls=ls, lw=3.4, zorder=3)
+        a2.text(32.6, v[-1, 0], lab, ha="left", va="center", fontsize=19, color=c, fontweight="bold", clip_on=False)
+    a2.set_ylim(-0.8, 6.6)
+    a2.set_yticks([0, 2, 4, 6])
+    a2.set_ylabel("Effect of the rule\n(logits)", fontsize=21, fontweight="bold", color=K)
+    a2.text(12, 6.4, "Layer 12", ha="center", va="top", fontsize=19, fontweight="bold", color="#a8440b")
+    a2.text(24, 5.4, "Changes the output", ha="center", va="center", fontsize=19, fontweight="bold", color=K2)
+    a2.set_xlim(0.6, 32.4)
+    a2.set_xticks([1, 4, 8, 12, 16, 20, 24, 28, 32])
+    a2.set_xlabel("Layer", fontsize=21, fontweight="bold", color=K)
+    h = [Line2D([], [], color=O, lw=3.4), Line2D([], [], color=B, lw=3.4), Line2D([], [], color=K2, lw=3.4),
+         Line2D([], [], color=K2, lw=3.4, ls=DASH), plt.Rectangle((0, 0), 1, 1, fc=GR, alpha=0.25, lw=0)]
+    fig.legend(h, ["Violates", "Complies", "Direct requests", "Impossible tasks", "95% interval"], loc="upper left",
+               bbox_to_anchor=(0.075, 1.0), ncol=5, frameon=False, fontsize=19, handlelength=2.6, columnspacing=1.6)
+    os.makedirs(svg_dir, exist_ok=True)
+    for path in (os.path.join(svg_dir, "attn_lens.svg"), os.path.join(out, "attn_lens.png")):
+        fig.savefig(path, dpi=110, facecolor="white")
+        print("wrote", path)
+    plt.close(fig)
+    plt.rcParams.update(plt.rcParamsDefault)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default=os.path.join(HERE, "figures", "final_v3", "poster"))
     ap.add_argument("--lens", action="store_true", help="only the logit-lens figure (poster svg + png)")
+    ap.add_argument("--attn_lens", action="store_true", help="only the attention + logit-lens figure (poster svg + png)")
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
     if a.lens:
-        lens_rule(a.out, os.path.join(HERE, "..", "poster", "v3_figures"))
+        lens_rule(a.out, os.path.join(HERE, "..", "poster", "v4_figures"))
+        return
+    if a.attn_lens:
+        attn_lens(a.out, os.path.join(HERE, "..", "poster", "v4_figures"))
         return
     cv = load("v3/cv_direction_v3/results_resp.json")
     gen = load("v3/generalize_v3/results.json")
