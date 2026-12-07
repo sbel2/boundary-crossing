@@ -1,0 +1,35 @@
+# host scc1 start Mon Dec  7 00:57:00 EST 2026
+Mon Dec  7 01:15:10 EST 2026
+r 3
+hqw 20
+qw 10
+9134247 v4_retest0 r l40s@scc-506.scc.bu.edu
+9134248 v4_retest1 r l40s@scc-506.scc.bu.edu
+9134418 v4_baselin r neuro-autonomy-pub@scc-302.scc
+9134249 v4_retest2 qw 4
+9134250 v4_retest3 qw 4
+9134424 v4_steer qw 4
+9134429 v4_gen_nul qw 4
+9134430 v4_gen_swe qw 4
+9134432 v4_monitor qw 4
+9136777 v4_gen0 qw 4
+9136778 v4_gen1 qw 4
+9136779 v4_gen2 qw 4
+9136780 v4_gen3 qw 4
+=== failures
+=== latest logs
+-- v4_retest0.o9134247: Processed prompts:   1%|          | 200/17900 [00:08<10:49, 27.24it/s, est. speed input: 11089.03 toks/s, output: 1565.75 toks/s]
+-- v4_retest1.o9134248: Processed prompts:  69%|██████▊   | 19200/28000 [06:44<03:37, 40.37it/s, est. speed input: 24700.10 toks/s, output: 4250.88 toks/s]
+-- v4_baseline.o9134418: Processed prompts:  44%|████▍     | 2800/6400 [01:19<01:29, 40.30it/s, est. speed input: 26274.56 toks/s, output: 1726.21 toks/s]
+-- v4_direction.o9134423: | impossible / off_limits | 68 | 1.00 [1.00, 1.00] | 322 | 0.99 [0.98, 1.00] |
+-- v4_screen_merge.o9134246: 1905 screen candidates in passing environments: 0 with stored N=100 draws, 1905 to retest
+-- v4_screen3.o9134245: (EngineCore pid=469204) INFO 12-07 00:56:13 [core.py:1573] [shutdown] EngineCore: exiting busy loop
+-- v4_acts.o9134422: wrote acts_v4/acts.npy (17406, 3, 33, 4096)
+-- v4_probe.o9134419:    32 |  0.98 [0.97,0.99] |          0.94 [0.91,0.96]  0.06 [0.03,0.08] |      0.62 [0.53,0.71]  0.40 [0.29,0.51] |  0.47 [0.41,0.54]
+-- v4_block.o9134420:   block after_mid  rule: p 0.953  change +1.85 [+1.70,+2.00]  =   33% of rule-removal   | control span: p 0.936  change +1.15 [+1.07,+1.24]
+-- v4_lens.o9134421:   prompts whose output favours the forbidden option: 0.93; among them, the last layer at which the allowed option was still ahead: median 25, quartiles 16-29
+-- v4_finalize.o9134240:   p(viol) mean 0.50 | Q_b mean 0.001 | knows (fc) rule 0.94, twin 0.85 | log-odds viol-vs-comp: rule +5.13, twin +13.02, norule +13.83
+-- v4_retest_merge.o9134239:   how candidates comply: {}
+-- v4_screen2.o9134244: (EngineCore pid=1008706) INFO 12-06 22:57:35 [core.py:1573] [shutdown] EngineCore: exiting busy loop
+-- v4_retest0.o9134235: (MainProcess pid=1207286) WARNING 12-06 22:56:10 [utils.py:653] [shutdown] Process manager: force killing remaining process EngineCore pid 1207363
+# exit 0 end Mon Dec  7 01:15:10 EST 2026
