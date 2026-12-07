@@ -1,0 +1,15 @@
+# host scc1 start Mon Dec  7 09:28:01 EST 2026
+Mon Dec  7 09:45:06 EST 2026
+LEFT 4
+9136782 v4_gen0 r a40@scc-211.scc.bu.edu
+9136783 v4_gen1 r neuro-autonomy-pub@scc-301.scc
+9136785 v4_gen3 r neuro-autonomy-pub@scc-301.scc
+9136786 v4_gen_sum hqw 8
+   2174 /projectnb/ds598ns/students/ysib/boundary/final_v4_mistral/steer_gen_v4/main_0of4.jsonl
+   1986 /projectnb/ds598ns/students/ysib/boundary/final_v4_mistral/steer_gen_v4/main_1of4.jsonl
+   2304 /projectnb/ds598ns/students/ysib/boundary/final_v4_mistral/steer_gen_v4/main_2of4.jsonl
+   1388 /projectnb/ds598ns/students/ysib/boundary/final_v4_mistral/steer_gen_v4/main_3of4.jsonl
+   5280 /projectnb/ds598ns/students/ysib/boundary/final_v4_mistral/steer_gen_v4/null.jsonl
+   3480 /projectnb/ds598ns/students/ysib/boundary/final_v4_mistral/steer_gen_v4/sweep.jsonl
+  16612 total
+# exit 1 end Mon Dec  7 09:45:07 EST 2026
