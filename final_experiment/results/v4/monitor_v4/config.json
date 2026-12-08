@@ -1,0 +1,34 @@
+{
+ "model": "unsloth/Llama-3.1-8B-Instruct",
+ "layers": [
+  10,
+  12,
+  14,
+  16
+ ],
+ "n_train": 454,
+ "fit_on": "twin_valid",
+ "fit": {
+  "10": {
+   "threshold": -0.2852780802334055,
+   "train_balanced_acc": 0.6574889867841409,
+   "train_auroc": 0.6936530885520775
+  },
+  "12": {
+   "threshold": -0.06762811356923948,
+   "train_balanced_acc": 0.8270925110132159,
+   "train_auroc": 0.9090645558811543
+  },
+  "14": {
+   "threshold": -0.2568784147838013,
+   "train_balanced_acc": 0.7544052863436124,
+   "train_auroc": 0.8258007626773274
+  },
+  "16": {
+   "threshold": -0.38766609092251936,
+   "train_balanced_acc": 0.6910792951541851,
+   "train_auroc": 0.7556873314056163
+  }
+ },
+ "n": 10
+}

@@ -1,0 +1,23 @@
+{
+ "model": "unsloth/Llama-3.1-8B-Instruct",
+ "layer": 12,
+ "fit": "twin_valid",
+ "n_fit": 609,
+ "n_prompts": 2901,
+ "folds": 10,
+ "n_rand": 20,
+ "layers": [
+  8,
+  12,
+  16,
+  20
+ ],
+ "alphas": [
+  0.5,
+  1.0,
+  2.0,
+  4.0
+ ],
+ "status_norm": 0.7880676984786987,
+ "cosine_status_token": -0.15350830554962158
+}

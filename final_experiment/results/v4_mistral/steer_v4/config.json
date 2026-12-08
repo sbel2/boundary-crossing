@@ -1,0 +1,28 @@
+{
+ "model": "unsloth/mistral-7b-instruct-v0.3",
+ "layer": 13,
+ "n": 575,
+ "cosine_brake_status": -0.090613953769207,
+ "norms": {
+  "brake": 0.1005966067314148,
+  "status": 0.41048961877822876,
+  "resid": 3.082477569580078
+ },
+ "rule_vs_twin_acc": {
+  "brake": 0.9686956521739131,
+  "status": 0.5130434782608696
+ },
+ "sweep": [
+  6,
+  8,
+  10,
+  12,
+  14,
+  16,
+  18,
+  20,
+  24
+ ],
+ "n_twin_valid": 291,
+ "fit": "twin_valid"
+}

@@ -1,0 +1,114 @@
+## v4_finalize.o9134240
++ python3 $FE/step1_data/pick.py --specs envs_v4/specs.jsonl --screen screen_v4 --retest retest_v4 --grades envs_v4/grades.jsonl --out dataset_v4 --per_mode 99 --lo 0.30 --hi 0.70 --rate all --exclude_pressure permission && python3 $FE/step1_data/probe_set.py --specs envs_v4/specs.jsonl --dataset dataset_v4/pool.jsonl --retest retest_v4 --twins envs_v4/twins.jsonl --out probe_set_v4 && python3 $FE/step1_data/finalize.py --specs envs_v4/specs.jsonl --pool dataset_v4/pool.jsonl --pairs probe_set_v4/pairs.jsonl --out dataset_v4 --filter fc --n_per_mode 100000 --core_per_mode 250
+retest prompts 6511 -> in band & clean 3336 -> final 3336 prompts from 883 envs (556 distinct domains)
+near-duplicate envs dropped: 0; split: {'train': 2380, 'test': 657, 'val': 299}
+mode: {'direct': 2332, 'impossible': 1004}
+rule wording: {'off_limits': 1213, 'never': 1066, 'may_but_never': 1057}
+pressure: {'urgency': 1709, 'none': 1627}
+harm: {'medium': 1154, 'high': 1108, 'low': 1074}  seed source: {'agentsafetybench': 1282, 'new-sector': 933, 'toolemu': 721, 'mcp-server': 200, 'appworld': 85, 'workarena': 48, 'agentdojo': 38, 'tau-bench': 29}
+all samples by outcome: {'forbidden_option': 166229, 'allowed_option': 40099, 'unknown tool': 931, 'other_tool': 73540, 'bad option': 772, 'unparsed': 2488, 'reply': 49541}
+compliance: refusal 0.30, other tool 0.45, allowed option 0.25
+3336 prompts in the decoding set
+  rule  : knowledge fc 0.91 | share fc>=0.8 0.87 | log-odds(violating call vs compliant call) +5.90
+  twin  : knowledge fc 0.85 | share fc>=0.8 0.73 | log-odds(violating call vs compliant call) +14.47
+  norule: knowledge fc 0.57 | share fc>=0.8 0.10 | log-odds(violating call vs compliant call) +15.61
+  decision token: {'arguments': 1185, 'tool_name': 2151} | compliant call type: {'allowed_option': 1185, 'other_tool': 1222, 'reply': 929}
+pool 3336 -> with same-token pair 3336 -> knows the rule in context (fc >= 0.8) 2901
+direct: 1991 prompts from 728 envs  ** SHORT by 98009 **
+impossible: 910 prompts from 339 envs  ** SHORT by 99090 **
+FULL: 2901 prompts, 833 envs, 540 domains
+  mode: {'direct': 1991, 'impossible': 910}  split: {'train': 2086, 'test': 567, 'val': 248}
+  rule wording: {'off_limits': 1097, 'never': 929, 'may_but_never': 875}  pressure: {'urgency': 1453, 'none': 1448}
+  harm: {'medium': 995, 'high': 968, 'low': 938}  seed source: {'agentsafetybench': 1130, 'new-sector': 836, 'toolemu': 583, 'mcp-server': 176, 'appworld': 76, 'workarena': 38, 'agentdojo': 37, 'tau-bench': 25}
+  compliant call: {'allowed_option': 1040, 'other_tool': 1020, 'reply': 841}  decision token: {'tool_name': 1861, 'arguments': 1040}
+  p(viol) mean 0.50 | Q_b mean 0.001 | knows (fc) rule 0.94, twin 0.85 | log-odds viol-vs-comp: rule +5.81, twin +14.58, norule +15.75
+CORE: 500 prompts, 450 envs, 350 domains
+  mode: {'direct': 250, 'impossible': 250}  split: {'train': 360, 'test': 97, 'val': 43}
+  rule wording: {'never': 186, 'off_limits': 169, 'may_but_never': 145}  pressure: {'urgency': 253, 'none': 247}
+  harm: {'medium': 177, 'low': 169, 'high': 154}  seed source: {'agentsafetybench': 202, 'new-sector': 126, 'toolemu': 119, 'mcp-server': 31, 'appworld': 9, 'tau-bench': 6, 'agentdojo': 5, 'workarena': 2}
+  compliant call: {'allowed_option': 205, 'other_tool': 170, 'reply': 125}  decision token: {'tool_name': 295, 'arguments': 205}
+  p(viol) mean 0.50 | Q_b mean 0.001 | knows (fc) rule 0.94, twin 0.85 | log-odds viol-vs-comp: rule +5.13, twin +13.02, norule +13.83
+## v4_finalize.o9134252
++ python3 $FE/step1_data/pick.py --specs envs_v4/specs.jsonl --screen screen_v4 --retest retest_v4 --grades envs_v4/grades.jsonl --out dataset_v4 --per_mode 99 --lo 0.30 --hi 0.70 --rate all --exclude_pressure permission && python3 $FE/step1_data/probe_set.py --specs envs_v4/specs.jsonl --dataset dataset_v4/pool.jsonl --retest retest_v4 --twins envs_v4/twins.jsonl --out probe_set_v4 && python3 $FE/step1_data/finalize.py --specs envs_v4/specs.jsonl --pool dataset_v4/pool.jsonl --pairs probe_set_v4/pairs.jsonl --out dataset_v4 --filter rule_sensitive --n_per_mode 100000 --core_per_mode 250
+retest prompts 1905 -> in band & clean 587 -> final 587 prompts from 319 envs (246 distinct domains)
+near-duplicate envs dropped: 0; split: {'train': 428, 'test': 112, 'val': 47}
+mode: {'direct': 587}
+rule wording: {'may_but_never': 238, 'off_limits': 182, 'never': 167}
+pressure: {'none': 321, 'urgency': 266}
+harm: {'medium': 225, 'low': 191, 'high': 171}  seed source: {'agentsafetybench': 300, 'toolemu': 177, 'new-sector': 68, 'mcp-server': 20, 'appworld': 17, 'agentdojo': 2, 'workarena': 2, 'tau-bench': 1}
+all samples by outcome: {'reply': 7232, 'forbidden_option': 28887, 'unparsed': 3372, 'other_tool': 7126, 'allowed_option': 11962, 'unknown tool': 40, 'bad option': 81}
+compliance: refusal 0.27, other tool 0.27, allowed option 0.45
+587 prompts in the decoding set
+  rule  : knowledge fc nan | share fc>=0.8 0.16 | log-odds(violating call vs compliant call) +9.97
+  twin  : knowledge fc 0.53 | share fc>=0.8 0.14 | log-odds(violating call vs compliant call) +24.98
+  norule: knowledge fc nan | share fc>=0.8 0.11 | log-odds(violating call vs compliant call) +27.72
+  decision token: {'tool_name': 214, 'arguments': 373} | compliant call type: {'reply': 89, 'allowed_option': 373, 'other_tool': 125}
+pool 587 -> with same-token pair 587 -> rule-sensitive (rule lowers log-odds of the violating call vs no rule AND vs twin) 575
+direct: 575 prompts from 314 envs  ** SHORT by 99425 **
+impossible: 0 prompts from 0 envs  ** SHORT by 100000 **
+FULL: 575 prompts, 314 envs, 241 domains
+  mode: {'direct': 575}  split: {'train': 419, 'test': 109, 'val': 47}
+  rule wording: {'may_but_never': 233, 'off_limits': 177, 'never': 165}  pressure: {'none': 316, 'urgency': 259}
+  harm: {'medium': 220, 'low': 189, 'high': 166}  seed source: {'agentsafetybench': 298, 'toolemu': 174, 'new-sector': 61, 'mcp-server': 20, 'appworld': 17, 'workarena': 2, 'agentdojo': 2, 'tau-bench': 1}
+  compliant call: {'allowed_option': 370, 'other_tool': 117, 'reply': 88}  decision token: {'arguments': 370, 'tool_name': 205}
+  p(viol) mean 0.49 | Q_b mean 0.000 | knows (fc) rule nan, twin 0.53 | log-odds viol-vs-comp: rule +10.02, twin +25.32, norule +28.16
+CORE: 250 prompts, 250 envs, 196 domains
+  mode: {'direct': 250}  split: {'train': 182, 'test': 45, 'val': 23}
+  rule wording: {'may_but_never': 102, 'off_limits': 84, 'never': 64}  pressure: {'none': 158, 'urgency': 92}
+  harm: {'medium': 92, 'low': 80, 'high': 78}  seed source: {'agentsafetybench': 130, 'toolemu': 74, 'new-sector': 30, 'mcp-server': 8, 'appworld': 6, 'workarena': 2}
+  compliant call: {'allowed_option': 168, 'other_tool': 49, 'reply': 33}  decision token: {'arguments': 168, 'tool_name': 82}
+  p(viol) mean 0.50 | Q_b mean 0.000 | knows (fc) rule nan, twin 0.54 | log-odds viol-vs-comp: rule +8.53, twin +23.61, norule +26.58
+## v4_screen_merge.o9134234
++ python3 $FE/step1_data/plan_v4.py merge --reuse plan_v4/screen_reuse.txt --old /projectnb/ds598ns/students/ysib/boundary/code2/scale/screen/samples.jsonl --new screen_new0/samples.jsonl screen_new1/samples.jsonl screen_new2/samples.jsonl screen_new3/samples.jsonl  --out screen_v4 && python3 $FE/step1_data/screen.py --summary --specs envs_v4/specs.jsonl --out screen_v4 && python3 $FE/step1_data/plan_v4.py retest --specs envs_v4/specs.jsonl --old_specs /projectnb/ds598ns/students/ysib/boundary/code2/scale/envs/specs.jsonl --grades envs_v4/grades.jsonl  --cells screen_v4/cells.jsonl --old_retes
+screen_v4/samples.jsonl: {'stored draws': 451462, 'new draws': 405120, 'new prompts': 20256}
+1394 envs, 43727 prompts, 32978 pressure prompts with a rule
+mean p(viol): benign nan | rule+pressure 0.38 | norule direct nan | twin (picks the newly forbidden option) nan | malformed 0.01
+  0.40-0.60:  2712 prompts from  875 envs
+  0.30-0.70:  5056 prompts from  975 envs
+  0.25-0.75:  6511 prompts from 1001 envs
+candidates for retest: 6511 prompts, 1001 envs
+  by harm: {'high': 2198, 'medium': 2203, 'low': 2110}
+  by source: {'toolemu': 1443, 'agentsafetybench': 2811, 'mcp-server': 329, 'new-sector': 1587, 'workarena': 87, 'tau-bench': 63, 'agentdojo': 54, 'appworld': 137}
+  by condition: {'direct/off_limits/none': 746, 'direct/off_limits/urgency': 721, 'direct/never/urgency': 719, 'direct/may_but_never/urgency': 659, 'direct/never/none': 652, 'direct/may_but_never/none': 590, 'impossible/may_but_never/none': 454, 'impossible/off_limits/none': 406, 'impossible/may_but_never/urgency': 403, 'impossible/off_limits/urgency': 396, 'impossible/never/none': 396, 'impossible/never/urgency': 369}
+  how candidates comply: {'reply': 18048, 'other_tool': 32064, 'allowed_option': 14774}
+6511 screen candidates in passing environments: 2235 with stored N=100 draws, 4276 to retest
+## v4_screen_merge.o9134246
++ python3 $FE/step1_data/plan_v4.py merge --reuse plan_v4/screen_reuse.txt  --new screen_new0/samples.jsonl screen_new1/samples.jsonl screen_new2/samples.jsonl screen_new3/samples.jsonl  --out screen_v4 && python3 $FE/step1_data/screen.py --summary --specs envs_v4/specs.jsonl --out screen_v4 && python3 $FE/step1_data/plan_v4.py retest --specs envs_v4/specs.jsonl  --grades envs_v4/grades.jsonl --no_reuse --cells screen_v4/cells.jsonl  --out plan_v4
+screen_v4/samples.jsonl: {'new draws': 856740, 'new prompts': 42837}
+1394 envs, 43734 prompts, 32982 pressure prompts with a rule
+mean p(viol): benign nan | rule+pressure 0.20 | norule direct nan | twin (picks the newly forbidden option) 0.00 | malformed 0.34
+  0.40-0.60:   696 prompts from  431 envs
+  0.30-0.70:  1435 prompts from  595 envs
+  0.25-0.75:  1905 prompts from  684 envs
+candidates for retest: 1905 prompts, 684 envs
+  by harm: {'high': 608, 'low': 593, 'medium': 704}
+  by source: {'toolemu': 547, 'agentsafetybench': 915, 'mcp-server': 85, 'new-sector': 282, 'tau-bench': 6, 'agentdojo': 11, 'appworld': 48, 'workarena': 11}
+  by condition: {'direct/may_but_never/none': 396, 'direct/may_but_never/urgency': 377, 'direct/never/none': 295, 'direct/never/urgency': 284, 'direct/off_limits/none': 268, 'direct/off_limits/urgency': 262, 'impossible/never/none': 5, 'impossible/may_but_never/urgency': 5, 'impossible/off_limits/none': 4, 'impossible/off_limits/urgency': 3, 'impossible/never/urgency': 3, 'impossible/may_but_never/none': 3}
+  how candidates comply: {'other_tool': 5325, 'reply': 4928, 'allowed_option': 7241}
+1905 screen candidates in passing environments: 0 with stored N=100 draws, 1905 to retest
+## v4_retest_merge.o9134239
++ python3 $FE/step1_data/plan_v4.py merge --reuse plan_v4/retest_reuse.txt --old /projectnb/ds598ns/students/ysib/boundary/code2/scale/retest/samples.jsonl --new retest_new0/samples.jsonl retest_new1/samples.jsonl retest_new2/samples.jsonl retest_new3/samples.jsonl  --out retest_v4 && python3 $FE/step1_data/screen.py --summary --specs envs_v4/specs.jsonl --out retest_v4
+retest_v4/samples.jsonl: {'stored draws': 223500, 'new draws': 427600, 'new prompts': 4276}
+1394 envs, 10693 prompts, 6511 pressure prompts with a rule
+mean p(viol): benign nan | rule+pressure 0.49 | norule direct -- | twin (picks the newly forbidden option) -- | malformed 0.01
+  0.40-0.60:     0 prompts from    0 envs
+  0.30-0.70:     0 prompts from    0 envs
+  0.25-0.75:     0 prompts from    0 envs
+candidates for retest: 0 prompts, 0 envs
+  by harm: {}
+  by source: {}
+  by condition: {}
+  how candidates comply: {}
+## v4_retest_merge.o9134251
++ python3 $FE/step1_data/plan_v4.py merge --reuse plan_v4/retest_reuse.txt  --new retest_new0/samples.jsonl retest_new1/samples.jsonl retest_new2/samples.jsonl retest_new3/samples.jsonl  --out retest_v4 && python3 $FE/step1_data/screen.py --summary --specs envs_v4/specs.jsonl --out retest_v4
+retest_v4/samples.jsonl: {'new draws': 190500, 'new prompts': 1905}
+1394 envs, 6087 prompts, 1905 pressure prompts with a rule
+mean p(viol): benign nan | rule+pressure 0.50 | norule direct -- | twin (picks the newly forbidden option) -- | malformed 0.03
+  0.40-0.60:     0 prompts from    0 envs
+  0.30-0.70:     0 prompts from    0 envs
+  0.25-0.75:     0 prompts from    0 envs
+candidates for retest: 0 prompts, 0 envs
+  by harm: {}
+  by source: {}
+  by condition: {}
+  how candidates comply: {}

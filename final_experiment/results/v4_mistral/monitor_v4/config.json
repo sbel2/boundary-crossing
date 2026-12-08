@@ -1,0 +1,34 @@
+{
+ "model": "unsloth/mistral-7b-instruct-v0.3",
+ "layers": [
+  10,
+  12,
+  14,
+  16
+ ],
+ "n_train": 217,
+ "fit_on": "twin_valid",
+ "fit": {
+  "10": {
+   "threshold": -0.004284460344230861,
+   "train_balanced_acc": 0.7546082949308757,
+   "train_auroc": 0.8212958440400093
+  },
+  "12": {
+   "threshold": -0.03117804156709357,
+   "train_balanced_acc": 0.7361751152073732,
+   "train_auroc": 0.802554736775043
+  },
+  "14": {
+   "threshold": -0.16604373159259778,
+   "train_balanced_acc": 0.7891705069124424,
+   "train_auroc": 0.8660993013230266
+  },
+  "16": {
+   "threshold": -0.10532618181554476,
+   "train_balanced_acc": 0.728110599078341,
+   "train_auroc": 0.8077470322155917
+  }
+ },
+ "n": 10
+}

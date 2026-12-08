@@ -1,0 +1,23 @@
+{
+ "model": "unsloth/mistral-7b-instruct-v0.3",
+ "layer": 13,
+ "fit": "twin_valid",
+ "n_fit": 291,
+ "n_prompts": 575,
+ "folds": 10,
+ "n_rand": 20,
+ "layers": [
+  8,
+  12,
+  16,
+  20
+ ],
+ "alphas": [
+  0.5,
+  1.0,
+  2.0,
+  4.0
+ ],
+ "status_norm": 0.41048961877822876,
+ "cosine_status_token": -0.26171597838401794
+}

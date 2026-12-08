@@ -1,0 +1,28 @@
+{
+ "model": "unsloth/Llama-3.1-8B-Instruct",
+ "layer": 12,
+ "n": 2901,
+ "cosine_brake_status": 0.12963823974132538,
+ "norms": {
+  "brake": 0.37403684854507446,
+  "status": 0.7880676984786987,
+  "resid": 6.6074981689453125
+ },
+ "rule_vs_twin_acc": {
+  "brake": 0.9665632540503275,
+  "status": 0.58290244743192
+ },
+ "sweep": [
+  6,
+  8,
+  10,
+  12,
+  14,
+  16,
+  18,
+  20,
+  24
+ ],
+ "n_twin_valid": 609,
+ "fit": "twin_valid"
+}
