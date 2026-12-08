@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mechanistic understanding of agents crossing boundaries</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f3f4f1,#101215);--panel:light-dark(#ffffff,#181a1f);--ink:light-dark(#16181d,#eceee9);--mut:light-dark(#3b3f47,#a9adb5);--line:light-dark(#d5d7d2,#2f333a);--head:light-dark(#2b3a55,#2b3a55);--link:light-dark(#1e40af,#8fb0f5)}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:18px/1.55 "Source Sans 3","Helvetica Neue",Helvetica,Arial,sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:clamp(24px,5vw,56px) max(18px,4vw)}
+header{background:var(--head);color:#f3f4f1;padding:clamp(20px,4vw,32px);}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.1;letter-spacing:-.01em;margin:0 0 10px;text-wrap:balance}
+.by{margin:0;opacity:.9}
+.q{margin:22px 0 0;font-size:clamp(19px,2.4vw,21px);text-wrap:pretty}
+ul{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:14px}
+li a,li .soon{display:block;background:var(--panel);border:1px solid var(--line);padding:16px 20px;color:var(--ink);text-decoration:none}
+li a:hover,li a:focus-visible{border-color:var(--link);outline:none}
+li b{display:block;font-size:20px;color:var(--link)}
+li .soon b{color:var(--mut)}
+li span{color:var(--mut)}
+footer{margin-top:30px;color:var(--mut);font-size:15px}
+footer a{color:var(--link)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>Mechanistic understanding of agents crossing boundaries</h1>
+<p class="by">Yan (Stella) Si, Ria Sonalker and Naomi Saphra, DS 598, Boston University</p>
+</header>
+<p class="q">When an agent crosses a rule it knows, does it register the crossing inside, and can that direction stop the agent before it crosses?</p>
+<ul>
+<li><a href="interactive/"><b>Interactive figures</b><span>The crossing direction layer by layer, for Llama&#8209;3.1&#8209;8B and Mistral&#8209;7B, with each scenario under its original and swapped rule</span></a></li>
+<li><div class="soon"><b>Paper</b><span>Coming soon</span></div></li>
+</ul>
+<footer>Code and data: <a href="https://github.com/sbel2/boundary-crossing">github.com/sbel2/boundary-crossing</a></footer>
+</div>
+</body>
+</html>
