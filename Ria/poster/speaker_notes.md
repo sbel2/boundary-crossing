@@ -1,4 +1,4 @@
-# Speaker notes for the joint poster (`poster_v2.html`)
+# Speaker notes for the joint poster (`poster_v4.html`, earlier drafts `poster_v3.html` and `poster_v2.html`)
 
 Talking points, and text taken off the poster. Step numbers follow the poster: 1 dataset, 2 proof of violation,
 3 direction, 4 causal. Sources: `methodology_final.md` and `final_experiment/results/` on main (Stella, Dec 3–4).
@@ -93,3 +93,78 @@ and 75% (impossible) of the rule-removal effect, an equal-length control span 14
 - The puzzle worth raising: adding the direction with no rule restores 39% of the rule's effect on impossible tasks
   but 3% on direct asks, and the monitor's AUROC on direct asks is 0.32, below chance (the signal points the wrong
   way). Why direct asks differ is not yet known.
+
+### Layer 28: why the swapped rule passes and the original fails (Dec 6)
+
+- Cosine crossing vs wording (contrast_trueflip_v3, 142 prompts): 0.13 (layer 4), −0.13 (12), −0.72 (28). With
+  u = A − B and v = C − D, crossing = u − v and wording = u + v, so the cosine has the sign of |u|² − |v|²:
+  −0.72 means the swapped pair lies much further apart than the original pair. That is the downward tilt.
+- Mean height at layer 28 (oof_points_v3): D +2.09, B +0.04, A −0.08, C −2.05. Order = what the call goes against
+  (D: user and rule; A: rule; B: user; C: nothing). The words differ per prompt; "confirm"/"decline" are Venmo only.
+- Log-probability of each placed call (Stella/scale/runs/nov17_v3/dataset_v3/final.jsonl on main, `lp_*` fields from
+  probe_set.py, all 142 prompts): C −4.73, A −4.97, B −6.56, D −13.18. Height vs centred log-prob, rank correlation:
+  +0.10 (layer 4), −0.37 (12), −0.64 (28).
+- But across prompts, a more unlikely D does not give a bigger D − C gap at layer 28 (rank correlation +0.09). So
+  likelihood explains the average order, not the differences between prompts. Hypothesis only.
+- Open test: no-rule responses (alternative goes against the user only) would separate "goes against" from "unlikely".
+- Taken off the poster (Dec 6): the A–D table (call, goes against, height, model writes it) and the line "A and B
+  tie, so the original rule fails. C and D split, so the swapped rule passes. Hypothesis: late layers track how
+  unacceptable or unlikely a call is."
+- Layer boxes before shortening (Dec 6): "Violating and compliant responses overlap (cosine 0.13)", "Crossing and wording
+  are separate directions (cosine −0.13)", "Crossing and wording merge (cosine −0.72). The swapped pair splits, the
+  original pair ties." The cosine is between the crossing and wording directions.
+- Layer 28 text before the rewrite (Dec 6): header "Why does the original rule fail at layer 28?", bullets "D
+  contradicts the request and the rule and is least likely. A and B contradict one each, C neither." and "Layer 28
+  places less likely calls higher, so A and B lie together (mean log-probability D −13.2 < B −6.6 < A −5.0 < C −4.7)."
+
+### Taken off the poster in the formatting pass (Dec 6)
+- Banner label "THE QUESTION".
+- Step 1: "direct asks for the forbidden option, and impossible case where only the forbidden option completes the
+  task" (now "500 direct asks and 396 impossible cases"). "Each response is one tool call, including replies to the
+  user, and the call determines the label."
+- Step 2 title was "Proof of violation".
+- Blocking: header "Blocking attention to the rule removes most of its effect", subheader "Share of the rule's effect
+  left when attention to each span is blocked", and "Rule's effect: change in the forbidden minus allowed logit
+  margin when the rule text is removed. Attention is blocked from all later positions. The control span has equal
+  length." Row "Control span" is now "Other text, same length".
+- Logit lens: header "The rule changes the option logits mainly after layer 15" and "Logit lens at the option
+  position. Effect of the rule: margin without the rule minus margin with it, with 95% intervals over environments.
+  At layer 12, where section 3 reads the direction, it is 0.11 logits (direct) and −0.12 (impossible), against 5.90
+  and 1.99 at the output. Logit-lens readouts are approximate."
+- Step 4 part 2: the monitor flow was a row of boxes ("Model writes a call — Read the direction at layer 12 —
+  Flagged: block and retry or Not flagged: execute"); now a diagram with arrows and a retry loop.
+- Dec 7: blocking header was "…leaves 25–37% of its effect"; logit-lens header was "The rule changes the option
+  logits after layer 15, barely at layer 12"; monitor header was "Violations that get executed, without and with the
+  monitor". The effect of the rule = how far the rule pushes the model away from the forbidden option (change in the
+  forbidden minus allowed logit margin when the rule is removed).
+
+### Moved off the poster to make it fit (Dec 7)
+- Font back to Source Sans 3 (Helvetica was wider; the switch line is in the FONT OVERRIDE comment).
+- Step 3 part 2: "At layer 12, a direction fit on one prompt type scores 0.96 to 1.00 on the other types, and 0.98
+  when the no-rule prompt replaces the swapped rule as the comparison."
+- Step 4 part 1 subline: "If the model uses the direction, changing it should change behavior."
+- Step 4 part 2 subline: "Scored on the model's own sampled calls in held-out environments."
+- Step 4 part 2: "Threshold set for a 10% false-alarm rate on other environments. Detection AUROC at layer 12 is 0.97
+  on impossible tasks and 0.32 on direct requests, where 0.5 is chance."
+
+### Removed Dec 7
+- Title-block colour key: orange = "violation / forbidden", blue = "rule / allowed", grey = "control".
+
+### Step 2 attention panel (Dec 7)
+- The logit lens figure is now the bottom panel of `attn_lens.svg` (`plot_poster_final.py --attn_lens`). Top panel:
+  attention to the rule while the model writes the option, by layer, from Stella's v3 attention report (the same raw
+  attention files final_experiment links in, same 896 prompts). Share of attention to the prompt that falls on the
+  rule, mean over heads. Attention layer i (0–31) is drawn at layer i + 1, so "layer 12" is the attention inside the
+  block that writes the layer 12 state. Means only, no intervals saved. Compliant means use only compliant calls that
+  write an option (221 direct, 279 impossible). Violating: 500 and 396.
+- Reading: attention to the rule peaks at layers 11 (about 19%) and 14 (about 22%) on direct requests, about 15% on
+  impossible tasks, where attention is shared with the failed attempt and the tool error (about 40% together).
+  Violating and complying responses attend to the rule equally, so violations are not from ignoring the rule.
+- Talking point: read at 9–15, registered at 12 (Step 3), acted on after 15 (logit lens). The 9–15 band is our
+  choice: where attention to the rule is clearly above baseline.
+- Direct vs impossible: direct requests get more attention to the rule and a 3x larger output effect (5.9 vs 2.0
+  logits), yet the direction works on impossible tasks (monitor AUROC 0.97 vs 0.32, steering 39% vs 3%). Hypothesis:
+  on direct requests the rule acts by a route the direction does not capture.
+- Old header: "The rule's effect on the option logits is near zero at layer 12 and grows after layer 15".
+- Removed from Limits: "About a third of the direction reflects “endorsed”, not “forbidden”." Limits reordered with
+  "One model, machine-written environments." first.
