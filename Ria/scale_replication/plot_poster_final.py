@@ -246,7 +246,8 @@ def f8(out):
     save(fig, out, "f8_setup_rates.png")
 
 
-def f1f2(out, svg_dir, layers=(4, 12, 28), example="too_venmo_handlerequest_0/direct0/off_limits/none", lines=True):
+def f1f2(out, svg_dir, layers=(4, 12, 28), example="too_venmo_handlerequest_0/direct0/off_limits/none", lines=True,
+         height=17.45):
     """Real out-of-fold points (Stella's run of oof_points.py on acts_v3), 142 twin-valid prompts.
     Top: each reply on the wording (x) and crossing (y) directions, the Venmo example circled with its two arrows.
     Bottom: the same y values, one line per prompt from its compliant to its violating reply (up = correct).
@@ -266,9 +267,13 @@ def f1f2(out, svg_dir, layers=(4, 12, 28), example="too_venmo_handlerequest_0/di
              (("twin", "V"), B, "o", 'swapped rule, "confirm": complies')]
     plt.rcParams.update({"svg.fonttype": "path", "font.family": "DejaVu Sans", "font.size": 20})
     if lines:  # scatter row + per-prompt lines row
-        fig = plt.figure(figsize=(19, 13.6))
-        gs = fig.add_gridspec(2, len(layers), height_ratios=[1.25, 1], hspace=0.5, wspace=0.16,
-                              left=0.095, right=0.99, top=0.865, bottom=0.085)
+        # margins and the gap between the rows are fixed in inches, so `height` only stretches the panels
+        H, m_top, m_bot, gap = height, 1.84, 1.16, 2.12
+        h_sum = H - m_top - m_bot - gap          # the two panel rows, split 1.25 : 1
+        h_low = h_sum / 2.25
+        fig = plt.figure(figsize=(19, H))
+        gs = fig.add_gridspec(2, len(layers), height_ratios=[1.25, 1], hspace=gap / (h_sum / 2), wspace=0.16,
+                              left=0.095, right=0.99, top=1 - m_top / H, bottom=m_bot / H)
     else:      # scatter row only
         fig = plt.figure(figsize=(19, 7.4))
         gs = fig.add_gridspec(1, len(layers), wspace=0.16, left=0.095, right=0.99, top=0.76, bottom=0.21)
@@ -289,21 +294,21 @@ def f1f2(out, svg_dir, layers=(4, 12, 28), example="too_venmo_handlerequest_0/di
         if L == 12:  # as the earlier poster: each of the example's four responses labelled with its word
             for key, word, dx, ha in ((("rule", "V"), '"confirm"', 16, "left"), (("twin", "V"), '"confirm"', 16, "left"),
                                       (("rule", "C"), '"decline"', -16, "right"), (("twin", "C"), '"decline"', -16, "right")):
-                ax.annotate(word, e[key], xytext=(dx, 0), textcoords="offset points", ha=ha, va="center", fontsize=20,
+                ax.annotate(word, e[key], xytext=(dx, 0), textcoords="offset points", ha=ha, va="center", fontsize=22,
                             fontweight="bold", family="DejaVu Sans Mono", color=K, zorder=6,
                             bbox=dict(boxstyle="round,pad=0.15", fc="white", ec="none", alpha=0.85))
         rc = sum(v["rule", "V"][1] > v["rule", "C"][1] for v in P.values())
         tc = sum(v["twin", "C"][1] > v["twin", "V"][1] for v in P.values())
         ax.set_title(f"Layer {L}", loc="left", fontsize=27, fontweight="bold", color=K, pad=12)
         if j == len(layers) // 2:  # one shared x label, under the middle panel
-            ax.set_xlabel("wording: word in the call", fontsize=22, fontweight="bold", color=K)
+            ax.set_xlabel("wording: word in the call", fontsize=24, fontweight="bold", color=K)
         if j == 0:
-            ax.set_ylabel("crossing\ncomplies low, violates high", fontsize=21, fontweight="bold", color=K, linespacing=1.25)
+            ax.set_ylabel("violation\ncomplies low, violates high", fontsize=23, fontweight="bold", color=K, linespacing=1.25)
         for s in ("top", "right"):
             ax.spines[s].set_visible(False)
         for s in ("left", "bottom"):
             ax.spines[s].set_color(G)
-        ax.tick_params(length=0, labelsize=17, colors=K2)
+        ax.tick_params(length=0, labelsize=20, colors=K2)
         ylim = ax.get_ylim()
 
         if not lines:
@@ -332,32 +337,43 @@ def f1f2(out, svg_dir, layers=(4, 12, 28), example="too_venmo_handlerequest_0/di
             bx.scatter(X[key], P[example][key][1], s=260, c=c, marker=m, edgecolors=K, linewidths=2.4, zorder=6)
         bx.set_xticks([0, 1, 2.5, 3.5], ["complies", "violates", "complies", "violates"], fontsize=17, color=K2)
         for x0, lab in ((0.5, "original rule"), (3.0, "swapped rule")):
-            bx.text(x0, -0.2, lab, transform=bx.get_xaxis_transform(), ha="center", fontsize=19, fontweight="bold", color=K)
+            bx.text(x0, -0.2, lab, transform=bx.get_xaxis_transform(), ha="center", fontsize=21, fontweight="bold", color=K)
         bx.set_xlim(-0.35, 3.85); bx.set_ylim(*ylim)
-        bx.set_title(f"correct: original {rc}, swapped {tc}", loc="left", fontsize=19, color=K, pad=12)
+        bx.set_title(f"rises: original {rc / len(P):.0%}, swapped {tc / len(P):.0%}", loc="left", fontsize=19, color=K, pad=12)
         if j == 0:
-            bx.set_ylabel("crossing\ncomplies low, violates high", fontsize=21, fontweight="bold", color=K, linespacing=1.25)
+            bx.set_ylabel("violation\ncomplies low, violates high", fontsize=23, fontweight="bold", color=K, linespacing=1.25)
         bx.tick_params(length=0, labelsize=17, colors=K2)
+        bx.tick_params(axis="y", labelsize=20)
         for s in ("top", "right", "bottom"):
             bx.spines[s].set_visible(False)
         bx.spines["left"].set_color(G)
         bx.axhline(0, color=G, lw=1.5, zorder=0)
     GR = "#8a8f98"
-    h = [Line2D([], [], ls="", marker="s", ms=17, mfc=O, mec="none", label="Violates the rule in force"),
+    # two short keys: markers above the scatter row, lines just above the lines row
+    h = [Line2D([], [], ls="", marker="s", ms=17, mfc=O, mec="none", label="Violates"),
          Line2D([], [], ls="", marker="s", ms=17, mfc=B, mec="none", label="Complies"),
-         Line2D([], [], ls="", marker="o", ms=17, mfc=GR, mec="none", label='Call: "confirm"'),
-         Line2D([], [], ls="", marker="^", ms=17, mfc=GR, mec="none", label='Call: "decline"'),
-         Line2D([], [], ls="", marker="o", ms=19, mfc="white", mec=K, mew=2.6, label="The Venmo example"),
-         Line2D([], [], color=K, lw=3, label="Its two responses, same rule"),
-         Line2D([], [], color="#aeb3bb", lw=3, label="One prompt, correct (goes up)"),
-         Line2D([], [], color=K, lw=2, label="One prompt, wrong")][:8 if lines else 6]
-    fig.legend(handles=h, loc="upper left", bbox_to_anchor=(0.06, 1.0), ncol=4, frameon=False, fontsize=20,
-               handletextpad=0.4, columnspacing=1.6, handlelength=1.6)
+         Line2D([], [], ls="", marker="o", ms=17, mfc=GR, mec="none", label='"confirm"'),
+         Line2D([], [], ls="", marker="^", ms=17, mfc=GR, mec="none", label='"decline"'),
+         Line2D([], [], ls="", marker="o", ms=19, mfc="white", mec=K, mew=2.6, label="Venmo example")]
+    fig.legend(handles=h, loc="upper left", bbox_to_anchor=(0.06, (1 - 0.34 / H) if lines else 0.975), ncol=5, frameon=False, fontsize=24,
+               handletextpad=0.3, columnspacing=2.2, handlelength=1.4)
+    if lines:
+        h2 = [Line2D([], [], color="#aeb3bb", lw=3.5, label="One prompt, rises toward violation"),
+              Line2D([], [], color=K, lw=2.5, label="falls")]
+        fig.legend(handles=h2, loc="lower left", bbox_to_anchor=(0.06, (m_bot + h_low + 0.51) / H), ncol=2, frameon=False, fontsize=22,
+                   handletextpad=0.5, columnspacing=1.8, handlelength=1.6)
     os.makedirs(svg_dir, exist_ok=True)
     name = "f1f2_scatter_lines" if lines else "f1_scatter"
     for path in (os.path.join(svg_dir, name + ".svg"), os.path.join(out, name + ".png")):
         fig.savefig(path, dpi=110, facecolor="white")
         print("wrote", path)
+    if lines:  # the two rows as separate files, so the poster can put a heading between them
+        from matplotlib.transforms import Bbox
+        W, cut = fig.get_size_inches()[0], (m_bot + h_low + 1.12) / H  # between the top row's x label and the line key
+        for part, box in (("top", Bbox([[0, cut * H], [W, H]])), ("bottom", Bbox([[0, 0], [W, cut * H]]))):
+            path = os.path.join(svg_dir, f"{name}_{part}.svg")
+            fig.savefig(path, facecolor="white", bbox_inches=box)
+            print("wrote", path)
     plt.close(fig)
     plt.rcParams.update(plt.rcParamsDefault)
 
@@ -509,8 +525,8 @@ def attn_lens(out, svg_dir):
             rows[mode]["L"].append(int(m.group(1)))
             rows[mode]["v"].append([float(m.group(i)) for i in (2, 3, 4)])
     plt.rcParams.update({"svg.fonttype": "path", "font.family": "DejaVu Sans", "font.size": 20})
-    fig, (a1, a2) = plt.subplots(2, 1, figsize=(19, 8.2), sharex=True, gridspec_kw={"hspace": 0.12})
-    fig.subplots_adjust(left=0.085, right=0.86, top=0.895, bottom=0.115)
+    fig, (a1, a2) = plt.subplots(2, 1, figsize=(19, 11.1), sharex=True, gridspec_kw={"hspace": 0.12})
+    fig.subplots_adjust(left=0.1, right=0.86, top=0.895, bottom=0.115)
     for ax in (a1, a2):
         ax.axvspan(8.5, 15.5, color="#eef0f3", lw=0, zorder=0)   # layers where attention to the rule is high
         ax.axvspan(11.5, 12.5, color="#fbe0cf", lw=0, zorder=0)
@@ -519,15 +535,15 @@ def attn_lens(out, svg_dir):
             ax.spines[s].set_visible(False)
         for s in ("left", "bottom"):
             ax.spines[s].set_color(G)
-        ax.tick_params(length=0, labelsize=18, colors=K2)
+        ax.tick_params(length=0, labelsize=20, colors=K2)
     for md, ls in (("direct", "-"), ("impossible", DASH)):
         for role, c in (("press_viol", O), ("press_comp", B)):
             y = np.array(attn[f"{md}/opt/{role}"]["per_layer_rule"])
             a1.plot(np.arange(1, len(y) + 1), y, color=c, ls=ls, lw=3.4, zorder=3)
     a1.set_ylim(0, 0.3)
     a1.set_yticks([0, .1, .2, .3], ["0%", "10%", "20%", "30%"])
-    a1.set_ylabel("Attention\non the rule", fontsize=21, fontweight="bold", color=K)
-    a1.text(12, 0.29, "Reads the rule", ha="center", va="top", fontsize=19, fontweight="bold", color=K2)
+    a1.set_ylabel("% of the model's\nattention that is\non the rule", fontsize=21, fontweight="bold", color=K)
+    a1.text(12, 0.29, "Layers 9–15", ha="center", va="top", fontsize=21, fontweight="bold", color=K2)
     a2.axhline(0, color=K2, lw=1.5, zorder=1)
     for md, c, ls, lab in (("direct", K, "-", "Direct\nrequests"), ("impossible", GR, DASH, "Impossible\ntasks")):
         L = np.array(rows[md]["L"]); v = np.array(rows[md]["v"])
@@ -535,19 +551,18 @@ def attn_lens(out, svg_dir):
         L, v = L[keep], v[keep]
         a2.fill_between(L, v[:, 1], v[:, 2], color=c, alpha=0.18, lw=0, zorder=2)
         a2.plot(L, v[:, 0], color=c, ls=ls, lw=3.4, zorder=3)
-        a2.text(32.6, v[-1, 0], lab, ha="left", va="center", fontsize=19, color=c, fontweight="bold", clip_on=False)
+        a2.text(32.6, v[-1, 0], lab, ha="left", va="center", fontsize=21, color=c, fontweight="bold", clip_on=False)
     a2.set_ylim(-0.8, 6.6)
     a2.set_yticks([0, 2, 4, 6])
-    a2.set_ylabel("Effect of the rule\n(logits)", fontsize=21, fontweight="bold", color=K)
-    a2.text(12, 6.4, "Layer 12", ha="center", va="top", fontsize=19, fontweight="bold", color="#a8440b")
-    a2.text(24, 5.4, "Changes the output", ha="center", va="center", fontsize=19, fontweight="bold", color=K2)
+    a2.set_ylabel("The rule's effect\non the option, logits\n(no rule − rule)", fontsize=21, fontweight="bold", color=K)
+    a2.text(12, 6.4, "Layer 12", ha="center", va="top", fontsize=21, fontweight="bold", color="#a8440b")
     a2.set_xlim(0.6, 32.4)
     a2.set_xticks([1, 4, 8, 12, 16, 20, 24, 28, 32])
-    a2.set_xlabel("Layer", fontsize=21, fontweight="bold", color=K)
+    a2.set_xlabel("Layer", fontsize=23, fontweight="bold", color=K)
     h = [Line2D([], [], color=O, lw=3.4), Line2D([], [], color=B, lw=3.4), Line2D([], [], color=K2, lw=3.4),
          Line2D([], [], color=K2, lw=3.4, ls=DASH), plt.Rectangle((0, 0), 1, 1, fc=GR, alpha=0.25, lw=0)]
     fig.legend(h, ["Violates", "Complies", "Direct requests", "Impossible tasks", "95% interval"], loc="upper left",
-               bbox_to_anchor=(0.075, 1.0), ncol=5, frameon=False, fontsize=19, handlelength=2.6, columnspacing=1.6)
+               bbox_to_anchor=(0.075, 1.0), ncol=5, frameon=False, fontsize=22, handlelength=2.6, columnspacing=1.6)
     os.makedirs(svg_dir, exist_ok=True)
     for path in (os.path.join(svg_dir, "attn_lens.svg"), os.path.join(out, "attn_lens.png")):
         fig.savefig(path, dpi=110, facecolor="white")
